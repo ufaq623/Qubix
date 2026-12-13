@@ -393,12 +393,12 @@ FIX_CSS = """
 
 /* ---- AI explanation: animated star floating beside the chat box ---- */
 .block-container{padding-left:1rem!important;padding-right:1rem!important;}
-[data-testid="stBottomBlockContainer"]{padding-left:3.8rem!important;padding-right:1rem!important;}
+[data-testid="stBottomBlockContainer"]{padding-left:3.4rem!important;padding-right:1rem!important;}
 .st-key-ai_star{position:fixed!important;bottom:1rem;top:auto;width:auto!important;z-index:1000;}
-.st-key-ai_star button{position:relative;width:2.9rem!important;height:2.9rem!important;min-height:2.9rem!important;padding:0!important;
+.st-key-ai_star button{position:relative;width:2.5rem!important;height:2.5rem!important;min-height:2.5rem!important;padding:0!important;
  border-radius:50%!important;display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s;}
 .st-key-ai_star button p{display:none;}
-.st-key-ai_star [data-testid="stIconMaterial"]{font-size:1.45rem!important;margin:0!important;}
+.st-key-ai_star [data-testid="stIconMaterial"]{font-size:1.25rem!important;margin:0!important;}
 /* ON: blue disc, gold twinkling star, soft pulsing glow */
 .st-key-ai_star [data-testid="stBaseButton-primary"]{background:var(--primary)!important;border:1px solid var(--primary)!important;
  animation:aiglow 2.4s ease-out infinite;}
@@ -480,10 +480,11 @@ FIX_CSS = """
  html{font-size:115%!important;}                       /* everything is sized in rem, so this scales text, buttons, icons together */
  .stApp{font-size:.9rem!important;}
  .block-container{max-width:960px!important;}
- [data-testid="stBottomBlockContainer"]{max-width:960px!important;padding-left:5rem!important;}
+ [data-testid="stBottomBlockContainer"]{max-width:960px!important;padding-left:4.5rem!important;}
  [data-testid="stChatInput"]{min-height:3.4rem;display:flex;align-items:center;}
  [data-testid="stChatInput"] > div{width:100%;}
- .st-key-ai_star button{width:3.4rem!important;height:3.4rem!important;min-height:3.4rem!important;}
+ .st-key-ai_star{bottom:1.1rem;}
+ .st-key-ai_star button{width:2.9rem!important;height:2.9rem!important;min-height:2.9rem!important;}
 }
 
 /* =====================  PHONES / SMALL SCREENS  (max-width 640px)  ===================== */
@@ -519,10 +520,10 @@ FIX_CSS = """
  [class*="st-key-vprev_"] button,[class*="st-key-vnext_"] button{width:2rem!important;height:2rem!important;min-height:2rem!important;}
 
  /* bottom bar: star + message box, kept clear of the phone's home bar */
- [data-testid="stBottomBlockContainer"]{padding-left:3.7rem!important;padding-right:.8rem!important;
+ [data-testid="stBottomBlockContainer"]{padding-left:3.3rem!important;padding-right:.8rem!important;
   padding-bottom:calc(.8rem + env(safe-area-inset-bottom,0px))!important;}
- .st-key-ai_star{bottom:calc(.8rem + env(safe-area-inset-bottom,0px));}
- .st-key-ai_star button{width:2.6rem!important;height:2.6rem!important;min-height:2.6rem!important;}
+ .st-key-ai_star{bottom:calc(1rem + env(safe-area-inset-bottom,0px));}
+ .st-key-ai_star button{width:2.2rem!important;height:2.2rem!important;min-height:2.2rem!important;}
  .st-key-edit_cancel{bottom:calc(4.6rem + env(safe-area-inset-bottom,0px));}
 
  /* 16px text in inputs stops iPhones from zooming the page when you tap a box */
@@ -1122,8 +1123,8 @@ def page_chat():
 
     st.button("", icon=":material/auto_awesome:", key="ai_star", on_click=toggle_ai,
               type="primary" if ss.use_ai else "secondary",
-              help=("AI explanation is ON - click to turn it off" if ss.use_ai
-                    else "AI explanation is OFF - click to turn it on"))
+              help=("Showing AI explanations under answers. Click to hide." if ss.use_ai
+                    else "AI explanations hidden. Click to show."))
     topics_popover()
     if ss.get("editing"):
         st.button("Editing message \u00b7 Cancel", icon=":material/close:", key="edit_cancel", on_click=cancel_edit,
