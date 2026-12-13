@@ -1,4 +1,3 @@
-
 """
 Qubix - Linear Algebra Solver  (user interface)
 Run with:   streamlit run app.py
@@ -629,13 +628,15 @@ def run_solver(question, defer_ai=False, context_question=None):
     solver.DEFER_AI = defer_ai
     ai_q = context_question or question
     try:
+        # PASS 1: instant local answer (exact SymPy, theory cards, greeting, help). NO AI call.
+        solver.ROUTER_ENABLED = False
         answer, solved = solver.solve_question(question)
-        if not solved and context_question and context_question != question:
-            # Only use context_question if the standalone question returned SUPPORTED_REMINDER or
-            # was a follow-up/ambiguous query without a direct theory/card/greeting/help answer.
+        solver.ROUTER_ENABLED = True
+        if not solved:
             is_direct_card_or_info = (
                 bool(answer)
                 and answer != solver.SUPPORTED_REMINDER
+                and answer != solver.OUT_OF_TOPIC_TEXT
                 and answer != solver.GREETING_TEXT
                 and answer != solver.HELP_TEXT
                 and not answer.startswith("**Problem with your matrix:**")
@@ -644,9 +645,8 @@ def run_solver(question, defer_ai=False, context_question=None):
                 and not answer.startswith("A transformation ")
             )
             if not is_direct_card_or_info:
-                answer_ctx, solved_ctx = solver.solve_question(context_question)
-                if solved_ctx:
-                    answer, solved = answer_ctx, solved_ctx
+                # PASS 2: Groq reads the chat context, says in-topic / out-of-topic and gives keywords.
+                answer, solved = solver.solve_question(context_question or question)
         op = solver.LAST.get("op")
     except ValueError as err:
         answer, solved, op = f"**Note:** {err}", False, None
@@ -655,6 +655,7 @@ def run_solver(question, defer_ai=False, context_question=None):
                               "equation format, then try again (type `help` for the full list)."), False, None
     finally:
         solver.DEFER_AI = False
+        solver.ROUTER_ENABLED = True
     takeaway = solver.TAKEAWAYS.get(op) if solved else None
     stream_q = solver.LAST.get("defer_q") if (defer_ai and not solved) else None
     ai = solver.explain_with_ai(ai_q, answer) if (solved and ss.use_ai and not defer_ai) else None
