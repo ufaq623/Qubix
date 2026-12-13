@@ -40,15 +40,6 @@ NUM_CTX = 1536
 DEFER_AI = False
 LAST = {"op": None, "defer_q": None, "card": None, "last_solved": None, "last_matrix": None}
 
-DEFAULT_SAMPLE_MATRIX = sp.Matrix([[1, 2], [3, 4]])
-DEFAULT_ALT_MATRIX = sp.Matrix([[2, 1], [1, 1]])
-DEFAULT_SAMPLE_VECTOR = sp.Matrix([1, 2])
-_SELF_PICK_RE = re.compile(
-    r"\b(?:take|took|pick|picked|choose|use)\b.*\b(?:yourself|any|other|another|one|matrix|vector)\b"
-    r"|\b(?:from\s+yourself|you\s+choose|your\s+choice|any\s+(?:matrix|vector|other))\b",
-    re.I,
-)
-
 TAKEAWAYS = {
     "cofactor": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
     "adjugate": "adj(A) is the transpose of the cofactor matrix; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
@@ -404,10 +395,7 @@ def _ai_error(exc=None, history_block="", current_q=""):
     if history_block and (_FOLLOW_UP_EXPLAIN_RE.search((current_q or "").lower()) or _EXPLAIN_MORE_RE.search((current_q or "").lower())):
         return _fallback_follow_up_explanation(history_block, current_q)
     if _grok_client() is None and ollama is None:
-        if _get_grok_key() and OpenAI is None:
-            why = "`XAI_API_KEY` is set, but the `openai` Python package is not installed. Add `openai` to `requirements.txt`."
-        else:
-            why = "No AI backend configured. Set `XAI_API_KEY` (or `GROK_API_KEY`) in Streamlit Secrets or run local Ollama."
+        why = "No AI backend configured. Set `XAI_API_KEY` (or `GROK_API_KEY`) in Streamlit Secrets or run local Ollama."
     else:
         why = f"AI service is temporarily unavailable ({exc})." if exc else "AI service is temporarily unavailable."
     return why + "\n\n" + SUPPORTED_REMINDER
@@ -703,4 +691,219 @@ GREETING_RE = re.compile(
 GREETING_TEXT = (
     "Hi! I'm Qubix. Ask me about **minors, cofactors, and cofactor expansion**, "
     "**inverse existence ($\\det(A) \\neq 0$, non-singular) and the adjugate method** "
-    "($A^{-1} = \\
+    "($A^{-1} = \\operatorname{adj}(A)/\\det(A)$), or **matrix / vector transformations**."
+)
+
+_DEFINE_RE = re.compile(
+    r"\b(what|define|definition|explain|meaning|means?|describe|tell me about|example|examples|introduce)\b",
+    re.I,
+)
+
+
+def _card_topics(q):
+    t = (q or "").lower()
+    found = []
+    for name, pat in _TOPIC_PATTERNS:
+        m = re.search(pat, t)
+        if m:
+            found.append((m.start(), name))
+    found.sort()
+    return [name for _, name in found]
+
+
+def _card_topic(q):
+    topics = _card_topics(q)
+    return topics[0] if topics else None
+
+
+def theory_card(question):
+    q = (question or "").strip()
+    topics = _card_topics(q)
+    if not topics or MATRIX_RE.search(q):
+        return None
+    if re.match(r"\s*(why|how|when|can|could|does|do|did|should|find|compute|calculate|solve)\b", q, re.I):
+        return None
+    if not (_DEFINE_RE.search(q) or len(q.split()) <= 4 or len(topics) > 1):
+        return None
+    return "\n\n---\n\n".join(_single_card(t) for t in topics)
+
+
+def _single_card(topic):
+    A = sp.Matrix([[1, 2], [3, 4]])
+    cof = sp.Matrix([[4, -3], [-2, 1]])
+    if topic == "transform":
+        T = sp.Matrix([[0, -1], [1, 0]])
+        x = sp.Matrix([1, 2])
+        R = T * x
+        return (
+            "**Matrix transformation**\n\n"
+            "A matrix transformation maps vector $\\mathbf{x}$ to $T(\\mathbf{x}) = A\\mathbf{x}$. "
+            f"{mx(T, 'A')}\n\n{mx(x, '\\\\mathbf{x}')}\n\n$$T(\\mathbf{x}) = {sp.latex(R)}$$"
+        )
+    if topic == "minor":
+        return f"**Minor $M_{{ij}}$**\n\nDelete row $i$ and column $j$, then take the determinant.\n\n{mx(A, 'A')}"
+    if topic == "cofactor":
+        return f"**Cofactor $C_{{ij}}$**\n\n$C_{{ij}} = (-1)^{{i+j}} M_{{ij}}$ with alternating signs.\n\n{mx(cof, 'C')}"
+    if topic == "expansion":
+        return f"**Cofactor expansion**\n\nExpand along row or column: $\\det(A) = \\sum a_{{ij}}C_{{ij}}$.\n\n{mx(A, 'A')}"
+    if topic == "adjugate":
+        return f"**Adjugate**\n\n$\\operatorname{{adj}}(A) = C^T$ (transpose of the cofactor matrix).\n\n{mx(cof.T, '\\\\operatorname{adj}(A)')}"
+    return f"**Inverse & invertibility**\n\nExists iff $\\det(A) \\neq 0$: $A^{{-1}} = \\frac{{1}}{{\\det(A)}}\\operatorname{{adj}}(A)$.\n\n{mx(A.inv(), 'A^{-1}')}"
+
+
+def _execute_command(cmd_text, mats, vecs):
+    t = cmd_text.lower()
+    same_dim = len({v.rows for v in vecs}) == 1
+    if (
+        not mats
+        and 1 <= len(vecs) <= 2
+        and same_dim
+        and vecs[0].rows in (2, 3)
+        and re.search(r"\b(vector|vectors|plot|draw|graph|show)\b", t)
+    ):
+        LAST["op"] = "vector"
+        return op_vectors(vecs), True
+
+    if not mats:
+        return None, False
+
+    A = mats[0]
+    LAST["last_matrix"] = A
+
+    if re.search(r"\b(transform|map|mapping|image|apply)\b", t):
+        if vecs:
+            LAST["op"] = "transform"
+            return op_transform(A, vecs[0]), True
+        return (
+            "A transformation $T(\\mathbf{x}) = A\\mathbf{x}$ needs a vector to act on."
+            + _hint("transform [[0, -1], [1, 0]] on vector [1, 2]")
+        ), False
+
+    if re.search(r"\b(inverse|invert|invertible|singular|nonsingular|non-singular)\b", t):
+        LAST["op"] = "inverse"
+        return op_cofactor(A, adjugate=True, include_inverse=True), True
+
+    if re.search(r"\b(adjugate|adjoint|adj)\b", t):
+        LAST["op"] = "adjugate"
+        return op_cofactor(A, adjugate=True, include_inverse=False), True
+
+    if re.search(r"\b(cofactor|minor|expansion|laplace)\b", t):
+        LAST["op"] = "cofactor"
+        col_m = re.search(r"\b(?:col|column)\s*([1-6])\b", t)
+        row_m = re.search(r"\brow\s*([1-6])\b", t)
+        if col_m:
+            return op_cofactor(A, expand_axis="col", expand_index=int(col_m.group(1)) - 1), True
+        if row_m:
+            return op_cofactor(A, expand_axis="row", expand_index=int(row_m.group(1)) - 1), True
+        return op_cofactor(A, adjugate=False, include_inverse=False), True
+
+    return None, False
+
+
+def _solve_question_inner(question):
+    LAST["op"] = None
+    LAST["defer_q"] = None
+    LAST["card"] = None
+
+    history_block, q = _split_follow_up_context(question)
+    if not q:
+        return SUPPORTED_REMINDER, False
+    if GREETING_RE.match(q):
+        return GREETING_TEXT, False
+    if q.lower() in {"help", "?", "commands"}:
+        return HELP_TEXT, False
+
+    try:
+        mats, vecs, _ = extract_inputs(q)
+    except ValueError as err:
+        return (
+            f"**Problem with your matrix:** {err}"
+            + _hint("inverse [[1, 2], [3, 4]]")
+        ), False
+    except Exception:
+        return (
+            "I could not read the numbers in your matrix."
+            + _hint("inverse [[1, 2], [3, 4]]")
+        ), False
+
+    # Inherit matrix/vector from prior conversation turns when omitted in follow-ups
+    if not mats and history_block and re.search(
+        r"\b(cofactor|minor|adjugate|adjoint|adj|inverse|invert|invertible|singular|non-?singular|transform|map|mapping|image|apply|det|determinant)\b",
+        q,
+        re.I,
+    ):
+        hist_mats, hist_vecs = _extract_history_inputs(history_block)
+        if hist_mats:
+            mats = [hist_mats[-1]]
+        if not vecs and hist_vecs:
+            vecs = [hist_vecs[-1]]
+
+    # 1. Direct keyword/SymPy execution when explicit inputs + operation are present
+    out, solved = _execute_command(q, mats, vecs)
+    if out is not None:
+        if solved:
+            LAST["last_solved"] = out
+        return out, solved
+
+    # 2. Route prompt + conversation context through Grok/Ollama for scope, context & keyword extraction
+    route = _normalize_with_ai(q, history_block)
+    wants_more = bool(_EXPLAIN_MORE_RE.search(q))
+    if isinstance(route, dict):
+        if route.get("explain_more"):
+            wants_more = True
+        if route.get("in_scope") is False or route.get("kind") == "out_of_scope":
+            return SUPPORTED_REMINDER, False
+        if route.get("kind") == "ambiguous":
+            clarify_msg = (str(route.get("clarify") or "")).strip()
+            if clarify_msg:
+                return clarify_msg, False
+        if route.get("kind") == "command":
+            kw_list = route.get("keywords") if isinstance(route.get("keywords"), list) else []
+            kw_text = " ".join(str(k) for k in kw_list if k).strip()
+            norm_cmd = (str(route.get("command") or "")).strip() or kw_text
+            if norm_cmd:
+                n_mats, n_vecs, _ = extract_inputs(norm_cmd)
+                use_mats = n_mats or mats
+                use_vecs = n_vecs or vecs
+                if not use_mats and history_block and not route.get("used_sample"):
+                    h_mats, h_vecs = _extract_history_inputs(history_block)
+                    use_mats = h_mats[-1:] if h_mats else []
+                    use_vecs = use_vecs or (h_vecs[-1:] if h_vecs else [])
+                out2, solved2 = _execute_command(norm_cmd, use_mats, use_vecs)
+                if out2 is not None:
+                    if solved2:
+                        if route.get("used_sample") and use_mats:
+                            note = f"\n\n*Using sample matrix `{use_mats[0].tolist()}`.*\n\n"
+                            if "\n\n" in out2:
+                                head, rest = out2.split("\n\n", 1)
+                                out2 = head + note + rest
+                            else:
+                                out2 = out2 + note
+                        LAST["last_solved"] = out2
+                    return out2, solved2
+
+    # If AI is offline and a calculation needs a matrix/vector that wasn't given, ask cleanly
+    if _grok_client() is None and ollama is None and not mats and not vecs and re.search(
+        r"\b(find|compute|calculate|solve|plot|draw|graph)\b.*\b(inverse|adjugate|adjoint|adj|cofactor|minor|expansion|transform|vector)\b",
+        q,
+        re.I,
+    ):
+        return (
+            "Which matrix or vector would you like me to use?"
+            + _hint("inverse [[1, 2], [3, 4]]")
+        ), False
+
+    # 3. Theory / "explain more" / follow-up explanation
+    explain_q = f"{q} (explain more in detail)" if (wants_more and not _EXPLAIN_MORE_RE.search(q)) else q
+    if history_block:
+        explain_q = f"Conversation so far in this chat:\n{history_block}\n\nCurrent follow-up message: {explain_q}"
+    return ask_ollama(explain_q), False
+
+
+def solve_question(question):
+    out, solved = _solve_question_inner(question)
+    if solved and not str(out).lstrip().startswith("###"):
+        solved = False
+    if not solved:
+        LAST["op"] = None
+    return out, solved
