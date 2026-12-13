@@ -907,27 +907,60 @@ def theory_card(question):
  
 def _single_card(topic):
     A = sp.Matrix([[1, 2], [3, 4]])
-    cof = sp.Matrix([[4, -3], [-2, 1]])
+    C = sp.Matrix([[4, -3], [-2, 1]])
+    example = "**Example:**\n\n" + mx(A, "A") + "\n\n"
+
     if topic == "transform":
         T = sp.Matrix([[0, -1], [1, 0]])
         x = sp.Matrix([1, 2])
-        R = T * x
         return (
             "**Matrix transformation**\n\n"
-            "A matrix transformation maps vector $\\mathbf{x}$ to $T(\\mathbf{x}) = A\\mathbf{x}$. "
-            f"{mx(T, 'A')}\n\n{mx(x, X_LABEL)}\n\n$$T(\\mathbf{{x}}) = {sp.latex(R)}$$"
+            r"A matrix transformation is a function $T: \mathbb{R}^n \to \mathbb{R}^m$ "
+            r"defined by $T(\mathbf{x}) = A\mathbf{x}$, where $A$ is an $m \times n$ matrix. "
+            "It takes an input vector with $n$ entries and gives an output vector with $m$ entries.\n\n"
+            r"It is always linear: $T(\mathbf{u} + \mathbf{v}) = T(\mathbf{u}) + T(\mathbf{v})$ "
+            r"and $T(c\mathbf{u}) = cT(\mathbf{u})$." "\n\n"
+            "**Example** (rotation by 90° counterclockwise):\n\n"
+            + mx(T, "A") + "\n\n" + mx(x, X_LABEL) + "\n\n" + mx(T * x, TX_LABEL)
         )
     if topic == "minor":
-        return f"**Minor $M_{{ij}}$**\n\nDelete row $i$ and column $j$, then take the determinant.\n\n{mx(A, 'A')}"
+        return (
+            "**Minor**\n\n"
+            "The minor $M_{ij}$ of a square matrix $A$ is the determinant of the smaller matrix "
+            "left after deleting row $i$ and column $j$ of $A$.\n\n"
+            + example + "Deleting row 1 and column 1 leaves 4, so $M_{11} = 4$."
+        )
     if topic == "cofactor":
-        return f"**Cofactor $C_{{ij}}$**\n\n$C_{{ij}} = (-1)^{{i+j}} M_{{ij}}$ with alternating signs.\n\n{mx(cof, 'C')}"
+        return (
+            "**Cofactor**\n\n"
+            "The cofactor $C_{ij}$ of an entry $a_{ij}$ is its minor $M_{ij}$ with a sign attached: "
+            "$C_{ij} = (-1)^{i+j}M_{ij}$. The sign is positive when $i+j$ is even and negative when it is odd.\n\n"
+            + example + "Its cofactor matrix is:\n\n" + mx(C, "C")
+        )
     if topic == "expansion":
-        return f"**Cofactor expansion**\n\nExpand along row or column: $\\det(A) = \\sum a_{{ij}}C_{{ij}}$.\n\n{mx(A, 'A')}"
+        return (
+            "**Cofactor expansion**\n\n"
+            "Cofactor expansion is a method of finding a determinant: choose any one row or column, "
+            "multiply each entry by its cofactor, and add the results. "
+            r"Along row $i$: $\det(A) = \sum_{j=1}^{n} a_{ij}C_{ij}$." "\n\n"
+            + example + r"Along row 1: $\det(A) = (1)(4) + (2)(-3) = -2$."
+        )
     if topic == "adjugate":
-        return f"**Adjugate**\n\n$\\operatorname{{adj}}(A) = C^T$ (transpose of the cofactor matrix).\n\n{mx(cof.T, ADJ_LABEL)}"
-    return f"**Inverse & invertibility**\n\nExists iff $\\det(A) \\neq 0$: $A^{{-1}} = \\frac{{1}}{{\\det(A)}}\\operatorname{{adj}}(A)$.\n\n{mx(A.inv(), 'A^{-1}')}"
- 
- 
+        return (
+            "**Adjugate (adjoint)**\n\n"
+            "The adjugate of a square matrix $A$ is the transpose of its cofactor matrix: "
+            r"$\operatorname{adj}(A) = C^T$. It satisfies $A\,\operatorname{adj}(A) = \det(A)\,I$." "\n\n"
+            + example + mx(C.T, ADJ_LABEL)
+        )
+    return (
+        "**Inverse of a matrix**\n\n"
+        "The inverse of a square matrix $A$ is the matrix $A^{-1}$ such that "
+        "$AA^{-1} = A^{-1}A = I$. It exists only when "
+        r"$\det(A) \neq 0$, and then $A^{-1} = \frac{1}{\det(A)}\operatorname{adj}(A)$." "\n\n"
+        + example + mx(A.inv(), "A^{-1}")
+    )
+
+
 def _execute_command(cmd_text, mats, vecs):
     t = cmd_text.lower()
     same_dim = len({v.rows for v in vecs}) == 1
