@@ -841,28 +841,41 @@ def _solve_question_inner(question):
             LAST["last_solved"] = out
         return out, solved
 
-    # 2. If wording is unusual/reworded, use Grok/Ollama to extract keywords & normalize command
+    # 2. Extract keywords / normalize reworded prompts or unclear question types via Grok/Ollama
     route = _normalize_with_ai(q, history_block)
+    wants_more = bool(_EXPLAIN_MORE_RE.search(q))
     if isinstance(route, dict):
+        if route.get("explain_more"):
+            wants_more = True
         if route.get("in_scope") is False or route.get("kind") == "out_of_scope":
             return SUPPORTED_REMINDER, False
-        if route.get("kind") == "command" and route.get("command"):
-            norm_cmd = str(route["command"])
-            n_mats, n_vecs, _ = extract_inputs(norm_cmd)
-            use_mats = n_mats or mats
-            use_vecs = n_vecs or vecs
-            if not use_mats and history_block:
-                h_mats, h_vecs = _extract_history_inputs(history_block)
-                use_mats = h_mats[-1:] if h_mats else []
-                use_vecs = use_vecs or (h_vecs[-1:] if h_vecs else [])
-            out2, solved2 = _execute_command(norm_cmd, use_mats, use_vecs)
-            if out2 is not None:
-                if solved2:
-                    LAST["last_solved"] = out2
-                return out2, solved2
+        if route.get("kind") == "ambiguous":
+            clarify_msg = (str(route.get("clarify") or "")).strip()
+            if clarify_msg:
+                return clarify_msg, False
+        if route.get("kind") == "command":
+            kw_list = route.get("keywords") if isinstance(route.get("keywords"), list) else []
+            kw_text = " ".join(str(k) for k in kw_list if k).strip()
+            norm_cmd = (str(route.get("command") or "")).strip() or kw_text
+            if norm_cmd:
+                n_mats, n_vecs, _ = extract_inputs(norm_cmd)
+                use_mats = n_mats or mats
+                use_vecs = n_vecs or vecs
+                if not use_mats and history_block:
+                    h_mats, h_vecs = _extract_history_inputs(history_block)
+                    use_mats = h_mats[-1:] if h_mats else []
+                    use_vecs = use_vecs or (h_vecs[-1:] if h_vecs else [])
+                out2, solved2 = _execute_command(norm_cmd, use_mats, use_vecs)
+                if out2 is not None:
+                    if solved2:
+                        LAST["last_solved"] = out2
+                    return out2, solved2
 
     # 3. Theory / "explain more" / follow-up explanation
-    return ask_ollama(question), False
+    explain_q = f"{q} (explain more in detail)" if (wants_more and not _EXPLAIN_MORE_RE.search(q)) else q
+    if history_block:
+        explain_q = f"Conversation so far in this chat:\n{history_block}\n\nCurrent follow-up message: {explain_q}"
+    return ask_ollama(explain_q), False
 
 
 def solve_question(question):
