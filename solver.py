@@ -717,9 +717,9 @@ def theory_card(question):
     topics = _card_topics(q)
     if not topics or MATRIX_RE.search(q):
         return None
-    if re.match(r"\s*(why|how|when|can|could|does|do|did|should)\b", q, re.I):
+    if re.match(r"\s*(why|how|when|can|could|does|do|did|should|find|compute|calculate|solve)\b", q, re.I):
         return None
-    if not (_DEFINE_RE.search(q) or len(q.split()) <= 6 or len(topics) > 1):
+    if not (_DEFINE_RE.search(q) or len(q.split()) <= 4 or len(topics) > 1):
         return None
     return "\n\n---\n\n".join(_single_card(t) for t in topics)
 
