@@ -539,8 +539,20 @@ FIX_CSS = """
 </style>
 """
 
+# "Topics" pill: floats just above the chat box, on the right
+TOPICS_CSS = """
+<style>
+.st-key-topics_box{position:fixed!important;bottom:5.3rem;top:auto;right:4.2rem;width:auto!important;z-index:99999!important;}
+.st-key-topics_box button{border-radius:999px!important;background:var(--soft)!important;border:1px solid #c9d5f3!important;
+ box-shadow:0 1px 3px rgba(31,42,68,.1);min-height:2rem;padding:0 .8rem!important;}
+.st-key-topics_box button *{color:var(--primary)!important;font-weight:600!important;font-size:.8rem!important;}
+@media (max-width:640px){.st-key-topics_box{right:3.6rem;bottom:calc(4.6rem + env(safe-area-inset-bottom,0px));}}
+</style>
+"""
+
 def inject_css(lined=False):
-    css = CSS.replace("__VARS__", LIGHT) + NOTEBOOK_CSS.replace("__LINES__", LINES if lined else "") + POLISH_CSS + FIX_CSS + BUBBLE_CSS
+    css = (CSS.replace("__VARS__", LIGHT) + NOTEBOOK_CSS.replace("__LINES__", LINES if lined else "")
+           + POLISH_CSS + FIX_CSS + BUBBLE_CSS + TOPICS_CSS)
     st.markdown(css, unsafe_allow_html=True)
 
 
@@ -1056,6 +1068,27 @@ def render_message(m, chat=None, i=0):
             components.html(copy_button_html(m["content"], f"{chat['id']}_{i}_a", "outside-copy-assistant"), height=30)
 
 
+# --- Topics popup: shows what the bot can do; clicking an example sends it to the chat ---------
+def pick_topic(text):
+    """A Topics example was clicked: it is sent to the chat like a typed message."""
+    ss.topic_pick = text
+
+
+def topics_popover():
+    with st.container(key="topics_box"):
+        with st.popover("Topics", icon=":material/menu_book:"):
+            st.markdown("**What I can help with**")
+            for gi, (group, examples) in enumerate(solver.TOPIC_GROUPS.items()):
+                st.markdown(f"**{group}**")
+                for ei, ex in enumerate(examples):
+                    st.button(ex, key=f"tp_{gi}_{ei}", use_container_width=True,
+                              on_click=pick_topic, args=(ex,))
+            st.markdown("**Or ask me things like…**")
+            for ti, ex in enumerate(solver.THEORY_EXAMPLES):
+                st.button(ex, key=f"tt_{ti}", use_container_width=True,
+                          on_click=pick_topic, args=(ex,))
+
+
 def page_chat():
     if ss.get("editing") and ss.editing[0] != ss.current:
         ss.editing = None
@@ -1071,6 +1104,7 @@ def page_chat():
             ss.viz = None
             save_history()
             resubmit = text
+    resubmit = resubmit or ss.pop("topic_pick", None)
     chat = get_chat()
     if chat and chat["messages"]:
         top1, top2 = st.columns([14, 1])
@@ -1090,6 +1124,7 @@ def page_chat():
               type="primary" if ss.use_ai else "secondary",
               help=("AI explanation is ON - click to turn it off" if ss.use_ai
                     else "AI explanation is OFF - click to turn it on"))
+    topics_popover()
     if ss.get("editing"):
         st.button("Editing message \u00b7 Cancel", icon=":material/close:", key="edit_cancel", on_click=cancel_edit,
                   help="Stop editing and keep the original message")
@@ -1292,7 +1327,7 @@ def render_transformation_visualizer():
     i_prime = (a * 1 + b * 0, c * 1 + d * 0)
     j_prime = (a * 0 + b * 1, c * 0 + d * 1)
     
-    st.caption(f"Transformed unit vector î → ({i_prime[0]:.1f}, {i_prime[1]:.1f}) | ĵ → ({j_prime[0]:.1f}, {j_prime[1]:.1f})")
+    st.caption(f"Transformed unit vector î → ({i_prime[0]:.1f}, {i_prime[1]:.1f}) | ĵ → ({j_prime[0]:.1f}, {j_prime[1]:.1f})")
 
 
 def page_tool(name):
