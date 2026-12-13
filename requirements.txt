@@ -3,3 +3,4 @@ sympy
 numpy
 plotly
 groq
+openai
