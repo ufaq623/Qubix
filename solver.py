@@ -246,16 +246,20 @@ EXPLAIN_SYSTEM = (
 )
 
 _ROUTE_SYSTEM = (
-    "You map linear algebra user prompts onto Qubix's supported operations. "
-    "Supported scope ONLY: minors, cofactors, cofactor expansion, inverse existence "
+    "You extract keywords and map linear algebra user prompts onto Qubix's supported operations. "
+    "Allowed scope ONLY: minors, cofactors, cofactor expansion, inverse existence "
     "(det(A) != 0, invertible / non-singular), adjugate method A^-1 = adj(A)/det(A), "
     "and matrix/vector transformations T(x) = Ax or 1-2 vector plotting. "
     "Return ONLY strict JSON with keys: "
-    '{"in_scope": bool, "kind": "command"|"theory"|"out_of_scope", '
-    '"command": str, "explain_more": bool}. '
-    "When kind is 'command', set 'command' to a clean canonical phrase using keywords "
-    "('cofactor', 'cofactor along row k', 'cofactor along col k', 'adjugate', 'inverse', "
-    "'transform ... on vector ...', 'plot vector ...') plus any matrix/vector from the prompt or context."
+    '{"in_scope": bool, "kind": "command"|"theory"|"ambiguous"|"out_of_scope", '
+    '"keywords": [str], "command": str, "explain_more": bool, "clarify": str}. '
+    "Set explain_more to true if the user asks for deeper explanation, intuition, or more detail. "
+    "Set kind to 'ambiguous' and write a short question in 'clarify' when the request is in scope "
+    "but missing a required matrix/vector or could mean multiple supported operations. "
+    "When kind is 'command', put extracted keywords in 'keywords' and set 'command' to a clean "
+    "canonical phrase using ('cofactor', 'cofactor along row k', 'cofactor along col k', "
+    "'adjugate', 'inverse', 'transform ... on vector ...', 'plot vector ...') plus any matrix/vector "
+    "from the prompt or context."
 )
 
 
