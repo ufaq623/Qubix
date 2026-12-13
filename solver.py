@@ -40,6 +40,13 @@ NUM_CTX = 1536
 DEFER_AI = False
 LAST = {"op": None, "defer_q": None, "card": None, "last_solved": None, "last_matrix": None}
 
+DEFAULT_SAMPLE_MATRIX = sp.Matrix([[1, 2], [3, 4]])
+DEFAULT_SAMPLE_VECTOR = sp.Matrix([1, 2])
+_SELF_PICK_RE = re.compile(
+    r"\b(take\s+any|any\s+(?:matrix|vector|one)|from\s+yourself|you\s+choose|pick\s+(?:one|any|a\s+matrix)|your\s+choice)\b",
+    re.I,
+)
+
 TAKEAWAYS = {
     "cofactor": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
     "adjugate": "adj(A) is the transpose of the cofactor matrix; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
@@ -834,10 +841,27 @@ def _solve_question_inner(question):
         if not vecs and hist_vecs:
             vecs = [hist_vecs[-1]]
 
+    # If user says "take any from yourself" / "you choose" on a follow-up, supply a sample matrix/vector
+    picked_sample = False
+    if _SELF_PICK_RE.search(q):
+        if not mats and re.search(
+            r"\b(inverse|invert|invertible|singular|non-?singular|adjugate|adjoint|adj|cofactor|minor|expansion|transform|map|mapping|image|apply)\b",
+            f"{history_block} {q}",
+            re.I,
+        ):
+            mats = [DEFAULT_SAMPLE_MATRIX.copy()]
+            picked_sample = True
+        if not vecs and re.search(r"\b(transform|map|mapping|image|apply|vector|plot)\b", f"{history_block} {q}", re.I):
+            vecs = [DEFAULT_SAMPLE_VECTOR.copy()]
+            picked_sample = True
+
     # 1. Direct keyword/SymPy execution first
-    out, solved = _execute_command(q, mats, vecs)
+    cmd_for_exec = f"{history_block[-400:]} {q}" if (picked_sample and history_block) else q
+    out, solved = _execute_command(cmd_for_exec, mats, vecs)
     if out is not None:
         if solved:
+            if picked_sample:
+                out = f"*Using sample matrix `{DEFAULT_SAMPLE_MATRIX.tolist()}`:*\n\n" + out
             LAST["last_solved"] = out
         return out, solved
 
