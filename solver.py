@@ -40,13 +40,6 @@ NUM_CTX = 1536
 DEFER_AI = False
 LAST = {"op": None, "defer_q": None, "card": None, "last_solved": None, "last_matrix": None}
 
-DEFAULT_SAMPLE_MATRIX = sp.Matrix([[1, 2], [3, 4]])
-DEFAULT_SAMPLE_VECTOR = sp.Matrix([1, 2])
-_SELF_PICK_RE = re.compile(
-    r"\b(?:take(?:\s+(?:any|it|one|some))?|\bany\s+(?:matrix|vector|one)|from\s+yourself|you\s+choose|pick\s+(?:one|any|a\s+matrix)|your\s+choice)\b",
-    re.I,
-)
-
 TAKEAWAYS = {
     "cofactor": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
     "adjugate": "adj(A) is the transpose of the cofactor matrix; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
@@ -253,20 +246,24 @@ EXPLAIN_SYSTEM = (
 )
 
 _ROUTE_SYSTEM = (
-    "You extract keywords and map linear algebra user prompts onto Qubix's supported operations. "
-    "Allowed scope ONLY: minors, cofactors, cofactor expansion, inverse existence "
-    "(det(A) != 0, invertible / non-singular), adjugate method A^-1 = adj(A)/det(A), "
-    "and matrix/vector transformations T(x) = Ax or 1-2 vector plotting. "
+    "You are the intent router for Qubix. Read the chat Context and the latest user Prompt together. "
+    "Check whether the user's request is in Qubix's allowed scope ONLY: "
+    "minors, cofactors, cofactor expansion, inverse existence (det(A) != 0, invertible / non-singular), "
+    "adjugate method A^-1 = adj(A)/det(A), and matrix/vector transformations T(x) = Ax or 1-2 vector plotting. "
     "Return ONLY strict JSON with keys: "
     '{"in_scope": bool, "kind": "command"|"theory"|"ambiguous"|"out_of_scope", '
-    '"keywords": [str], "command": str, "explain_more": bool, "clarify": str}. '
-    "Set explain_more to true if the user asks for deeper explanation, intuition, or more detail. "
-    "Set kind to 'ambiguous' and write a short question in 'clarify' when the request is in scope "
-    "but missing a required matrix/vector or could mean multiple supported operations. "
-    "When kind is 'command', put extracted keywords in 'keywords' and set 'command' to a clean "
-    "canonical phrase using ('cofactor', 'cofactor along row k', 'cofactor along col k', "
-    "'adjugate', 'inverse', 'transform ... on vector ...', 'plot vector ...') plus any matrix/vector "
-    "from the prompt or context."
+    '"keywords": [str], "command": str, "explain_more": bool, "clarify": str, "used_sample": bool}. '
+    "If the prompt is outside allowed scope (for example eigenvalues, determinants alone without inverse/cofactor/adjugate, "
+    "row reduction, dot/cross product alone, calculus, etc.), set in_scope=false and kind='out_of_scope'. "
+    "If the user is asking to compute something in scope (including follow-ups like 'take any from yourself' or "
+    "'take any other matrix' referring to an earlier operation like inverse/adjugate/cofactor/transform) "
+    "but omitted the numbers, pick a clean small example matrix/vector (different from any already used if they asked "
+    "for 'another'/'other'), set used_sample=true, and put the full runnable command in 'command' using "
+    "('cofactor ...', 'cofactor along row k ...', 'cofactor along col k ...', 'adjugate ...', "
+    "'inverse ...', 'transform ... on vector ...', 'plot vector ...'). "
+    "Only set kind='ambiguous' with a short question in 'clarify' if it is genuinely unclear which operation or "
+    "input is wanted even after reading Context. "
+    "Set explain_more=true if the user asks for deeper explanation, intuition, or more detail."
 )
 
 
@@ -372,17 +369,17 @@ def _stream(system, user, temperature=0.2, max_tokens=350):
 
 
 def _normalize_with_ai(question, history_block=""):
-    """Use Grok/Ollama to extract intent & canonical keywords for reworded prompts."""
+    """Use Grok/Ollama with conversation context to check scope, extract keywords, and build commands."""
     if _grok_client() is None and ollama is None:
         return None
-    ctx_snippet = _clean_history_for_prompt(history_block)[-800:] if history_block else ""
+    ctx_snippet = _clean_history_for_prompt(history_block)[-1400:] if history_block else ""
     user_payload = (
         f"Context:\n{ctx_snippet}\n\nPrompt: {question}"
         if ctx_snippet
         else f"Prompt: {question}"
     )
     try:
-        raw = _chat(_ROUTE_SYSTEM, user_payload, temperature=0.0, max_tokens=180)
+        raw = _chat(_ROUTE_SYSTEM, user_payload, temperature=0.0, max_tokens=220)
         match = re.search(r"\{.*\}", raw, re.S)
         if not match:
             return None
@@ -841,46 +838,14 @@ def _solve_question_inner(question):
         if not vecs and hist_vecs:
             vecs = [hist_vecs[-1]]
 
-    # If user says "take from yourself" / "you choose", supply a sample matrix/vector
-    picked_sample = False
-    if _SELF_PICK_RE.search(q):
-        if not mats and re.search(
-            r"\b(inverse|invert|invertible|singular|non-?singular|adjugate|adjoint|adj|cofactor|minor|expansion|transform|map|mapping|image|apply)\b",
-            f"{history_block} {q}",
-            re.I,
-        ):
-            mats = [DEFAULT_SAMPLE_MATRIX.copy()]
-            picked_sample = True
-        if not vecs and re.search(r"\b(transform|map|mapping|image|apply|vector|plot)\b", f"{history_block} {q}", re.I):
-            vecs = [DEFAULT_SAMPLE_VECTOR.copy()]
-            picked_sample = True
-
-    # 1. Direct keyword/SymPy execution first
-    cmd_for_exec = f"{history_block[-400:]} {q}" if (picked_sample and history_block) else q
-    out, solved = _execute_command(cmd_for_exec, mats, vecs)
+    # 1. Direct keyword/SymPy execution when explicit inputs + operation are present
+    out, solved = _execute_command(q, mats, vecs)
     if out is not None:
         if solved:
-            if picked_sample:
-                note = f"\n\n*Using sample matrix `{DEFAULT_SAMPLE_MATRIX.tolist()}`.*\n\n"
-                if "\n\n" in out:
-                    head, rest = out.split("\n\n", 1)
-                    out = head + note + rest
-                else:
-                    out = out + note
             LAST["last_solved"] = out
         return out, solved
 
-    if not mats and not vecs and re.search(
-        r"\b(find|compute|calculate|solve|plot|draw|graph)\b.*\b(inverse|adjugate|adjoint|adj|cofactor|minor|expansion|transform|vector)\b",
-        q,
-        re.I,
-    ):
-        return (
-            "Which matrix or vector would you like me to use?"
-            + _hint("inverse [[1, 2], [3, 4]]")
-        ), False
-
-    # 2. Extract keywords / normalize reworded prompts or unclear question types via Grok/Ollama
+    # 2. Route prompt + conversation context through Grok/Ollama for scope, context & keyword extraction
     route = _normalize_with_ai(q, history_block)
     wants_more = bool(_EXPLAIN_MORE_RE.search(q))
     if isinstance(route, dict):
@@ -900,13 +865,20 @@ def _solve_question_inner(question):
                 n_mats, n_vecs, _ = extract_inputs(norm_cmd)
                 use_mats = n_mats or mats
                 use_vecs = n_vecs or vecs
-                if not use_mats and history_block:
+                if not use_mats and history_block and not route.get("used_sample"):
                     h_mats, h_vecs = _extract_history_inputs(history_block)
                     use_mats = h_mats[-1:] if h_mats else []
                     use_vecs = use_vecs or (h_vecs[-1:] if h_vecs else [])
                 out2, solved2 = _execute_command(norm_cmd, use_mats, use_vecs)
                 if out2 is not None:
                     if solved2:
+                        if route.get("used_sample") and use_mats:
+                            note = f"\n\n*Using sample matrix `{use_mats[0].tolist()}`.*\n\n"
+                            if "\n\n" in out2:
+                                head, rest = out2.split("\n\n", 1)
+                                out2 = head + note + rest
+                            else:
+                                out2 = out2 + note
                         LAST["last_solved"] = out2
                     return out2, solved2
 
