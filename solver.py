@@ -81,7 +81,7 @@ TOPIC_GROUPS = {
 }
 THEORY_EXAMPLES = [
     "Why is a singular matrix not invertible?",
-    "Which row should I expand along?",
+    "Why does cofactor expansion work along any row?",
 ]
  
 OUT_OF_TOPIC_TEXT = (
@@ -186,6 +186,12 @@ _TOPIC_PATTERNS = [
     ("transform", r"\b(?:transform|transformation|transformations|mapping|map)\b"),
 ]
  
+# A question that starts like this is a THEORY question: it must never "borrow" a matrix from earlier chat
+_THEORY_START_RE = re.compile(
+    r"\s*(why|what|how|when|which|where|who|can|could|does|do|did|is|are|should|explain|define|describe|compare)\b",
+    re.I,
+)
+
 _FOLLOW_UP_EXPLAIN_RE = re.compile(
     r"\b(explain|simpler|simply|clarify|break\s+it\s+down|why|how|that\s+step|previous\s+step|last\s+step)\b",
     re.I,
@@ -254,7 +260,7 @@ def _fallback_follow_up_explanation(history_block, current_q):
         )
     if topic == "transform":
         return (
-            f"**Detailed recap:**{mat_note} $T(\\mathbf{x}) = A\\mathbf{x}$ applies linear matrix multiplication to vector $\\mathbf{x}$, "
+            f"**Detailed recap:**{mat_note} $T(\\mathbf{{x}}) = A\\mathbf{{x}}$ applies linear matrix multiplication to vector $\\mathbf{{x}}$, "
             "combining the columns of $A$ with weights from $\\mathbf{x}$ (or taking row-by-vector dot products)."
         )
     return (
@@ -272,6 +278,8 @@ TUTOR_SYSTEM = (
     "(2) inverse existence (det(A) != 0, invertible / non-singular) and the "
     "adjugate formula A^(-1) = adj(A) / det(A), and (3) matrix/vector "
     "transformations T(x) = Ax. Never alter numbers from a verified calculation. "
+    "For a general question (which row or column, why, when), state the general rule first; "
+    "use numbers from the chat only if they clearly help. "
     "Never write plotting code. Close every $...$ pair on the same line, and "
     "never use \\begin{matrix}, \\left[, \\right], \\textcolor, or \\cancel."
 )
@@ -279,7 +287,8 @@ TUTOR_SYSTEM = (
 EXPLAIN_SYSTEM = (
     "You are a linear algebra tutor. Explain the main idea clearly and concisely in plain words. "
     "Never invent acronyms or names for the method. Prefer plain numbers over big matrices, and always finish your last sentence. "
-    "preserving all exact numbers from the solver output, and give one practical tip "
+    "Preserve all exact numbers from the solver output. Describe ONLY what the solver output shows; never describe steps that are not shown. "
+    "Give one practical tip "
     "to avoid common sign/index/dimension mistakes. Close every $...$ pair on the same line."
 )
  
@@ -920,7 +929,7 @@ def _solve_question_inner(question):
         ), False
  
     # Inherit matrix/vector from prior conversation turns when omitted in follow-ups
-    if not mats and history_block and re.search(
+    if not mats and history_block and not _THEORY_START_RE.match(q) and re.search(
         r"\b(cofactor|minor|adjugate|adjoint|adj|inverse|invert|invertible|singular|non-?singular|transform|map|mapping|image|apply|det|determinant)\b",
         q,
         re.I,
