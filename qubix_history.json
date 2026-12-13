@@ -1,0 +1,1043 @@
+[
+ {
+  "id": "b3abacbb",
+  "title": "hi",
+  "created": "2026-11-25 16:43",
+  "messages": [
+   {
+    "role": "user",
+    "content": "hi",
+    "time": "16:43"
+   },
+   {
+    "role": "assistant",
+    "content": "Hi! I'm Qubix. Ask me about **minors, cofactors, and cofactor expansion**, **inverse existence ($\\det(A) \\neq 0$, non-singular) and the adjugate method** ($A^{-1} = \\operatorname{adj}(A)/\\det(A)$), or **matrix / vector transformations**.",
+    "takeaway": null,
+    "ai": null,
+    "time": "16:43"
+   },
+   {
+    "role": "user",
+    "content": "what is minors",
+    "time": "16:43"
+   },
+   {
+    "role": "assistant",
+    "content": "**Minor $M_{ij}$**\n\nThe minor $M_{ij}$ of an entry $a_{ij}$ is the determinant of the smaller matrix left after deleting **row $i$** and **column $j$**.\n\n**Example:**\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\nDelete row 1 and column 1, only $4$ is left, so $M_{1,1} = 4$. Delete row 1 and column 2, only $3$ is left, so $M_{1,2} = 3$. In the same way $M_{2,1} = 2$ and $M_{2,2} = 1$.\n\n$$M = \\left[\\begin{matrix}4 & 3\\\\2 & 1\\end{matrix}\\right]$$\n\nTry it: `cofactor [[1, 2], [3, 4]]`",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "16:43"
+   },
+   {
+    "role": "user",
+    "content": "explain minors  with real world example where it is used",
+    "time": "16:44"
+   },
+   {
+    "role": "assistant",
+    "content": "**Minor $M_{ij}$**\n\nThe minor $M_{ij}$ of an entry $a_{ij}$ is the determinant of the smaller matrix left after deleting **row $i$** and **column $j$**.\n\n**Example:**\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\nDelete row 1 and column 1, only $4$ is left, so $M_{1,1} = 4$. Delete row 1 and column 2, only $3$ is left, so $M_{1,2} = 3$. In the same way $M_{2,1} = 2$ and $M_{2,2} = 1$.\n\n$$M = \\left[\\begin{matrix}4 & 3\\\\2 & 1\\end{matrix}\\right]$$\n\nTry it: `cofactor [[1, 2], [3, 4]]`",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "16:44"
+   },
+   {
+    "role": "user",
+    "content": "cofactor [[1, 2], [3, 4]]",
+    "time": "16:45"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: delete row 1, col 1 $\\implies M_{1,1} = 4$\n- $M_{1,2}$: delete row 1, col 2 $\\implies M_{1,2} = 3$\n- $M_{2,1}$: delete row 2, col 1 $\\implies M_{2,1} = 2$\n- $M_{2,2}$: delete row 2, col 2 $\\implies M_{2,2} = 1$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}4 & 3\\\\2 & 1\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(4) = 4$, $C_{1,2} = (-1)(3) = -3$\n- **Row 2:** $C_{2,1} = (-1)(2) = -2$, $C_{2,2} = (+1)(1) = 1$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}4 & -3\\\\-2 & 1\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (1)(4) = 4$\n- $a_{1,2} C_{1,2} = (2)(-3) = -6$\n\n$$\\det(A) = (1)(4) + (2)(-3) = 4 - 6 = -2$$\n\n### Final answer\n\n$$C = \\left[\\begin{matrix}4 & -3\\\\-2 & 1\\end{matrix}\\right]$$\n**Cofactor expansion determinant (row 1):** $\\det(A) = -2$",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "16:45"
+   },
+   {
+    "role": "user",
+    "content": "transform  [[1, 2], [3, 4]] on [5,6]",
+    "time": "16:47"
+   },
+   {
+    "role": "assistant",
+    "content": "### Step 1: Linear transformation $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\n$$\\mathbf{x} = \\left[\\begin{matrix}5\\\\6\\end{matrix}\\right]$$\n\n### Step 2: Compute $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$T(\\mathbf{x}) = \\left[\\begin{matrix}17\\\\39\\end{matrix}\\right]$$\n\nExistence check: $\\det(A) = -2$, invertible (non-singular).",
+    "takeaway": "A matrix transformation T(x) = Ax maps input x to output Ax.",
+    "ai": null,
+    "time": "16:47"
+   }
+  ],
+  "branches": {
+   "4": {
+    "vers": [
+     {
+      "msgs": [
+       {
+        "role": "user",
+        "content": "explain with real world example where it is used",
+        "time": "16:44"
+       },
+       {
+        "role": "assistant",
+        "content": "Right now, Qubix covers **minors, cofactors, and cofactor expansion**, **inverse existence ($\\det(A) \\neq 0$, invertible / non-singular)** and the **adjugate method ($A^{-1} = \\operatorname{adj}(A)/\\det(A)$)**, and **matrix / vector transformations**.\n\nTry one of these instead:\n- `cofactor [[2, 0, 1], [1, 3, 2], [1, 1, 1]]`\n- `cofactor along col 2 [[2, 0, 1], [1, 3, 2], [1, 1, 1]]`\n- `adjugate [[1, 2], [3, 4]]`\n- `inverse [[1, 2], [3, 4]]`\n- `transform [[0, -1], [1, 0]] on vector [1, 2]`\n- `plot vector [1, 2, 3]`\n- `plot vectors [1, 2] and [2, -1]`",
+        "takeaway": null,
+        "ai": null,
+        "time": "16:44"
+       }
+      ],
+      "sub": {}
+     },
+     null
+    ],
+    "cur": 1
+   }
+  }
+ },
+ {
+  "id": "6a280f24",
+  "title": "Hello",
+  "created": "2026-11-25 09:15",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hello",
+    "time": "09:15"
+   },
+   {
+    "role": "assistant",
+    "content": "Hi! I'm Qubix. Ask me about **minors, cofactors, and cofactor expansion**, **inverse existence ($\\det(A) \\neq 0$, non-singular) and the adjugate method** ($A^{-1} = \\operatorname{adj}(A)/\\det(A)$), or **matrix / vector transformations**.",
+    "takeaway": null,
+    "ai": null,
+    "time": "09:15"
+   },
+   {
+    "role": "user",
+    "content": "what is matrix transformation ",
+    "time": "09:15"
+   },
+   {
+    "role": "assistant",
+    "content": "**Matrix transformation**\n\nA matrix transformation takes a vector $\\mathbf{x}$, multiplies it by a matrix $A$, and gives a new vector: $T(\\mathbf{x}) = A\\mathbf{x}$. It is *linear*, so it keeps lines straight and keeps the origin fixed. An $m \\times n$ matrix sends vectors with $n$ entries to vectors with $m$ entries.\n\nThink of two basic steps. $\\mathbf{e}_1 = \\begin{bmatrix}1\\\\0\\end{bmatrix}$ means *one step right* and $\\mathbf{e}_2 = \\begin{bmatrix}0\\\\1\\end{bmatrix}$ means *one step up*. When $A$ multiplies them, you just get the columns of $A$: $A\\mathbf{e}_1$ = column 1 and $A\\mathbf{e}_2$ = column 2. So **the columns of $A$ tell you where 'right' and 'up' land after the transformation.** Any vector $(x, y)$ is just $x$ steps right + $y$ steps up, so it lands at $x\\cdot(\\text{column 1}) + y\\cdot(\\text{column 2})$.\n\n**Example (rotate by 90°):**\n\n$$A = \\left[\\begin{matrix}0 & -1\\\\1 & 0\\end{matrix}\\right]$$\n\n$$\\mathbf{x} = \\left[\\begin{matrix}1\\\\2\\end{matrix}\\right]$$\n\nHere column 1 is $(0, 1)$, so *right* lands on *up*. Column 2 is $(-1, 0)$, so *up* lands on *left*. Our vector $(1, 2)$ is 1 step right + 2 steps up, so:\n\n$$T(\\mathbf{x}) = A\\mathbf{x} = 1\\begin{bmatrix}0\\\\1\\end{bmatrix} + 2\\begin{bmatrix}-1\\\\0\\end{bmatrix} = \\left[\\begin{matrix}-2\\\\1\\end{matrix}\\right]$$\n\nSo the point $(1, 2)$ moves to $(-2, 1)$.\n\n**Other common ones:** scaling $\\begin{bmatrix}2&0\\\\0&3\\end{bmatrix}$, reflection $\\begin{bmatrix}1&0\\\\0&-1\\end{bmatrix}$, shear $\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$.\n\nTry it: `transform [[0, -1], [1, 0]] on vector [1, 2]`",
+    "takeaway": "A matrix transformation T(x) = Ax maps input x to output Ax.",
+    "ai": null,
+    "time": "09:15"
+   },
+   {
+    "role": "user",
+    "content": "cofactor on 2 3 / 4 5",
+    "time": "09:15"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}2 & 3\\\\4 & 5\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: delete row 1, col 1 $\\implies M_{1,1} = 5$\n- $M_{1,2}$: delete row 1, col 2 $\\implies M_{1,2} = 4$\n- $M_{2,1}$: delete row 2, col 1 $\\implies M_{2,1} = 3$\n- $M_{2,2}$: delete row 2, col 2 $\\implies M_{2,2} = 2$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}5 & 4\\\\3 & 2\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(5) = 5$, $C_{1,2} = (-1)(4) = -4$\n- **Row 2:** $C_{2,1} = (-1)(3) = -3$, $C_{2,2} = (+1)(2) = 2$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}5 & -4\\\\-3 & 2\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (2)(5) = 10$\n- $a_{1,2} C_{1,2} = (3)(-4) = -12$\n\n$$\\det(A) = (2)(5) + (3)(-4) = 10 - 12 = -2$$\n\n### Final answer\n\n$$C = \\left[\\begin{matrix}5 & -4\\\\-3 & 2\\end{matrix}\\right]$$\n**Cofactor expansion determinant (row 1):** $\\det(A) = -2$",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "09:15"
+   },
+   {
+    "role": "user",
+    "content": "transform [[1,2],[3,5]] on [1,-1]",
+    "time": "09:16"
+   },
+   {
+    "role": "assistant",
+    "content": "### Step 1: Linear transformation $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 5\\end{matrix}\\right]$$\n\n$$\\mathbf{x} = \\left[\\begin{matrix}1\\\\-1\\end{matrix}\\right]$$\n\n### Step 2: Compute $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$T(\\mathbf{x}) = \\left[\\begin{matrix}-1\\\\-2\\end{matrix}\\right]$$\n\nExistence check: $\\det(A) = -1$, invertible (non-singular).",
+    "takeaway": "A matrix transformation T(x) = Ax maps input x to output Ax.",
+    "ai": null,
+    "time": "09:16"
+   },
+   {
+    "role": "user",
+    "content": "who are u",
+    "time": "09:17"
+   },
+   {
+    "role": "assistant",
+    "content": "Right now, Qubix covers **minors, cofactors, and cofactor expansion**, **inverse existence ($\\det(A) \\neq 0$, invertible / non-singular)** and the **adjugate method ($A^{-1} = \\operatorname{adj}(A)/\\det(A)$)**, and **matrix / vector transformations**.\n\nTry one of these instead:\n- `cofactor [[2, 0, 1], [1, 3, 2], [1, 1, 1]]`\n- `cofactor along col 2 [[2, 0, 1], [1, 3, 2], [1, 1, 1]]`\n- `adjugate [[1, 2], [3, 4]]`\n- `inverse [[1, 2], [3, 4]]`\n- `transform [[0, -1], [1, 0]] on vector [1, 2]`\n- `plot vector [1, 2, 3]`\n- `plot vectors [1, 2] and [2, -1]`",
+    "takeaway": null,
+    "ai": null,
+    "time": "09:17"
+   },
+   {
+    "role": "user",
+    "content": "give 6*6 matrix",
+    "time": "23:38"
+   },
+   {
+    "role": "assistant",
+    "content": "Right now, Qubix covers **minors, cofactors, and cofactor expansion**, **inverse existence ($\\det(A) \\neq 0$, invertible / non-singular)** and the **adjugate method ($A^{-1} = \\operatorname{adj}(A)/\\det(A)$)**, and **matrix / vector transformations**.\n\nTry one of these instead:\n- `cofactor [[2, 0, 1], [1, 3, 2], [1, 1, 1]]`\n- `cofactor along col 2 [[2, 0, 1], [1, 3, 2], [1, 1, 1]]`\n- `adjugate [[1, 2], [3, 4]]`\n- `inverse [[1, 2], [3, 4]]`\n- `transform [[0, -1], [1, 0]] on vector [1, 2]`\n- `plot vector [1, 2, 3]`\n- `plot vectors [1, 2] and [2, -1]`",
+    "takeaway": null,
+    "ai": null,
+    "time": "23:38"
+   },
+   {
+    "role": "user",
+    "content": "Find the determinant of [[2,1,0,3,1,0],[1,3,2,0,1,1],[0,1,4,1,0,2],[3,0,1,2,1,0],[1,2,0,1,3,1],[0,1,1,0,2,4]] using cofactor expansion along row 1",
+    "time": "23:39"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}2 & 1 & 0 & 3 & 1 & 0\\\\1 & 3 & 2 & 0 & 1 & 1\\\\0 & 1 & 4 & 1 & 0 & 2\\\\3 & 0 & 1 & 2 & 1 & 0\\\\1 & 2 & 0 & 1 & 3 & 1\\\\0 & 1 & 1 & 0 & 2 & 4\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\left[\\begin{matrix}3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 34$\n- $M_{1,2}$: $\\det\\left[\\begin{matrix}1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{1,3}$: $\\det\\left[\\begin{matrix}1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{1,4}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 170$\n- $M_{1,5}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = 136$\n- $M_{1,6}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = 68$\n- $M_{2,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 105$\n- $M_{2,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -153$\n- $M_{2,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -33$\n- $M_{2,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 81$\n- $M_{2,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -120$\n- $M_{2,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -30$\n- $M_{3,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 107$\n- $M_{3,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -51$\n- $M_{3,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -123$\n- $M_{3,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 67$\n- $M_{3,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -64$\n- $M_{3,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -50$\n- $M_{4,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 162$\n- $M_{4,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{4,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 54$\n- $M_{4,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 90$\n- $M_{4,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = 48$\n- $M_{4,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = 12$\n- $M_{5,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 115$\n- $M_{5,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -51$\n- $M_{5,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -75$\n- $M_{5,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 11$\n- $M_{5,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -248$\n- $M_{5,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -130$\n- $M_{6,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\end{matrix}\\right] = 56$\n- $M_{6,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\end{matrix}\\right] = 0$\n- $M_{6,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\end{matrix}\\right] = -72$\n- $M_{6,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\end{matrix}\\right] = 16$\n- $M_{6,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\end{matrix}\\right] = -64$\n- $M_{6,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\end{matrix}\\right] = -152$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}34 & 102 & 102 & 170 & 136 & 68\\\\105 & -153 & -33 & 81 & -120 & -30\\\\107 & -51 & -123 & 67 & -64 & -50\\\\162 & 102 & 54 & 90 & 48 & 12\\\\115 & -51 & -75 & 11 & -248 & -130\\\\56 & 0 & -72 & 16 & -64 & -152\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(34) = 34$, $C_{1,2} = (-1)(102) = -102$, $C_{1,3} = (+1)(102) = 102$, $C_{1,4} = (-1)(170) = -170$, $C_{1,5} = (+1)(136) = 136$, $C_{1,6} = (-1)(68) = -68$\n- **Row 2:** $C_{2,1} = (-1)(105) = -105$, $C_{2,2} = (+1)(-153) = -153$, $C_{2,3} = (-1)(-33) = 33$, $C_{2,4} = (+1)(81) = 81$, $C_{2,5} = (-1)(-120) = 120$, $C_{2,6} = (+1)(-30) = -30$\n- **Row 3:** $C_{3,1} = (+1)(107) = 107$, $C_{3,2} = (-1)(-51) = 51$, $C_{3,3} = (+1)(-123) = -123$, $C_{3,4} = (-1)(67) = -67$, $C_{3,5} = (+1)(-64) = -64$, $C_{3,6} = (-1)(-50) = 50$\n- **Row 4:** $C_{4,1} = (-1)(162) = -162$, $C_{4,2} = (+1)(102) = 102$, $C_{4,3} = (-1)(54) = -54$, $C_{4,4} = (+1)(90) = 90$, $C_{4,5} = (-1)(48) = -48$, $C_{4,6} = (+1)(12) = 12$\n- **Row 5:** $C_{5,1} = (+1)(115) = 115$, $C_{5,2} = (-1)(-51) = 51$, $C_{5,3} = (+1)(-75) = -75$, $C_{5,4} = (-1)(11) = -11$, $C_{5,5} = (+1)(-248) = -248$, $C_{5,6} = (-1)(-130) = 130$\n- **Row 6:** $C_{6,1} = (-1)(56) = -56$, $C_{6,2} = (+1)(0) = 0$, $C_{6,3} = (-1)(-72) = 72$, $C_{6,4} = (+1)(16) = 16$, $C_{6,5} = (-1)(-64) = 64$, $C_{6,6} = (+1)(-152) = -152$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}34 & -102 & 102 & -170 & 136 & -68\\\\-105 & -153 & 33 & 81 & 120 & -30\\\\107 & 51 & -123 & -67 & -64 & 50\\\\-162 & 102 & -54 & 90 & -48 & 12\\\\115 & 51 & -75 & -11 & -248 & 130\\\\-56 & 0 & 72 & 16 & 64 & -152\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (2)(34) = 68$\n- $a_{1,2} C_{1,2} = (1)(-102) = -102$\n- $a_{1,3} C_{1,3} = (0)(102) = 0$\n- $a_{1,4} C_{1,4} = (3)(-170) = -510$\n- $a_{1,5} C_{1,5} = (1)(136) = 136$\n- $a_{1,6} C_{1,6} = (0)(-68) = 0$\n\n$$\\det(A) = (2)(34) + (1)(-102) + (0)(102) + (3)(-170) + (1)(136) + (0)(-68) = 68 - 102 + 0 - 510 + 136 + 0 = -408$$\n\n### Final answer\n\n$$C = \\left[\\begin{matrix}34 & -102 & 102 & -170 & 136 & -68\\\\-105 & -153 & 33 & 81 & 120 & -30\\\\107 & 51 & -123 & -67 & -64 & 50\\\\-162 & 102 & -54 & 90 & -48 & 12\\\\115 & 51 & -75 & -11 & -248 & 130\\\\-56 & 0 & 72 & 16 & 64 & -152\\end{matrix}\\right]$$\n**Cofactor expansion determinant (row 1):** $\\det(A) = -408$",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "23:39"
+   },
+   {
+    "role": "user",
+    "content": "Find the inverse of [[2,1,0,3,1,0],[1,3,2,0,1,1],[0,1,4,1,0,2],[3,0,1,2,1,0],[1,2,0,1,3,1],[0,1,1,0,2,4]]",
+    "time": "23:40"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}2 & 1 & 0 & 3 & 1 & 0\\\\1 & 3 & 2 & 0 & 1 & 1\\\\0 & 1 & 4 & 1 & 0 & 2\\\\3 & 0 & 1 & 2 & 1 & 0\\\\1 & 2 & 0 & 1 & 3 & 1\\\\0 & 1 & 1 & 0 & 2 & 4\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\left[\\begin{matrix}3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 34$\n- $M_{1,2}$: $\\det\\left[\\begin{matrix}1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{1,3}$: $\\det\\left[\\begin{matrix}1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{1,4}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 170$\n- $M_{1,5}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = 136$\n- $M_{1,6}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = 68$\n- $M_{2,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 105$\n- $M_{2,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -153$\n- $M_{2,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -33$\n- $M_{2,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 81$\n- $M_{2,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -120$\n- $M_{2,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -30$\n- $M_{3,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 107$\n- $M_{3,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -51$\n- $M_{3,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -123$\n- $M_{3,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 67$\n- $M_{3,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -64$\n- $M_{3,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -50$\n- $M_{4,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 162$\n- $M_{4,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{4,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 54$\n- $M_{4,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 90$\n- $M_{4,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = 48$\n- $M_{4,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = 12$\n- $M_{5,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 115$\n- $M_{5,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -51$\n- $M_{5,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -75$\n- $M_{5,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 11$\n- $M_{5,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -248$\n- $M_{5,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -130$\n- $M_{6,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\end{matrix}\\right] = 56$\n- $M_{6,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\end{matrix}\\right] = 0$\n- $M_{6,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\end{matrix}\\right] = -72$\n- $M_{6,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\end{matrix}\\right] = 16$\n- $M_{6,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\end{matrix}\\right] = -64$\n- $M_{6,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\end{matrix}\\right] = -152$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}34 & 102 & 102 & 170 & 136 & 68\\\\105 & -153 & -33 & 81 & -120 & -30\\\\107 & -51 & -123 & 67 & -64 & -50\\\\162 & 102 & 54 & 90 & 48 & 12\\\\115 & -51 & -75 & 11 & -248 & -130\\\\56 & 0 & -72 & 16 & -64 & -152\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(34) = 34$, $C_{1,2} = (-1)(102) = -102$, $C_{1,3} = (+1)(102) = 102$, $C_{1,4} = (-1)(170) = -170$, $C_{1,5} = (+1)(136) = 136$, $C_{1,6} = (-1)(68) = -68$\n- **Row 2:** $C_{2,1} = (-1)(105) = -105$, $C_{2,2} = (+1)(-153) = -153$, $C_{2,3} = (-1)(-33) = 33$, $C_{2,4} = (+1)(81) = 81$, $C_{2,5} = (-1)(-120) = 120$, $C_{2,6} = (+1)(-30) = -30$\n- **Row 3:** $C_{3,1} = (+1)(107) = 107$, $C_{3,2} = (-1)(-51) = 51$, $C_{3,3} = (+1)(-123) = -123$, $C_{3,4} = (-1)(67) = -67$, $C_{3,5} = (+1)(-64) = -64$, $C_{3,6} = (-1)(-50) = 50$\n- **Row 4:** $C_{4,1} = (-1)(162) = -162$, $C_{4,2} = (+1)(102) = 102$, $C_{4,3} = (-1)(54) = -54$, $C_{4,4} = (+1)(90) = 90$, $C_{4,5} = (-1)(48) = -48$, $C_{4,6} = (+1)(12) = 12$\n- **Row 5:** $C_{5,1} = (+1)(115) = 115$, $C_{5,2} = (-1)(-51) = 51$, $C_{5,3} = (+1)(-75) = -75$, $C_{5,4} = (-1)(11) = -11$, $C_{5,5} = (+1)(-248) = -248$, $C_{5,6} = (-1)(-130) = 130$\n- **Row 6:** $C_{6,1} = (-1)(56) = -56$, $C_{6,2} = (+1)(0) = 0$, $C_{6,3} = (-1)(-72) = 72$, $C_{6,4} = (+1)(16) = 16$, $C_{6,5} = (-1)(-64) = 64$, $C_{6,6} = (+1)(-152) = -152$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}34 & -102 & 102 & -170 & 136 & -68\\\\-105 & -153 & 33 & 81 & 120 & -30\\\\107 & 51 & -123 & -67 & -64 & 50\\\\-162 & 102 & -54 & 90 & -48 & 12\\\\115 & 51 & -75 & -11 & -248 & 130\\\\-56 & 0 & 72 & 16 & 64 & -152\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (2)(34) = 68$\n- $a_{1,2} C_{1,2} = (1)(-102) = -102$\n- $a_{1,3} C_{1,3} = (0)(102) = 0$\n- $a_{1,4} C_{1,4} = (3)(-170) = -510$\n- $a_{1,5} C_{1,5} = (1)(136) = 136$\n- $a_{1,6} C_{1,6} = (0)(-68) = 0$\n\n$$\\det(A) = (2)(34) + (1)(-102) + (0)(102) + (3)(-170) + (1)(136) + (0)(-68) = 68 - 102 + 0 - 510 + 136 + 0 = -408$$\n\n### Step 4: Adjugate matrix $\\operatorname{adj}(A) = C^T$\n\n$$\\operatorname{adj}(A) = \\left[\\begin{matrix}34 & -105 & 107 & -162 & 115 & -56\\\\-102 & -153 & 51 & 102 & 51 & 0\\\\102 & 33 & -123 & -54 & -75 & 72\\\\-170 & 81 & -67 & 90 & -11 & 16\\\\136 & 120 & -64 & -48 & -248 & 64\\\\-68 & -30 & 50 & 12 & 130 & -152\\end{matrix}\\right]$$\n### Step 5: Check invertibility ($\\det(A) \\neq 0$)\n\n$$\\det(A) = -408$$\n\n### Final answer: $A^{-1} = \\frac{1}{\\det(A)}\\operatorname{adj}(A)$\n\n$$A^{-1} = \\left[\\begin{matrix}- \\frac{1}{12} & \\frac{35}{136} & - \\frac{107}{408} & \\frac{27}{68} & - \\frac{115}{408} & \\frac{7}{51}\\\\\\frac{1}{4} & \\frac{3}{8} & - \\frac{1}{8} & - \\frac{1}{4} & - \\frac{1}{8} & 0\\\\- \\frac{1}{4} & - \\frac{11}{136} & \\frac{41}{136} & \\frac{9}{68} & \\frac{25}{136} & - \\frac{3}{17}\\\\\\frac{5}{12} & - \\frac{27}{136} & \\frac{67}{408} & - \\frac{15}{68} & \\frac{11}{408} & - \\frac{2}{51}\\\\- \\frac{1}{3} & - \\frac{5}{17} & \\frac{8}{51} & \\frac{2}{17} & \\frac{31}{51} & - \\frac{8}{51}\\\\\\frac{1}{6} & \\frac{5}{68} & - \\frac{25}{204} & - \\frac{1}{34} & - \\frac{65}{204} & \\frac{19}{51}\\end{matrix}\\right]$$\n**Verification:** $A \\cdot A^{-1} = I_6$ holds (**True**).",
+    "takeaway": "A square matrix A is invertible (non-singular) iff det(A) ≠ 0; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
+    "ai": null,
+    "time": "23:40"
+   },
+   {
+    "role": "user",
+    "content": "Find the inverse of [[2,1,0,3,1,0],[1,3,2,0,1,1],[0,1,4,1,0,2],[3,0,1,2,1,0],[1,2,0,1,3,1],[0,1,1,0,2,4]]\n\n",
+    "time": "23:47"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$\nA = \\begin{bmatrix}2 & 1 & 0 & 3 & 1 & 0 \\[4pt] 1 & 3 & 2 & 0 & 1 & 1 \\[4pt] 0 & 1 & 4 & 1 & 0 & 2 \\[4pt] 3 & 0 & 1 & 2 & 1 & 0 \\[4pt] 1 & 2 & 0 & 1 & 3 & 1 \\[4pt] 0 & 1 & 1 & 0 & 2 & 4\\end{bmatrix}\n$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\left[\\begin{matrix}3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 34$\n- $M_{1,2}$: $\\det\\left[\\begin{matrix}1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{1,3}$: $\\det\\left[\\begin{matrix}1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{1,4}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 170$\n- $M_{1,5}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = 136$\n- $M_{1,6}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = 68$\n- $M_{2,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 105$\n- $M_{2,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -153$\n- $M_{2,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -33$\n- $M_{2,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 81$\n- $M_{2,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -120$\n- $M_{2,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -30$\n- $M_{3,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 107$\n- $M_{3,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -51$\n- $M_{3,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -123$\n- $M_{3,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 67$\n- $M_{3,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -64$\n- $M_{3,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -50$\n- $M_{4,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 162$\n- $M_{4,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{4,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 54$\n- $M_{4,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 90$\n- $M_{4,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = 48$\n- $M_{4,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = 12$\n- $M_{5,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 115$\n- $M_{5,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -51$\n- $M_{5,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -75$\n- $M_{5,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 11$\n- $M_{5,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -248$\n- $M_{5,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -130$\n- $M_{6,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\end{matrix}\\right] = 56$\n- $M_{6,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\end{matrix}\\right] = 0$\n- $M_{6,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\end{matrix}\\right] = -72$\n- $M_{6,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\end{matrix}\\right] = 16$\n- $M_{6,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\end{matrix}\\right] = -64$\n- $M_{6,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\end{matrix}\\right] = -152$\n\nMinors matrix:\n\n$$\nM = \\begin{bmatrix}34 & 102 & 102 & 170 & 136 & 68 \\[4pt] 105 & -153 & -33 & 81 & -120 & -30 \\[4pt] 107 & -51 & -123 & 67 & -64 & -50 \\[4pt] 162 & 102 & 54 & 90 & 48 & 12 \\[4pt] 115 & -51 & -75 & 11 & -248 & -130 \\[4pt] 56 & 0 & -72 & 16 & -64 & -152\\end{bmatrix}\n$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(34) = 34$, $C_{1,2} = (-1)(102) = -102$, $C_{1,3} = (+1)(102) = 102$, $C_{1,4} = (-1)(170) = -170$, $C_{1,5} = (+1)(136) = 136$, $C_{1,6} = (-1)(68) = -68$\n- **Row 2:** $C_{2,1} = (-1)(105) = -105$, $C_{2,2} = (+1)(-153) = -153$, $C_{2,3} = (-1)(-33) = 33$, $C_{2,4} = (+1)(81) = 81$, $C_{2,5} = (-1)(-120) = 120$, $C_{2,6} = (+1)(-30) = -30$\n- **Row 3:** $C_{3,1} = (+1)(107) = 107$, $C_{3,2} = (-1)(-51) = 51$, $C_{3,3} = (+1)(-123) = -123$, $C_{3,4} = (-1)(67) = -67$, $C_{3,5} = (+1)(-64) = -64$, $C_{3,6} = (-1)(-50) = 50$\n- **Row 4:** $C_{4,1} = (-1)(162) = -162$, $C_{4,2} = (+1)(102) = 102$, $C_{4,3} = (-1)(54) = -54$, $C_{4,4} = (+1)(90) = 90$, $C_{4,5} = (-1)(48) = -48$, $C_{4,6} = (+1)(12) = 12$\n- **Row 5:** $C_{5,1} = (+1)(115) = 115$, $C_{5,2} = (-1)(-51) = 51$, $C_{5,3} = (+1)(-75) = -75$, $C_{5,4} = (-1)(11) = -11$, $C_{5,5} = (+1)(-248) = -248$, $C_{5,6} = (-1)(-130) = 130$\n- **Row 6:** $C_{6,1} = (-1)(56) = -56$, $C_{6,2} = (+1)(0) = 0$, $C_{6,3} = (-1)(-72) = 72$, $C_{6,4} = (+1)(16) = 16$, $C_{6,5} = (-1)(-64) = 64$, $C_{6,6} = (+1)(-152) = -152$\n\nCofactor matrix:\n\n$$\nC = \\begin{bmatrix}34 & -102 & 102 & -170 & 136 & -68 \\[4pt] -105 & -153 & 33 & 81 & 120 & -30 \\[4pt] 107 & 51 & -123 & -67 & -64 & 50 \\[4pt] -162 & 102 & -54 & 90 & -48 & 12 \\[4pt] 115 & 51 & -75 & -11 & -248 & 130 \\[4pt] -56 & 0 & 72 & 16 & 64 & -152\\end{bmatrix}\n$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (2)(34) = 68$\n- $a_{1,2} C_{1,2} = (1)(-102) = -102$\n- $a_{1,3} C_{1,3} = (0)(102) = 0$\n- $a_{1,4} C_{1,4} = (3)(-170) = -510$\n- $a_{1,5} C_{1,5} = (1)(136) = 136$\n- $a_{1,6} C_{1,6} = (0)(-68) = 0$\n\n$$\\det(A) = (2)(34) + (1)(-102) + (0)(102) + (3)(-170) + (1)(136) + (0)(-68) = 68 - 102 + 0 - 510 + 136 + 0 = -408$$\n\n### Step 4: Adjugate matrix $\\operatorname{adj}(A) = C^T$\n\n$$\n\\operatorname{adj}(A) = \\begin{bmatrix}34 & -105 & 107 & -162 & 115 & -56 \\[4pt] -102 & -153 & 51 & 102 & 51 & 0 \\[4pt] 102 & 33 & -123 & -54 & -75 & 72 \\[4pt] -170 & 81 & -67 & 90 & -11 & 16 \\[4pt] 136 & 120 & -64 & -48 & -248 & 64 \\[4pt] -68 & -30 & 50 & 12 & 130 & -152\\end{bmatrix}\n$$\n\n### Step 5: Check invertibility ($\\det(A) \\neq 0$)\n\n$$\\det(A) = -408$$\n\n### Final answer\n\n$$\nA^{-1} = \\frac{1}{\\det(A)}\\operatorname{adj}(A) = \\frac{1}{-408}\\left[\\begin{matrix}34 & -105 & 107 & -162 & 115 & -56\\\\-102 & -153 & 51 & 102 & 51 & 0\\\\102 & 33 & -123 & -54 & -75 & 72\\\\-170 & 81 & -67 & 90 & -11 & 16\\\\136 & 120 & -64 & -48 & -248 & 64\\\\-68 & -30 & 50 & 12 & 130 & -152\\end{matrix}\\right]\n$$\n\n$$\nA^{-1} = \\begin{bmatrix}- \\dfrac{1}{12} & \\dfrac{35}{136} & - \\dfrac{107}{408} & \\dfrac{27}{68} & - \\dfrac{115}{408} & \\dfrac{7}{51} \\[8pt] \\dfrac{1}{4} & \\dfrac{3}{8} & - \\dfrac{1}{8} & - \\dfrac{1}{4} & - \\dfrac{1}{8} & 0 \\[8pt] - \\dfrac{1}{4} & - \\dfrac{11}{136} & \\dfrac{41}{136} & \\dfrac{9}{68} & \\dfrac{25}{136} & - \\dfrac{3}{17} \\[8pt] \\dfrac{5}{12} & - \\dfrac{27}{136} & \\dfrac{67}{408} & - \\dfrac{15}{68} & \\dfrac{11}{408} & - \\dfrac{2}{51} \\[8pt] - \\dfrac{1}{3} & - \\dfrac{5}{17} & \\dfrac{8}{51} & \\dfrac{2}{17} & \\dfrac{31}{51} & - \\dfrac{8}{51} \\[8pt] \\dfrac{1}{6} & \\dfrac{5}{68} & - \\dfrac{25}{204} & - \\dfrac{1}{34} & - \\dfrac{65}{204} & \\dfrac{19}{51}\\end{bmatrix}\n$$\n\n**Verification:** $A \\cdot A^{-1} = I_{6}$ holds (**True**).",
+    "takeaway": "A square matrix A is invertible (non-singular) iff det(A) ≠ 0; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
+    "ai": null,
+    "time": "23:47"
+   },
+   {
+    "role": "user",
+    "content": "Find the inverse of [[2,1,0,3,1,0],[1,3,2,0,1,1],[0,1,4,1,0,2],[3,0,1,2,1,0],[1,2,0,1,3,1],[0,1,1,0,2,4]]\n\n",
+    "time": "23:51"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$\nA = \\begin{bmatrix}2 & 1 & 0 & 3 & 1 & 0 \\\\[4pt] 1 & 3 & 2 & 0 & 1 & 1 \\\\[4pt] 0 & 1 & 4 & 1 & 0 & 2 \\\\[4pt] 3 & 0 & 1 & 2 & 1 & 0 \\\\[4pt] 1 & 2 & 0 & 1 & 3 & 1 \\\\[4pt] 0 & 1 & 1 & 0 & 2 & 4\\end{bmatrix}\n$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\left[\\begin{matrix}3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 34$\n- $M_{1,2}$: $\\det\\left[\\begin{matrix}1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{1,3}$: $\\det\\left[\\begin{matrix}1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{1,4}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 170$\n- $M_{1,5}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = 136$\n- $M_{1,6}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = 68$\n- $M_{2,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 105$\n- $M_{2,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -153$\n- $M_{2,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -33$\n- $M_{2,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 81$\n- $M_{2,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -120$\n- $M_{2,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -30$\n- $M_{3,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 107$\n- $M_{3,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -51$\n- $M_{3,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -123$\n- $M_{3,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 67$\n- $M_{3,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -64$\n- $M_{3,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -50$\n- $M_{4,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 162$\n- $M_{4,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{4,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 54$\n- $M_{4,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 90$\n- $M_{4,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = 48$\n- $M_{4,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = 12$\n- $M_{5,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 115$\n- $M_{5,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -51$\n- $M_{5,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -75$\n- $M_{5,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 11$\n- $M_{5,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -248$\n- $M_{5,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -130$\n- $M_{6,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\end{matrix}\\right] = 56$\n- $M_{6,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\end{matrix}\\right] = 0$\n- $M_{6,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\end{matrix}\\right] = -72$\n- $M_{6,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\end{matrix}\\right] = 16$\n- $M_{6,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\end{matrix}\\right] = -64$\n- $M_{6,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\end{matrix}\\right] = -152$\n\nMinors matrix:\n\n$$\nM = \\begin{bmatrix}34 & 102 & 102 & 170 & 136 & 68 \\\\[4pt] 105 & -153 & -33 & 81 & -120 & -30 \\\\[4pt] 107 & -51 & -123 & 67 & -64 & -50 \\\\[4pt] 162 & 102 & 54 & 90 & 48 & 12 \\\\[4pt] 115 & -51 & -75 & 11 & -248 & -130 \\\\[4pt] 56 & 0 & -72 & 16 & -64 & -152\\end{bmatrix}\n$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(34) = 34$, $C_{1,2} = (-1)(102) = -102$, $C_{1,3} = (+1)(102) = 102$, $C_{1,4} = (-1)(170) = -170$, $C_{1,5} = (+1)(136) = 136$, $C_{1,6} = (-1)(68) = -68$\n- **Row 2:** $C_{2,1} = (-1)(105) = -105$, $C_{2,2} = (+1)(-153) = -153$, $C_{2,3} = (-1)(-33) = 33$, $C_{2,4} = (+1)(81) = 81$, $C_{2,5} = (-1)(-120) = 120$, $C_{2,6} = (+1)(-30) = -30$\n- **Row 3:** $C_{3,1} = (+1)(107) = 107$, $C_{3,2} = (-1)(-51) = 51$, $C_{3,3} = (+1)(-123) = -123$, $C_{3,4} = (-1)(67) = -67$, $C_{3,5} = (+1)(-64) = -64$, $C_{3,6} = (-1)(-50) = 50$\n- **Row 4:** $C_{4,1} = (-1)(162) = -162$, $C_{4,2} = (+1)(102) = 102$, $C_{4,3} = (-1)(54) = -54$, $C_{4,4} = (+1)(90) = 90$, $C_{4,5} = (-1)(48) = -48$, $C_{4,6} = (+1)(12) = 12$\n- **Row 5:** $C_{5,1} = (+1)(115) = 115$, $C_{5,2} = (-1)(-51) = 51$, $C_{5,3} = (+1)(-75) = -75$, $C_{5,4} = (-1)(11) = -11$, $C_{5,5} = (+1)(-248) = -248$, $C_{5,6} = (-1)(-130) = 130$\n- **Row 6:** $C_{6,1} = (-1)(56) = -56$, $C_{6,2} = (+1)(0) = 0$, $C_{6,3} = (-1)(-72) = 72$, $C_{6,4} = (+1)(16) = 16$, $C_{6,5} = (-1)(-64) = 64$, $C_{6,6} = (+1)(-152) = -152$\n\nCofactor matrix:\n\n$$\nC = \\begin{bmatrix}34 & -102 & 102 & -170 & 136 & -68 \\\\[4pt] -105 & -153 & 33 & 81 & 120 & -30 \\\\[4pt] 107 & 51 & -123 & -67 & -64 & 50 \\\\[4pt] -162 & 102 & -54 & 90 & -48 & 12 \\\\[4pt] 115 & 51 & -75 & -11 & -248 & 130 \\\\[4pt] -56 & 0 & 72 & 16 & 64 & -152\\end{bmatrix}\n$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (2)(34) = 68$\n- $a_{1,2} C_{1,2} = (1)(-102) = -102$\n- $a_{1,3} C_{1,3} = (0)(102) = 0$\n- $a_{1,4} C_{1,4} = (3)(-170) = -510$\n- $a_{1,5} C_{1,5} = (1)(136) = 136$\n- $a_{1,6} C_{1,6} = (0)(-68) = 0$\n\n$$\\det(A) = (2)(34) + (1)(-102) + (0)(102) + (3)(-170) + (1)(136) + (0)(-68) = 68 - 102 + 0 - 510 + 136 + 0 = -408$$\n\n### Step 4: Adjugate matrix $\\operatorname{adj}(A) = C^T$\n\n$$\n\\operatorname{adj}(A) = \\begin{bmatrix}34 & -105 & 107 & -162 & 115 & -56 \\\\[4pt] -102 & -153 & 51 & 102 & 51 & 0 \\\\[4pt] 102 & 33 & -123 & -54 & -75 & 72 \\\\[4pt] -170 & 81 & -67 & 90 & -11 & 16 \\\\[4pt] 136 & 120 & -64 & -48 & -248 & 64 \\\\[4pt] -68 & -30 & 50 & 12 & 130 & -152\\end{bmatrix}\n$$\n\n### Step 5: Check invertibility ($\\det(A) \\neq 0$)\n\n$$\\det(A) = -408$$\n\n### Final answer\n\n$$\nA^{-1} = \\frac{1}{\\det(A)}\\operatorname{adj}(A) = \\frac{1}{-408}\\left[\\begin{matrix}34 & -105 & 107 & -162 & 115 & -56\\\\-102 & -153 & 51 & 102 & 51 & 0\\\\102 & 33 & -123 & -54 & -75 & 72\\\\-170 & 81 & -67 & 90 & -11 & 16\\\\136 & 120 & -64 & -48 & -248 & 64\\\\-68 & -30 & 50 & 12 & 130 & -152\\end{matrix}\\right]\n$$\n\n$$\nA^{-1} = \\begin{bmatrix}- \\dfrac{1}{12} & \\dfrac{35}{136} & - \\dfrac{107}{408} & \\dfrac{27}{68} & - \\dfrac{115}{408} & \\dfrac{7}{51} \\\\[8pt] \\dfrac{1}{4} & \\dfrac{3}{8} & - \\dfrac{1}{8} & - \\dfrac{1}{4} & - \\dfrac{1}{8} & 0 \\\\[8pt] - \\dfrac{1}{4} & - \\dfrac{11}{136} & \\dfrac{41}{136} & \\dfrac{9}{68} & \\dfrac{25}{136} & - \\dfrac{3}{17} \\\\[8pt] \\dfrac{5}{12} & - \\dfrac{27}{136} & \\dfrac{67}{408} & - \\dfrac{15}{68} & \\dfrac{11}{408} & - \\dfrac{2}{51} \\\\[8pt] - \\dfrac{1}{3} & - \\dfrac{5}{17} & \\dfrac{8}{51} & \\dfrac{2}{17} & \\dfrac{31}{51} & - \\dfrac{8}{51} \\\\[8pt] \\dfrac{1}{6} & \\dfrac{5}{68} & - \\dfrac{25}{204} & - \\dfrac{1}{34} & - \\dfrac{65}{204} & \\dfrac{19}{51}\\end{bmatrix}\n$$\n\n**Verification:** $A \\cdot A^{-1} = I_{6}$ holds (**True**).",
+    "takeaway": "A square matrix A is invertible (non-singular) iff det(A) ≠ 0; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
+    "ai": null,
+    "time": "23:51"
+   }
+  ]
+ },
+ {
+  "id": "196af30f",
+  "title": "Hi",
+  "created": "2026-11-25 06:41",
+  "messages": [
+   {
+    "role": "user",
+    "content": "Hi",
+    "time": "06:41"
+   },
+   {
+    "role": "assistant",
+    "content": "Hi! I'm Qubix. Ask me about **minors, cofactors, and cofactor expansion**, **inverse existence ($\\det(A) \\neq 0$, non-singular) and the adjugate method** ($A^{-1} = \\operatorname{adj}(A)/\\det(A)$), or **matrix / vector transformations**.",
+    "takeaway": null,
+    "ai": null,
+    "time": "06:41"
+   },
+   {
+    "role": "user",
+    "content": "cofactor [[1, 2], [3, 4]]",
+    "time": "06:42"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: delete row 1, col 1 $\\implies M_{1,1} = 4$\n- $M_{1,2}$: delete row 1, col 2 $\\implies M_{1,2} = 3$\n- $M_{2,1}$: delete row 2, col 1 $\\implies M_{2,1} = 2$\n- $M_{2,2}$: delete row 2, col 2 $\\implies M_{2,2} = 1$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}4 & 3\\\\2 & 1\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(4) = 4$, $C_{1,2} = (-1)(3) = -3$\n- **Row 2:** $C_{2,1} = (-1)(2) = -2$, $C_{2,2} = (+1)(1) = 1$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}4 & -3\\\\-2 & 1\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (1)(4) = 4$\n- $a_{1,2} C_{1,2} = (2)(-3) = -6$\n\n$$\\det(A) = (1)(4) + (2)(-3) = 4 - 6 = -2$$\n\n### Final answer\n\n$$C = \\left[\\begin{matrix}4 & -3\\\\-2 & 1\\end{matrix}\\right]$$\n**Cofactor expansion determinant (row 1):** $\\det(A) = -2$",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "06:42"
+   },
+   {
+    "role": "user",
+    "content": "cofactor [[1, 0, 2], [0, 3, 0], [4, 0, 5]]",
+    "time": "06:42"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}1 & 0 & 2\\\\0 & 3 & 0\\\\4 & 0 & 5\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\begin{bmatrix}3 & 0 \\\\ 0 & 5\\end{bmatrix} = (3)(5) - (0)(0) = 15$\n- $M_{1,2}$: $\\det\\begin{bmatrix}0 & 0 \\\\ 4 & 5\\end{bmatrix} = (0)(5) - (0)(4) = 0$\n- $M_{1,3}$: $\\det\\begin{bmatrix}0 & 3 \\\\ 4 & 0\\end{bmatrix} = (0)(0) - (3)(4) = -12$\n- $M_{2,1}$: $\\det\\begin{bmatrix}0 & 2 \\\\ 0 & 5\\end{bmatrix} = (0)(5) - (2)(0) = 0$\n- $M_{2,2}$: $\\det\\begin{bmatrix}1 & 2 \\\\ 4 & 5\\end{bmatrix} = (1)(5) - (2)(4) = -3$\n- $M_{2,3}$: $\\det\\begin{bmatrix}1 & 0 \\\\ 4 & 0\\end{bmatrix} = (1)(0) - (0)(4) = 0$\n- $M_{3,1}$: $\\det\\begin{bmatrix}0 & 2 \\\\ 3 & 0\\end{bmatrix} = (0)(0) - (2)(3) = -6$\n- $M_{3,2}$: $\\det\\begin{bmatrix}1 & 2 \\\\ 0 & 0\\end{bmatrix} = (1)(0) - (2)(0) = 0$\n- $M_{3,3}$: $\\det\\begin{bmatrix}1 & 0 \\\\ 0 & 3\\end{bmatrix} = (1)(3) - (0)(0) = 3$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}15 & 0 & -12\\\\0 & -3 & 0\\\\-6 & 0 & 3\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(15) = 15$, $C_{1,2} = (-1)(0) = 0$, $C_{1,3} = (+1)(-12) = -12$\n- **Row 2:** $C_{2,1} = (-1)(0) = 0$, $C_{2,2} = (+1)(-3) = -3$, $C_{2,3} = (-1)(0) = 0$\n- **Row 3:** $C_{3,1} = (+1)(-6) = -6$, $C_{3,2} = (-1)(0) = 0$, $C_{3,3} = (+1)(3) = 3$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}15 & 0 & -12\\\\0 & -3 & 0\\\\-6 & 0 & 3\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (1)(15) = 15$\n- $a_{1,2} C_{1,2} = (0)(0) = 0$\n- $a_{1,3} C_{1,3} = (2)(-12) = -24$\n\n$$\\det(A) = (1)(15) + (0)(0) + (2)(-12) = 15 + 0 - 24 = -9$$\n\n### Final answer\n\n$$C = \\left[\\begin{matrix}15 & 0 & -12\\\\0 & -3 & 0\\\\-6 & 0 & 3\\end{matrix}\\right]$$\n**Cofactor expansion determinant (row 1):** $\\det(A) = -9$",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "06:42"
+   },
+   {
+    "role": "user",
+    "content": "cofactor [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+    "time": "06:42"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}1 & 2 & 3\\\\4 & 5 & 6\\\\7 & 8 & 9\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\begin{bmatrix}5 & 6 \\\\ 8 & 9\\end{bmatrix} = (5)(9) - (6)(8) = -3$\n- $M_{1,2}$: $\\det\\begin{bmatrix}4 & 6 \\\\ 7 & 9\\end{bmatrix} = (4)(9) - (6)(7) = -6$\n- $M_{1,3}$: $\\det\\begin{bmatrix}4 & 5 \\\\ 7 & 8\\end{bmatrix} = (4)(8) - (5)(7) = -3$\n- $M_{2,1}$: $\\det\\begin{bmatrix}2 & 3 \\\\ 8 & 9\\end{bmatrix} = (2)(9) - (3)(8) = -6$\n- $M_{2,2}$: $\\det\\begin{bmatrix}1 & 3 \\\\ 7 & 9\\end{bmatrix} = (1)(9) - (3)(7) = -12$\n- $M_{2,3}$: $\\det\\begin{bmatrix}1 & 2 \\\\ 7 & 8\\end{bmatrix} = (1)(8) - (2)(7) = -6$\n- $M_{3,1}$: $\\det\\begin{bmatrix}2 & 3 \\\\ 5 & 6\\end{bmatrix} = (2)(6) - (3)(5) = -3$\n- $M_{3,2}$: $\\det\\begin{bmatrix}1 & 3 \\\\ 4 & 6\\end{bmatrix} = (1)(6) - (3)(4) = -6$\n- $M_{3,3}$: $\\det\\begin{bmatrix}1 & 2 \\\\ 4 & 5\\end{bmatrix} = (1)(5) - (2)(4) = -3$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}-3 & -6 & -3\\\\-6 & -12 & -6\\\\-3 & -6 & -3\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(-3) = -3$, $C_{1,2} = (-1)(-6) = 6$, $C_{1,3} = (+1)(-3) = -3$\n- **Row 2:** $C_{2,1} = (-1)(-6) = 6$, $C_{2,2} = (+1)(-12) = -12$, $C_{2,3} = (-1)(-6) = 6$\n- **Row 3:** $C_{3,1} = (+1)(-3) = -3$, $C_{3,2} = (-1)(-6) = 6$, $C_{3,3} = (+1)(-3) = -3$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}-3 & 6 & -3\\\\6 & -12 & 6\\\\-3 & 6 & -3\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (1)(-3) = -3$\n- $a_{1,2} C_{1,2} = (2)(6) = 12$\n- $a_{1,3} C_{1,3} = (3)(-3) = -9$\n\n$$\\det(A) = (1)(-3) + (2)(6) + (3)(-3) = -3 + 12 - 9 = 0$$\n\n### Final answer\n\n$$C = \\left[\\begin{matrix}-3 & 6 & -3\\\\6 & -12 & 6\\\\-3 & 6 & -3\\end{matrix}\\right]$$\n**Cofactor expansion determinant (row 1):** $\\det(A) = 0$",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "06:42"
+   },
+   {
+    "role": "user",
+    "content": "cofactor [[1, 0, 0], [0, 1, 0], [0, 0, 1]]",
+    "time": "06:42"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}1 & 0 & 0\\\\0 & 1 & 0\\\\0 & 0 & 1\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix} = (1)(1) - (0)(0) = 1$\n- $M_{1,2}$: $\\det\\begin{bmatrix}0 & 0 \\\\ 0 & 1\\end{bmatrix} = (0)(1) - (0)(0) = 0$\n- $M_{1,3}$: $\\det\\begin{bmatrix}0 & 1 \\\\ 0 & 0\\end{bmatrix} = (0)(0) - (1)(0) = 0$\n- $M_{2,1}$: $\\det\\begin{bmatrix}0 & 0 \\\\ 0 & 1\\end{bmatrix} = (0)(1) - (0)(0) = 0$\n- $M_{2,2}$: $\\det\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix} = (1)(1) - (0)(0) = 1$\n- $M_{2,3}$: $\\det\\begin{bmatrix}1 & 0 \\\\ 0 & 0\\end{bmatrix} = (1)(0) - (0)(0) = 0$\n- $M_{3,1}$: $\\det\\begin{bmatrix}0 & 0 \\\\ 1 & 0\\end{bmatrix} = (0)(0) - (0)(1) = 0$\n- $M_{3,2}$: $\\det\\begin{bmatrix}1 & 0 \\\\ 0 & 0\\end{bmatrix} = (1)(0) - (0)(0) = 0$\n- $M_{3,3}$: $\\det\\begin{bmatrix}1 & 0 \\\\ 0 & 1\\end{bmatrix} = (1)(1) - (0)(0) = 1$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}1 & 0 & 0\\\\0 & 1 & 0\\\\0 & 0 & 1\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(1) = 1$, $C_{1,2} = (-1)(0) = 0$, $C_{1,3} = (+1)(0) = 0$\n- **Row 2:** $C_{2,1} = (-1)(0) = 0$, $C_{2,2} = (+1)(1) = 1$, $C_{2,3} = (-1)(0) = 0$\n- **Row 3:** $C_{3,1} = (+1)(0) = 0$, $C_{3,2} = (-1)(0) = 0$, $C_{3,3} = (+1)(1) = 1$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}1 & 0 & 0\\\\0 & 1 & 0\\\\0 & 0 & 1\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (1)(1) = 1$\n- $a_{1,2} C_{1,2} = (0)(0) = 0$\n- $a_{1,3} C_{1,3} = (0)(0) = 0$\n\n$$\\det(A) = (1)(1) + (0)(0) + (0)(0) = 1 + 0 + 0 = 1$$\n\n### Final answer\n\n$$C = \\left[\\begin{matrix}1 & 0 & 0\\\\0 & 1 & 0\\\\0 & 0 & 1\\end{matrix}\\right]$$\n**Cofactor expansion determinant (row 1):** $\\det(A) = 1$",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "06:42"
+   },
+   {
+    "role": "user",
+    "content": "cofactor [[5]]",
+    "time": "06:43"
+   },
+   {
+    "role": "assistant",
+    "content": "Cofactor and adjugate calculations is currently supported for **2×2 and 3×3** square matrices, but your matrix is 1×1.\n\nRight now, Qubix covers **minors, cofactors, and cofactor expansion**, **inverse existence ($\\det(A) \\neq 0$, invertible / non-singular)** and the **adjugate method ($A^{-1} = \\operatorname{adj}(A)/\\det(A)$)**, and **matrix / vector transformations**.\n\nTry one of these instead:\n- `cofactor [[2, 0, 1], [1, 3, 2], [1, 1, 1]]`\n- `cofactor along col 2 [[2, 0, 1], [1, 3, 2], [1, 1, 1]]`\n- `adjugate [[1, 2], [3, 4]]`\n- `inverse [[1, 2], [3, 4]]`\n- `transform [[0, -1], [1, 0]] on vector [1, 2]`\n- `plot vector [1, 2, 3]`\n- `plot vectors [1, 2] and [2, -1]`",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "06:43"
+   },
+   {
+    "role": "user",
+    "content": "cofactor [[1, 0, 0, 0], [2, 1, 0, 0], [3, 4, 1, 0], [5, 6, 7, 1]]",
+    "time": "06:43"
+   },
+   {
+    "role": "assistant",
+    "content": "Cofactor and adjugate calculations is currently supported for **2×2 and 3×3** square matrices, but your matrix is 4×4.\n\nRight now, Qubix covers **minors, cofactors, and cofactor expansion**, **inverse existence ($\\det(A) \\neq 0$, invertible / non-singular)** and the **adjugate method ($A^{-1} = \\operatorname{adj}(A)/\\det(A)$)**, and **matrix / vector transformations**.\n\nTry one of these instead:\n- `cofactor [[2, 0, 1], [1, 3, 2], [1, 1, 1]]`\n- `cofactor along col 2 [[2, 0, 1], [1, 3, 2], [1, 1, 1]]`\n- `adjugate [[1, 2], [3, 4]]`\n- `inverse [[1, 2], [3, 4]]`\n- `transform [[0, -1], [1, 0]] on vector [1, 2]`\n- `plot vector [1, 2, 3]`\n- `plot vectors [1, 2] and [2, -1]`",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "06:43"
+   },
+   {
+    "role": "user",
+    "content": "cofactor [[2, 0, 0], [0, 3, 0], [0, 0, 4]]",
+    "time": "06:43"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}2 & 0 & 0\\\\0 & 3 & 0\\\\0 & 0 & 4\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\begin{bmatrix}3 & 0 \\\\ 0 & 4\\end{bmatrix} = (3)(4) - (0)(0) = 12$\n- $M_{1,2}$: $\\det\\begin{bmatrix}0 & 0 \\\\ 0 & 4\\end{bmatrix} = (0)(4) - (0)(0) = 0$\n- $M_{1,3}$: $\\det\\begin{bmatrix}0 & 3 \\\\ 0 & 0\\end{bmatrix} = (0)(0) - (3)(0) = 0$\n- $M_{2,1}$: $\\det\\begin{bmatrix}0 & 0 \\\\ 0 & 4\\end{bmatrix} = (0)(4) - (0)(0) = 0$\n- $M_{2,2}$: $\\det\\begin{bmatrix}2 & 0 \\\\ 0 & 4\\end{bmatrix} = (2)(4) - (0)(0) = 8$\n- $M_{2,3}$: $\\det\\begin{bmatrix}2 & 0 \\\\ 0 & 0\\end{bmatrix} = (2)(0) - (0)(0) = 0$\n- $M_{3,1}$: $\\det\\begin{bmatrix}0 & 0 \\\\ 3 & 0\\end{bmatrix} = (0)(0) - (0)(3) = 0$\n- $M_{3,2}$: $\\det\\begin{bmatrix}2 & 0 \\\\ 0 & 0\\end{bmatrix} = (2)(0) - (0)(0) = 0$\n- $M_{3,3}$: $\\det\\begin{bmatrix}2 & 0 \\\\ 0 & 3\\end{bmatrix} = (2)(3) - (0)(0) = 6$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}12 & 0 & 0\\\\0 & 8 & 0\\\\0 & 0 & 6\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(12) = 12$, $C_{1,2} = (-1)(0) = 0$, $C_{1,3} = (+1)(0) = 0$\n- **Row 2:** $C_{2,1} = (-1)(0) = 0$, $C_{2,2} = (+1)(8) = 8$, $C_{2,3} = (-1)(0) = 0$\n- **Row 3:** $C_{3,1} = (+1)(0) = 0$, $C_{3,2} = (-1)(0) = 0$, $C_{3,3} = (+1)(6) = 6$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}12 & 0 & 0\\\\0 & 8 & 0\\\\0 & 0 & 6\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (2)(12) = 24$\n- $a_{1,2} C_{1,2} = (0)(0) = 0$\n- $a_{1,3} C_{1,3} = (0)(0) = 0$\n\n$$\\det(A) = (2)(12) + (0)(0) + (0)(0) = 24 + 0 + 0 = 24$$\n\n### Final answer\n\n$$C = \\left[\\begin{matrix}12 & 0 & 0\\\\0 & 8 & 0\\\\0 & 0 & 6\\end{matrix}\\right]$$\n**Cofactor expansion determinant (row 1):** $\\det(A) = 24$",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "06:43"
+   },
+   {
+    "role": "user",
+    "content": "adjugate [[1, 2], [3, 4]]",
+    "time": "06:44"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: delete row 1, col 1 $\\implies M_{1,1} = 4$\n- $M_{1,2}$: delete row 1, col 2 $\\implies M_{1,2} = 3$\n- $M_{2,1}$: delete row 2, col 1 $\\implies M_{2,1} = 2$\n- $M_{2,2}$: delete row 2, col 2 $\\implies M_{2,2} = 1$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}4 & 3\\\\2 & 1\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(4) = 4$, $C_{1,2} = (-1)(3) = -3$\n- **Row 2:** $C_{2,1} = (-1)(2) = -2$, $C_{2,2} = (+1)(1) = 1$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}4 & -3\\\\-2 & 1\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (1)(4) = 4$\n- $a_{1,2} C_{1,2} = (2)(-3) = -6$\n\n$$\\det(A) = (1)(4) + (2)(-3) = 4 - 6 = -2$$\n\n### Step 4: Adjugate matrix $\\operatorname{adj}(A) = C^T$\n\n$$\\operatorname{adj}(A) = \\left[\\begin{matrix}4 & -2\\\\-3 & 1\\end{matrix}\\right]$$\n### Final answer\n\n$$\\operatorname{adj}(A) = \\left[\\begin{matrix}4 & -2\\\\-3 & 1\\end{matrix}\\right]$$",
+    "takeaway": "adj(A) is the transpose of the cofactor matrix; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
+    "ai": null,
+    "time": "06:44"
+   },
+   {
+    "role": "user",
+    "content": "adjugate [[1, 0, 2], [0, 3, 0], [4, 0, 5]]",
+    "time": "06:44"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}1 & 0 & 2\\\\0 & 3 & 0\\\\4 & 0 & 5\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\begin{bmatrix}3 & 0 \\\\ 0 & 5\\end{bmatrix} = (3)(5) - (0)(0) = 15$\n- $M_{1,2}$: $\\det\\begin{bmatrix}0 & 0 \\\\ 4 & 5\\end{bmatrix} = (0)(5) - (0)(4) = 0$\n- $M_{1,3}$: $\\det\\begin{bmatrix}0 & 3 \\\\ 4 & 0\\end{bmatrix} = (0)(0) - (3)(4) = -12$\n- $M_{2,1}$: $\\det\\begin{bmatrix}0 & 2 \\\\ 0 & 5\\end{bmatrix} = (0)(5) - (2)(0) = 0$\n- $M_{2,2}$: $\\det\\begin{bmatrix}1 & 2 \\\\ 4 & 5\\end{bmatrix} = (1)(5) - (2)(4) = -3$\n- $M_{2,3}$: $\\det\\begin{bmatrix}1 & 0 \\\\ 4 & 0\\end{bmatrix} = (1)(0) - (0)(4) = 0$\n- $M_{3,1}$: $\\det\\begin{bmatrix}0 & 2 \\\\ 3 & 0\\end{bmatrix} = (0)(0) - (2)(3) = -6$\n- $M_{3,2}$: $\\det\\begin{bmatrix}1 & 2 \\\\ 0 & 0\\end{bmatrix} = (1)(0) - (2)(0) = 0$\n- $M_{3,3}$: $\\det\\begin{bmatrix}1 & 0 \\\\ 0 & 3\\end{bmatrix} = (1)(3) - (0)(0) = 3$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}15 & 0 & -12\\\\0 & -3 & 0\\\\-6 & 0 & 3\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(15) = 15$, $C_{1,2} = (-1)(0) = 0$, $C_{1,3} = (+1)(-12) = -12$\n- **Row 2:** $C_{2,1} = (-1)(0) = 0$, $C_{2,2} = (+1)(-3) = -3$, $C_{2,3} = (-1)(0) = 0$\n- **Row 3:** $C_{3,1} = (+1)(-6) = -6$, $C_{3,2} = (-1)(0) = 0$, $C_{3,3} = (+1)(3) = 3$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}15 & 0 & -12\\\\0 & -3 & 0\\\\-6 & 0 & 3\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (1)(15) = 15$\n- $a_{1,2} C_{1,2} = (0)(0) = 0$\n- $a_{1,3} C_{1,3} = (2)(-12) = -24$\n\n$$\\det(A) = (1)(15) + (0)(0) + (2)(-12) = 15 + 0 - 24 = -9$$\n\n### Step 4: Adjugate matrix $\\operatorname{adj}(A) = C^T$\n\n$$\\operatorname{adj}(A) = \\left[\\begin{matrix}15 & 0 & -6\\\\0 & -3 & 0\\\\-12 & 0 & 3\\end{matrix}\\right]$$\n### Final answer\n\n$$\\operatorname{adj}(A) = \\left[\\begin{matrix}15 & 0 & -6\\\\0 & -3 & 0\\\\-12 & 0 & 3\\end{matrix}\\right]$$",
+    "takeaway": "adj(A) is the transpose of the cofactor matrix; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
+    "ai": null,
+    "time": "06:44"
+   },
+   {
+    "role": "user",
+    "content": "adjugate [[2, 0, 0], [0, 3, 0], [0, 0, 4]]",
+    "time": "06:44"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}2 & 0 & 0\\\\0 & 3 & 0\\\\0 & 0 & 4\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\begin{bmatrix}3 & 0 \\\\ 0 & 4\\end{bmatrix} = (3)(4) - (0)(0) = 12$\n- $M_{1,2}$: $\\det\\begin{bmatrix}0 & 0 \\\\ 0 & 4\\end{bmatrix} = (0)(4) - (0)(0) = 0$\n- $M_{1,3}$: $\\det\\begin{bmatrix}0 & 3 \\\\ 0 & 0\\end{bmatrix} = (0)(0) - (3)(0) = 0$\n- $M_{2,1}$: $\\det\\begin{bmatrix}0 & 0 \\\\ 0 & 4\\end{bmatrix} = (0)(4) - (0)(0) = 0$\n- $M_{2,2}$: $\\det\\begin{bmatrix}2 & 0 \\\\ 0 & 4\\end{bmatrix} = (2)(4) - (0)(0) = 8$\n- $M_{2,3}$: $\\det\\begin{bmatrix}2 & 0 \\\\ 0 & 0\\end{bmatrix} = (2)(0) - (0)(0) = 0$\n- $M_{3,1}$: $\\det\\begin{bmatrix}0 & 0 \\\\ 3 & 0\\end{bmatrix} = (0)(0) - (0)(3) = 0$\n- $M_{3,2}$: $\\det\\begin{bmatrix}2 & 0 \\\\ 0 & 0\\end{bmatrix} = (2)(0) - (0)(0) = 0$\n- $M_{3,3}$: $\\det\\begin{bmatrix}2 & 0 \\\\ 0 & 3\\end{bmatrix} = (2)(3) - (0)(0) = 6$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}12 & 0 & 0\\\\0 & 8 & 0\\\\0 & 0 & 6\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(12) = 12$, $C_{1,2} = (-1)(0) = 0$, $C_{1,3} = (+1)(0) = 0$\n- **Row 2:** $C_{2,1} = (-1)(0) = 0$, $C_{2,2} = (+1)(8) = 8$, $C_{2,3} = (-1)(0) = 0$\n- **Row 3:** $C_{3,1} = (+1)(0) = 0$, $C_{3,2} = (-1)(0) = 0$, $C_{3,3} = (+1)(6) = 6$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}12 & 0 & 0\\\\0 & 8 & 0\\\\0 & 0 & 6\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (2)(12) = 24$\n- $a_{1,2} C_{1,2} = (0)(0) = 0$\n- $a_{1,3} C_{1,3} = (0)(0) = 0$\n\n$$\\det(A) = (2)(12) + (0)(0) + (0)(0) = 24 + 0 + 0 = 24$$\n\n### Step 4: Adjugate matrix $\\operatorname{adj}(A) = C^T$\n\n$$\\operatorname{adj}(A) = \\left[\\begin{matrix}12 & 0 & 0\\\\0 & 8 & 0\\\\0 & 0 & 6\\end{matrix}\\right]$$\n### Final answer\n\n$$\\operatorname{adj}(A) = \\left[\\begin{matrix}12 & 0 & 0\\\\0 & 8 & 0\\\\0 & 0 & 6\\end{matrix}\\right]$$",
+    "takeaway": "adj(A) is the transpose of the cofactor matrix; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
+    "ai": null,
+    "time": "06:44"
+   },
+   {
+    "role": "user",
+    "content": "inverse [[1, 2], [3, 4]]",
+    "time": "06:44"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: delete row 1, col 1 $\\implies M_{1,1} = 4$\n- $M_{1,2}$: delete row 1, col 2 $\\implies M_{1,2} = 3$\n- $M_{2,1}$: delete row 2, col 1 $\\implies M_{2,1} = 2$\n- $M_{2,2}$: delete row 2, col 2 $\\implies M_{2,2} = 1$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}4 & 3\\\\2 & 1\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(4) = 4$, $C_{1,2} = (-1)(3) = -3$\n- **Row 2:** $C_{2,1} = (-1)(2) = -2$, $C_{2,2} = (+1)(1) = 1$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}4 & -3\\\\-2 & 1\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (1)(4) = 4$\n- $a_{1,2} C_{1,2} = (2)(-3) = -6$\n\n$$\\det(A) = (1)(4) + (2)(-3) = 4 - 6 = -2$$\n\n### Step 4: Adjugate matrix $\\operatorname{adj}(A) = C^T$\n\n$$\\operatorname{adj}(A) = \\left[\\begin{matrix}4 & -2\\\\-3 & 1\\end{matrix}\\right]$$\n### Step 5: Check invertibility ($\\det(A) \\neq 0$)\n\n$$\\det(A) = -2$$\n\n### Final answer: $A^{-1} = \\frac{1}{\\det(A)}\\operatorname{adj}(A)$\n\n$$A^{-1} = \\left[\\begin{matrix}-2 & 1\\\\\\frac{3}{2} & - \\frac{1}{2}\\end{matrix}\\right]$$\n**Verification:** $A \\cdot A^-1 = I_2$ holds (**True**).",
+    "takeaway": "A square matrix A is invertible (non-singular) iff det(A) ≠ 0; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
+    "ai": null,
+    "time": "06:44"
+   },
+   {
+    "role": "user",
+    "content": "inverse [[1, 2, 3], [0, 1, 4], [5, 6, 0]]",
+    "time": "06:45"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}1 & 2 & 3\\\\0 & 1 & 4\\\\5 & 6 & 0\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\begin{bmatrix}1 & 4 \\\\ 6 & 0\\end{bmatrix} = (1)(0) - (4)(6) = -24$\n- $M_{1,2}$: $\\det\\begin{bmatrix}0 & 4 \\\\ 5 & 0\\end{bmatrix} = (0)(0) - (4)(5) = -20$\n- $M_{1,3}$: $\\det\\begin{bmatrix}0 & 1 \\\\ 5 & 6\\end{bmatrix} = (0)(6) - (1)(5) = -5$\n- $M_{2,1}$: $\\det\\begin{bmatrix}2 & 3 \\\\ 6 & 0\\end{bmatrix} = (2)(0) - (3)(6) = -18$\n- $M_{2,2}$: $\\det\\begin{bmatrix}1 & 3 \\\\ 5 & 0\\end{bmatrix} = (1)(0) - (3)(5) = -15$\n- $M_{2,3}$: $\\det\\begin{bmatrix}1 & 2 \\\\ 5 & 6\\end{bmatrix} = (1)(6) - (2)(5) = -4$\n- $M_{3,1}$: $\\det\\begin{bmatrix}2 & 3 \\\\ 1 & 4\\end{bmatrix} = (2)(4) - (3)(1) = 5$\n- $M_{3,2}$: $\\det\\begin{bmatrix}1 & 3 \\\\ 0 & 4\\end{bmatrix} = (1)(4) - (3)(0) = 4$\n- $M_{3,3}$: $\\det\\begin{bmatrix}1 & 2 \\\\ 0 & 1\\end{bmatrix} = (1)(1) - (2)(0) = 1$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}-24 & -20 & -5\\\\-18 & -15 & -4\\\\5 & 4 & 1\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(-24) = -24$, $C_{1,2} = (-1)(-20) = 20$, $C_{1,3} = (+1)(-5) = -5$\n- **Row 2:** $C_{2,1} = (-1)(-18) = 18$, $C_{2,2} = (+1)(-15) = -15$, $C_{2,3} = (-1)(-4) = 4$\n- **Row 3:** $C_{3,1} = (+1)(5) = 5$, $C_{3,2} = (-1)(4) = -4$, $C_{3,3} = (+1)(1) = 1$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}-24 & 20 & -5\\\\18 & -15 & 4\\\\5 & -4 & 1\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (1)(-24) = -24$\n- $a_{1,2} C_{1,2} = (2)(20) = 40$\n- $a_{1,3} C_{1,3} = (3)(-5) = -15$\n\n$$\\det(A) = (1)(-24) + (2)(20) + (3)(-5) = -24 + 40 - 15 = 1$$\n\n### Step 4: Adjugate matrix $\\operatorname{adj}(A) = C^T$\n\n$$\\operatorname{adj}(A) = \\left[\\begin{matrix}-24 & 18 & 5\\\\20 & -15 & -4\\\\-5 & 4 & 1\\end{matrix}\\right]$$\n### Step 5: Check invertibility ($\\det(A) \\neq 0$)\n\n$$\\det(A) = 1$$\n\n### Final answer: $A^{-1} = \\frac{1}{\\det(A)}\\operatorname{adj}(A)$\n\n$$A^{-1} = \\left[\\begin{matrix}-24 & 18 & 5\\\\20 & -15 & -4\\\\-5 & 4 & 1\\end{matrix}\\right]$$\n**Verification:** $A \\cdot A^-1 = I_3$ holds (**True**).",
+    "takeaway": "A square matrix A is invertible (non-singular) iff det(A) ≠ 0; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
+    "ai": null,
+    "time": "06:45"
+   },
+   {
+    "role": "user",
+    "content": "inverse [[1, 0, 2], [0, 3, 0], [4, 0, 5]]",
+    "time": "06:45"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}1 & 0 & 2\\\\0 & 3 & 0\\\\4 & 0 & 5\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\begin{bmatrix}3 & 0 \\\\ 0 & 5\\end{bmatrix} = (3)(5) - (0)(0) = 15$\n- $M_{1,2}$: $\\det\\begin{bmatrix}0 & 0 \\\\ 4 & 5\\end{bmatrix} = (0)(5) - (0)(4) = 0$\n- $M_{1,3}$: $\\det\\begin{bmatrix}0 & 3 \\\\ 4 & 0\\end{bmatrix} = (0)(0) - (3)(4) = -12$\n- $M_{2,1}$: $\\det\\begin{bmatrix}0 & 2 \\\\ 0 & 5\\end{bmatrix} = (0)(5) - (2)(0) = 0$\n- $M_{2,2}$: $\\det\\begin{bmatrix}1 & 2 \\\\ 4 & 5\\end{bmatrix} = (1)(5) - (2)(4) = -3$\n- $M_{2,3}$: $\\det\\begin{bmatrix}1 & 0 \\\\ 4 & 0\\end{bmatrix} = (1)(0) - (0)(4) = 0$\n- $M_{3,1}$: $\\det\\begin{bmatrix}0 & 2 \\\\ 3 & 0\\end{bmatrix} = (0)(0) - (2)(3) = -6$\n- $M_{3,2}$: $\\det\\begin{bmatrix}1 & 2 \\\\ 0 & 0\\end{bmatrix} = (1)(0) - (2)(0) = 0$\n- $M_{3,3}$: $\\det\\begin{bmatrix}1 & 0 \\\\ 0 & 3\\end{bmatrix} = (1)(3) - (0)(0) = 3$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}15 & 0 & -12\\\\0 & -3 & 0\\\\-6 & 0 & 3\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(15) = 15$, $C_{1,2} = (-1)(0) = 0$, $C_{1,3} = (+1)(-12) = -12$\n- **Row 2:** $C_{2,1} = (-1)(0) = 0$, $C_{2,2} = (+1)(-3) = -3$, $C_{2,3} = (-1)(0) = 0$\n- **Row 3:** $C_{3,1} = (+1)(-6) = -6$, $C_{3,2} = (-1)(0) = 0$, $C_{3,3} = (+1)(3) = 3$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}15 & 0 & -12\\\\0 & -3 & 0\\\\-6 & 0 & 3\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (1)(15) = 15$\n- $a_{1,2} C_{1,2} = (0)(0) = 0$\n- $a_{1,3} C_{1,3} = (2)(-12) = -24$\n\n$$\\det(A) = (1)(15) + (0)(0) + (2)(-12) = 15 + 0 - 24 = -9$$\n\n### Step 4: Adjugate matrix $\\operatorname{adj}(A) = C^T$\n\n$$\\operatorname{adj}(A) = \\left[\\begin{matrix}15 & 0 & -6\\\\0 & -3 & 0\\\\-12 & 0 & 3\\end{matrix}\\right]$$\n### Step 5: Check invertibility ($\\det(A) \\neq 0$)\n\n$$\\det(A) = -9$$\n\n### Final answer: $A^{-1} = \\frac{1}{\\det(A)}\\operatorname{adj}(A)$\n\n$$A^{-1} = \\left[\\begin{matrix}- \\frac{5}{3} & 0 & \\frac{2}{3}\\\\0 & \\frac{1}{3} & 0\\\\\\frac{4}{3} & 0 & - \\frac{1}{3}\\end{matrix}\\right]$$\n**Verification:** $A \\cdot A^-1 = I_3$ holds (**True**).",
+    "takeaway": "A square matrix A is invertible (non-singular) iff det(A) ≠ 0; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
+    "ai": null,
+    "time": "06:45"
+   },
+   {
+    "role": "user",
+    "content": "inverse [[2, 0, 0], [0, 3, 0], [0, 0, 4]]",
+    "time": "06:46"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}2 & 0 & 0\\\\0 & 3 & 0\\\\0 & 0 & 4\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\begin{bmatrix}3 & 0 \\\\ 0 & 4\\end{bmatrix} = (3)(4) - (0)(0) = 12$\n- $M_{1,2}$: $\\det\\begin{bmatrix}0 & 0 \\\\ 0 & 4\\end{bmatrix} = (0)(4) - (0)(0) = 0$\n- $M_{1,3}$: $\\det\\begin{bmatrix}0 & 3 \\\\ 0 & 0\\end{bmatrix} = (0)(0) - (3)(0) = 0$\n- $M_{2,1}$: $\\det\\begin{bmatrix}0 & 0 \\\\ 0 & 4\\end{bmatrix} = (0)(4) - (0)(0) = 0$\n- $M_{2,2}$: $\\det\\begin{bmatrix}2 & 0 \\\\ 0 & 4\\end{bmatrix} = (2)(4) - (0)(0) = 8$\n- $M_{2,3}$: $\\det\\begin{bmatrix}2 & 0 \\\\ 0 & 0\\end{bmatrix} = (2)(0) - (0)(0) = 0$\n- $M_{3,1}$: $\\det\\begin{bmatrix}0 & 0 \\\\ 3 & 0\\end{bmatrix} = (0)(0) - (0)(3) = 0$\n- $M_{3,2}$: $\\det\\begin{bmatrix}2 & 0 \\\\ 0 & 0\\end{bmatrix} = (2)(0) - (0)(0) = 0$\n- $M_{3,3}$: $\\det\\begin{bmatrix}2 & 0 \\\\ 0 & 3\\end{bmatrix} = (2)(3) - (0)(0) = 6$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}12 & 0 & 0\\\\0 & 8 & 0\\\\0 & 0 & 6\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(12) = 12$, $C_{1,2} = (-1)(0) = 0$, $C_{1,3} = (+1)(0) = 0$\n- **Row 2:** $C_{2,1} = (-1)(0) = 0$, $C_{2,2} = (+1)(8) = 8$, $C_{2,3} = (-1)(0) = 0$\n- **Row 3:** $C_{3,1} = (+1)(0) = 0$, $C_{3,2} = (-1)(0) = 0$, $C_{3,3} = (+1)(6) = 6$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}12 & 0 & 0\\\\0 & 8 & 0\\\\0 & 0 & 6\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (2)(12) = 24$\n- $a_{1,2} C_{1,2} = (0)(0) = 0$\n- $a_{1,3} C_{1,3} = (0)(0) = 0$\n\n$$\\det(A) = (2)(12) + (0)(0) + (0)(0) = 24 + 0 + 0 = 24$$\n\n### Step 4: Adjugate matrix $\\operatorname{adj}(A) = C^T$\n\n$$\\operatorname{adj}(A) = \\left[\\begin{matrix}12 & 0 & 0\\\\0 & 8 & 0\\\\0 & 0 & 6\\end{matrix}\\right]$$\n### Step 5: Check invertibility ($\\det(A) \\neq 0$)\n\n$$\\det(A) = 24$$\n\n### Final answer: $A^{-1} = \\frac{1}{\\det(A)}\\operatorname{adj}(A)$\n\n$$A^{-1} = \\left[\\begin{matrix}\\frac{1}{2} & 0 & 0\\\\0 & \\frac{1}{3} & 0\\\\0 & 0 & \\frac{1}{4}\\end{matrix}\\right]$$\n**Verification:** $A \\cdot A^-1 = I_3$ holds (**True**).",
+    "takeaway": "A square matrix A is invertible (non-singular) iff det(A) ≠ 0; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
+    "ai": null,
+    "time": "06:46"
+   },
+   {
+    "role": "user",
+    "content": "inverse [[1, 2, 3], [4, 5, 6], [7, 8, 9]]",
+    "time": "06:46"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}1 & 2 & 3\\\\4 & 5 & 6\\\\7 & 8 & 9\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\begin{bmatrix}5 & 6 \\\\ 8 & 9\\end{bmatrix} = (5)(9) - (6)(8) = -3$\n- $M_{1,2}$: $\\det\\begin{bmatrix}4 & 6 \\\\ 7 & 9\\end{bmatrix} = (4)(9) - (6)(7) = -6$\n- $M_{1,3}$: $\\det\\begin{bmatrix}4 & 5 \\\\ 7 & 8\\end{bmatrix} = (4)(8) - (5)(7) = -3$\n- $M_{2,1}$: $\\det\\begin{bmatrix}2 & 3 \\\\ 8 & 9\\end{bmatrix} = (2)(9) - (3)(8) = -6$\n- $M_{2,2}$: $\\det\\begin{bmatrix}1 & 3 \\\\ 7 & 9\\end{bmatrix} = (1)(9) - (3)(7) = -12$\n- $M_{2,3}$: $\\det\\begin{bmatrix}1 & 2 \\\\ 7 & 8\\end{bmatrix} = (1)(8) - (2)(7) = -6$\n- $M_{3,1}$: $\\det\\begin{bmatrix}2 & 3 \\\\ 5 & 6\\end{bmatrix} = (2)(6) - (3)(5) = -3$\n- $M_{3,2}$: $\\det\\begin{bmatrix}1 & 3 \\\\ 4 & 6\\end{bmatrix} = (1)(6) - (3)(4) = -6$\n- $M_{3,3}$: $\\det\\begin{bmatrix}1 & 2 \\\\ 4 & 5\\end{bmatrix} = (1)(5) - (2)(4) = -3$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}-3 & -6 & -3\\\\-6 & -12 & -6\\\\-3 & -6 & -3\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(-3) = -3$, $C_{1,2} = (-1)(-6) = 6$, $C_{1,3} = (+1)(-3) = -3$\n- **Row 2:** $C_{2,1} = (-1)(-6) = 6$, $C_{2,2} = (+1)(-12) = -12$, $C_{2,3} = (-1)(-6) = 6$\n- **Row 3:** $C_{3,1} = (+1)(-3) = -3$, $C_{3,2} = (-1)(-6) = 6$, $C_{3,3} = (+1)(-3) = -3$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}-3 & 6 & -3\\\\6 & -12 & 6\\\\-3 & 6 & -3\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (1)(-3) = -3$\n- $a_{1,2} C_{1,2} = (2)(6) = 12$\n- $a_{1,3} C_{1,3} = (3)(-3) = -9$\n\n$$\\det(A) = (1)(-3) + (2)(6) + (3)(-3) = -3 + 12 - 9 = 0$$\n\n### Step 4: Adjugate matrix $\\operatorname{adj}(A) = C^T$\n\n$$\\operatorname{adj}(A) = \\left[\\begin{matrix}-3 & 6 & -3\\\\6 & -12 & 6\\\\-3 & 6 & -3\\end{matrix}\\right]$$\n### Step 5: Check invertibility ($\\det(A) \\neq 0$)\n\n$$\\det(A) = 0$$\n\n### Final answer\n\nBecause $\\det(A) = 0$, $A$ is **singular** and $A^{-1}$ **does not exist**.",
+    "takeaway": "A square matrix A is invertible (non-singular) iff det(A) ≠ 0; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
+    "ai": null,
+    "time": "06:46"
+   },
+   {
+    "role": "user",
+    "content": "inverse [[0.5, 1], [2, 4]]",
+    "time": "06:46"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}\\frac{1}{2} & 1\\\\2 & 4\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: delete row 1, col 1 $\\implies M_{1,1} = 4$\n- $M_{1,2}$: delete row 1, col 2 $\\implies M_{1,2} = 2$\n- $M_{2,1}$: delete row 2, col 1 $\\implies M_{2,1} = 1$\n- $M_{2,2}$: delete row 2, col 2 $\\implies M_{2,2} = \\frac{1}{2}$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}4 & 2\\\\1 & \\frac{1}{2}\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(4) = 4$, $C_{1,2} = (-1)(2) = -2$\n- **Row 2:** $C_{2,1} = (-1)(1) = -1$, $C_{2,2} = (+1)(\\frac{1}{2}) = \\frac{1}{2}$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}4 & -2\\\\-1 & \\frac{1}{2}\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (\\frac{1}{2})(4) = 2$\n- $a_{1,2} C_{1,2} = (1)(-2) = -2$\n\n$$\\det(A) = (\\frac{1}{2})(4) + (1)(-2) = 2 - 2 = 0$$\n\n### Step 4: Adjugate matrix $\\operatorname{adj}(A) = C^T$\n\n$$\\operatorname{adj}(A) = \\left[\\begin{matrix}4 & -1\\\\-2 & \\frac{1}{2}\\end{matrix}\\right]$$\n### Step 5: Check invertibility ($\\det(A) \\neq 0$)\n\n$$\\det(A) = 0$$\n\n### Final answer\n\nBecause $\\det(A) = 0$, $A$ is **singular** and $A^{-1}$ **does not exist**.",
+    "takeaway": "A square matrix A is invertible (non-singular) iff det(A) ≠ 0; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
+    "ai": null,
+    "time": "06:46"
+   },
+   {
+    "role": "user",
+    "content": "transform [[0, -1], [1, 0]] on vector [1, 2]",
+    "time": "06:47"
+   },
+   {
+    "role": "assistant",
+    "content": "### Step 1: Linear transformation $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$A = \\left[\\begin{matrix}0 & -1\\\\1 & 0\\end{matrix}\\right]$$\n\n$$\\mathbf{x} = \\left[\\begin{matrix}1\\\\2\\end{matrix}\\right]$$\n\n### Step 2: Compute $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$T(\\mathbf{x}) = \\left[\\begin{matrix}-2\\\\1\\end{matrix}\\right]$$\n\nExistence check: $\\det(A) = 1$, invertible (non-singular).",
+    "takeaway": "A matrix transformation T(x) = Ax maps input x to output Ax.",
+    "ai": null,
+    "time": "06:47"
+   },
+   {
+    "role": "user",
+    "content": "transform [[1, 0], [0, -1]] on vector [3, 4]",
+    "time": "06:47"
+   },
+   {
+    "role": "assistant",
+    "content": "### Step 1: Linear transformation $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$A = \\left[\\begin{matrix}1 & 0\\\\0 & -1\\end{matrix}\\right]$$\n\n$$\\mathbf{x} = \\left[\\begin{matrix}3\\\\4\\end{matrix}\\right]$$\n\n### Step 2: Compute $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$T(\\mathbf{x}) = \\left[\\begin{matrix}3\\\\-4\\end{matrix}\\right]$$\n\nExistence check: $\\det(A) = -1$, invertible (non-singular).",
+    "takeaway": "A matrix transformation T(x) = Ax maps input x to output Ax.",
+    "ai": null,
+    "time": "06:47"
+   },
+   {
+    "role": "user",
+    "content": "transform [[2, 0], [0, 3]] on vector [1, 1]",
+    "time": "06:47"
+   },
+   {
+    "role": "assistant",
+    "content": "### Step 1: Linear transformation $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$A = \\left[\\begin{matrix}2 & 0\\\\0 & 3\\end{matrix}\\right]$$\n\n$$\\mathbf{x} = \\left[\\begin{matrix}1\\\\1\\end{matrix}\\right]$$\n\n### Step 2: Compute $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$T(\\mathbf{x}) = \\left[\\begin{matrix}2\\\\3\\end{matrix}\\right]$$\n\nExistence check: $\\det(A) = 6$, invertible (non-singular).",
+    "takeaway": "A matrix transformation T(x) = Ax maps input x to output Ax.",
+    "ai": null,
+    "time": "06:47"
+   },
+   {
+    "role": "user",
+    "content": "transform [[1, 1], [0, 1]] on vector [2, 3]",
+    "time": "06:48"
+   },
+   {
+    "role": "assistant",
+    "content": "### Step 1: Linear transformation $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$A = \\left[\\begin{matrix}1 & 1\\\\0 & 1\\end{matrix}\\right]$$\n\n$$\\mathbf{x} = \\left[\\begin{matrix}2\\\\3\\end{matrix}\\right]$$\n\n### Step 2: Compute $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$T(\\mathbf{x}) = \\left[\\begin{matrix}5\\\\3\\end{matrix}\\right]$$\n\nExistence check: $\\det(A) = 1$, invertible (non-singular).",
+    "takeaway": "A matrix transformation T(x) = Ax maps input x to output Ax.",
+    "ai": null,
+    "time": "06:48"
+   },
+   {
+    "role": "user",
+    "content": "transform [[1, 0], [0, 0]] on vector [4, 5]",
+    "time": "06:48"
+   },
+   {
+    "role": "assistant",
+    "content": "### Step 1: Linear transformation $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$A = \\left[\\begin{matrix}1 & 0\\\\0 & 0\\end{matrix}\\right]$$\n\n$$\\mathbf{x} = \\left[\\begin{matrix}4\\\\5\\end{matrix}\\right]$$\n\n### Step 2: Compute $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$T(\\mathbf{x}) = \\left[\\begin{matrix}4\\\\0\\end{matrix}\\right]$$\n\nExistence check: $\\det(A) = 0$, singular (not invertible).",
+    "takeaway": "A matrix transformation T(x) = Ax maps input x to output Ax.",
+    "ai": null,
+    "time": "06:48"
+   },
+   {
+    "role": "user",
+    "content": "transform [[1, 0, 0], [0, 0, -1], [0, 1, 0]] on vector [1, 2, 3]",
+    "time": "06:48"
+   },
+   {
+    "role": "assistant",
+    "content": "### Step 1: Linear transformation $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$A = \\left[\\begin{matrix}1 & 0 & 0\\\\0 & 0 & -1\\\\0 & 1 & 0\\end{matrix}\\right]$$\n\n$$\\mathbf{x} = \\left[\\begin{matrix}1\\\\2\\\\3\\end{matrix}\\right]$$\n\n### Step 2: Compute $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$T(\\mathbf{x}) = \\left[\\begin{matrix}1\\\\-3\\\\2\\end{matrix}\\right]$$\n\nExistence check: $\\det(A) = 1$, invertible (non-singular).",
+    "takeaway": "A matrix transformation T(x) = Ax maps input x to output Ax.",
+    "ai": null,
+    "time": "06:48"
+   },
+   {
+    "role": "user",
+    "content": "transform [[1, 0], [0, 1]] on vector [7, -2]",
+    "time": "06:48"
+   },
+   {
+    "role": "assistant",
+    "content": "### Step 1: Linear transformation $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$A = \\left[\\begin{matrix}1 & 0\\\\0 & 1\\end{matrix}\\right]$$\n\n$$\\mathbf{x} = \\left[\\begin{matrix}7\\\\-2\\end{matrix}\\right]$$\n\n### Step 2: Compute $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$T(\\mathbf{x}) = \\left[\\begin{matrix}7\\\\-2\\end{matrix}\\right]$$\n\nExistence check: $\\det(A) = 1$, invertible (non-singular).",
+    "takeaway": "A matrix transformation T(x) = Ax maps input x to output Ax.",
+    "ai": null,
+    "time": "06:48"
+   },
+   {
+    "role": "user",
+    "content": "cofactor [[1, 2, 3], [4, 5, 6]]",
+    "time": "06:49"
+   },
+   {
+    "role": "assistant",
+    "content": "Cofactor and adjugate calculations is currently supported for **2×2 and 3×3** square matrices, but your matrix is 2×3.\n\nRight now, Qubix covers **minors, cofactors, and cofactor expansion**, **inverse existence ($\\det(A) \\neq 0$, invertible / non-singular)** and the **adjugate method ($A^{-1} = \\operatorname{adj}(A)/\\det(A)$)**, and **matrix / vector transformations**.\n\nTry one of these instead:\n- `cofactor [[2, 0, 1], [1, 3, 2], [1, 1, 1]]`\n- `cofactor along col 2 [[2, 0, 1], [1, 3, 2], [1, 1, 1]]`\n- `adjugate [[1, 2], [3, 4]]`\n- `inverse [[1, 2], [3, 4]]`\n- `transform [[0, -1], [1, 0]] on vector [1, 2]`\n- `plot vector [1, 2, 3]`\n- `plot vectors [1, 2] and [2, -1]`",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "06:49"
+   },
+   {
+    "role": "user",
+    "content": "inverse [[1, 2], [3]]",
+    "time": "06:49"
+   },
+   {
+    "role": "assistant",
+    "content": "**Note:** All rows of a matrix must have the same number of entries.\n\nRight now, Qubix covers **minors, cofactors, and cofactor expansion**, **inverse existence ($\\det(A) \\neq 0$, invertible / non-singular)** and the **adjugate method ($A^{-1} = \\operatorname{adj}(A)/\\det(A)$)**, and **matrix / vector transformations**.\n\nTry one of these instead:\n- `cofactor [[2, 0, 1], [1, 3, 2], [1, 1, 1]]`\n- `cofactor along col 2 [[2, 0, 1], [1, 3, 2], [1, 1, 1]]`\n- `adjugate [[1, 2], [3, 4]]`\n- `inverse [[1, 2], [3, 4]]`\n- `transform [[0, -1], [1, 0]] on vector [1, 2]`\n- `plot vector [1, 2, 3]`\n- `plot vectors [1, 2] and [2, -1]`",
+    "takeaway": null,
+    "ai": null,
+    "time": "06:49"
+   },
+   {
+    "role": "user",
+    "content": "transform [[1, 2], [3, 4]] on vector [1, 2, 3]",
+    "time": "06:50"
+   },
+   {
+    "role": "assistant",
+    "content": "Matrix transformation $T(\\mathbf{x}) = A\\mathbf{x}$ expects matching vector and matrix dimensions.\n\nRight now, Qubix covers **minors, cofactors, and cofactor expansion**, **inverse existence ($\\det(A) \\neq 0$, invertible / non-singular)** and the **adjugate method ($A^{-1} = \\operatorname{adj}(A)/\\det(A)$)**, and **matrix / vector transformations**.\n\nTry one of these instead:\n- `cofactor [[2, 0, 1], [1, 3, 2], [1, 1, 1]]`\n- `cofactor along col 2 [[2, 0, 1], [1, 3, 2], [1, 1, 1]]`\n- `adjugate [[1, 2], [3, 4]]`\n- `inverse [[1, 2], [3, 4]]`\n- `transform [[0, -1], [1, 0]] on vector [1, 2]`\n- `plot vector [1, 2, 3]`\n- `plot vectors [1, 2] and [2, -1]`",
+    "takeaway": "A matrix transformation T(x) = Ax maps input x to output Ax.",
+    "ai": null,
+    "time": "06:50"
+   },
+   {
+    "role": "user",
+    "content": "cofactor ()",
+    "time": "06:51"
+   },
+   {
+    "role": "assistant",
+    "content": "The Cofactor $C_{ij}$ of an element $a_{ij}$ in a matrix is $(-1)^{i+j} \\cdot \\det(M_{ij})$, where $M_{ij}$ is the minor matrix of $a_{ij}$.",
+    "takeaway": null,
+    "ai": null,
+    "time": "06:51"
+   },
+   {
+    "role": "user",
+    "content": "inverse [[a, b], [c, d]]",
+    "time": "06:51"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}a & b\\\\c & d\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: delete row 1, col 1 $\\implies M_{1,1} = d$\n- $M_{1,2}$: delete row 1, col 2 $\\implies M_{1,2} = c$\n- $M_{2,1}$: delete row 2, col 1 $\\implies M_{2,1} = b$\n- $M_{2,2}$: delete row 2, col 2 $\\implies M_{2,2} = a$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}d & c\\\\b & a\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(d) = d$, $C_{1,2} = (-1)(c) = - c$\n- **Row 2:** $C_{2,1} = (-1)(b) = - b$, $C_{2,2} = (+1)(a) = a$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}d & - c\\\\- b & a\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (a)(d) = a d$\n- $a_{1,2} C_{1,2} = (b)(- c) = - b c$\n\n$$\\det(A) = (a)(d) + (b)(- c) = a d - b c = a d - b c$$\n\n### Step 4: Adjugate matrix $\\operatorname{adj}(A) = C^T$\n\n$$\\operatorname{adj}(A) = \\left[\\begin{matrix}d & - b\\\\- c & a\\end{matrix}\\right]$$\n### Step 5: Check invertibility ($\\det(A) \\neq 0$)\n\n$$\\det(A) = a d - b c$$\n\n### Final answer: $A^{-1} = \\frac{1}{\\det(A)}\\operatorname{adj}(A)$\n\n$$A^{-1} = \\left[\\begin{matrix}\\frac{d}{a d - b c} & - \\frac{b}{a d - b c}\\\\- \\frac{c}{a d - b c} & \\frac{a}{a d - b c}\\end{matrix}\\right]$$\n**Verification:** $A \\cdot A^-1 = I_2$ holds (**False**).",
+    "takeaway": "A square matrix A is invertible (non-singular) iff det(A) ≠ 0; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
+    "ai": null,
+    "time": "06:51"
+   },
+   {
+    "role": "user",
+    "content": "COFACTOR [[1,2],[3,4]]",
+    "time": "06:51"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: delete row 1, col 1 $\\implies M_{1,1} = 4$\n- $M_{1,2}$: delete row 1, col 2 $\\implies M_{1,2} = 3$\n- $M_{2,1}$: delete row 2, col 1 $\\implies M_{2,1} = 2$\n- $M_{2,2}$: delete row 2, col 2 $\\implies M_{2,2} = 1$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}4 & 3\\\\2 & 1\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(4) = 4$, $C_{1,2} = (-1)(3) = -3$\n- **Row 2:** $C_{2,1} = (-1)(2) = -2$, $C_{2,2} = (+1)(1) = 1$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}4 & -3\\\\-2 & 1\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (1)(4) = 4$\n- $a_{1,2} C_{1,2} = (2)(-3) = -6$\n\n$$\\det(A) = (1)(4) + (2)(-3) = 4 - 6 = -2$$\n\n### Final answer\n\n$$C = \\left[\\begin{matrix}4 & -3\\\\-2 & 1\\end{matrix}\\right]$$\n**Cofactor expansion determinant (row 1):** $\\det(A) = -2$",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "06:51"
+   },
+   {
+    "role": "user",
+    "content": "inverse [[1, 2], [3]]",
+    "time": "06:58"
+   },
+   {
+    "role": "assistant",
+    "content": "**Problem with your matrix:** All rows of a matrix must have the same number of entries.\n\nCheck that every row has the same number of numbers, e.g. a 2×2 matrix needs 2 numbers in each of 2 rows.\n\n**Example:** `inverse [[1, 2], [3, 4]]`",
+    "takeaway": null,
+    "ai": null,
+    "time": "06:58"
+   },
+   {
+    "role": "user",
+    "content": "cofactor [[5]]\n\n",
+    "time": "06:58"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}5\\end{matrix}\\right]$$\n\n### 1×1 matrix\n\nDeleting the only row and column leaves nothing, so by convention the minor is $M_{1,1} = 1$ and the cofactor is $C_{1,1} = (+1)(1) = 1$.\n\n$$\\det(A) = a_{1,1}C_{1,1} = (5)(1) = 5$$\n\n$$\\operatorname{adj}(A) = [1]$$\n\n### Final answer\n\n$$C = [1]$$\n**Determinant:** $\\det(A) = 5$",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "06:58"
+   },
+   {
+    "role": "user",
+    "content": "cofactor [[1, 0, 0, 0], [2, 1, 0, 0], [3, 4, 1, 0], [5, 6, 7, 1]]\n\n",
+    "time": "06:58"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}1 & 0 & 0 & 0\\\\2 & 1 & 0 & 0\\\\3 & 4 & 1 & 0\\\\5 & 6 & 7 & 1\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 0\\\\4 & 1 & 0\\\\6 & 7 & 1\\end{matrix}\\right] = 1$\n- $M_{1,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 0\\\\3 & 1 & 0\\\\5 & 7 & 1\\end{matrix}\\right] = 2$\n- $M_{1,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 0\\\\3 & 4 & 0\\\\5 & 6 & 1\\end{matrix}\\right] = 5$\n- $M_{1,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0\\\\3 & 4 & 1\\\\5 & 6 & 7\\end{matrix}\\right] = 28$\n- $M_{2,1}$: $\\det\\left[\\begin{matrix}0 & 0 & 0\\\\4 & 1 & 0\\\\6 & 7 & 1\\end{matrix}\\right] = 0$\n- $M_{2,2}$: $\\det\\left[\\begin{matrix}1 & 0 & 0\\\\3 & 1 & 0\\\\5 & 7 & 1\\end{matrix}\\right] = 1$\n- $M_{2,3}$: $\\det\\left[\\begin{matrix}1 & 0 & 0\\\\3 & 4 & 0\\\\5 & 6 & 1\\end{matrix}\\right] = 4$\n- $M_{2,4}$: $\\det\\left[\\begin{matrix}1 & 0 & 0\\\\3 & 4 & 1\\\\5 & 6 & 7\\end{matrix}\\right] = 22$\n- $M_{3,1}$: $\\det\\left[\\begin{matrix}0 & 0 & 0\\\\1 & 0 & 0\\\\6 & 7 & 1\\end{matrix}\\right] = 0$\n- $M_{3,2}$: $\\det\\left[\\begin{matrix}1 & 0 & 0\\\\2 & 0 & 0\\\\5 & 7 & 1\\end{matrix}\\right] = 0$\n- $M_{3,3}$: $\\det\\left[\\begin{matrix}1 & 0 & 0\\\\2 & 1 & 0\\\\5 & 6 & 1\\end{matrix}\\right] = 1$\n- $M_{3,4}$: $\\det\\left[\\begin{matrix}1 & 0 & 0\\\\2 & 1 & 0\\\\5 & 6 & 7\\end{matrix}\\right] = 7$\n- $M_{4,1}$: $\\det\\left[\\begin{matrix}0 & 0 & 0\\\\1 & 0 & 0\\\\4 & 1 & 0\\end{matrix}\\right] = 0$\n- $M_{4,2}$: $\\det\\left[\\begin{matrix}1 & 0 & 0\\\\2 & 0 & 0\\\\3 & 1 & 0\\end{matrix}\\right] = 0$\n- $M_{4,3}$: $\\det\\left[\\begin{matrix}1 & 0 & 0\\\\2 & 1 & 0\\\\3 & 4 & 0\\end{matrix}\\right] = 0$\n- $M_{4,4}$: $\\det\\left[\\begin{matrix}1 & 0 & 0\\\\2 & 1 & 0\\\\3 & 4 & 1\\end{matrix}\\right] = 1$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}1 & 2 & 5 & 28\\\\0 & 1 & 4 & 22\\\\0 & 0 & 1 & 7\\\\0 & 0 & 0 & 1\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(1) = 1$, $C_{1,2} = (-1)(2) = -2$, $C_{1,3} = (+1)(5) = 5$, $C_{1,4} = (-1)(28) = -28$\n- **Row 2:** $C_{2,1} = (-1)(0) = 0$, $C_{2,2} = (+1)(1) = 1$, $C_{2,3} = (-1)(4) = -4$, $C_{2,4} = (+1)(22) = 22$\n- **Row 3:** $C_{3,1} = (+1)(0) = 0$, $C_{3,2} = (-1)(0) = 0$, $C_{3,3} = (+1)(1) = 1$, $C_{3,4} = (-1)(7) = -7$\n- **Row 4:** $C_{4,1} = (-1)(0) = 0$, $C_{4,2} = (+1)(0) = 0$, $C_{4,3} = (-1)(0) = 0$, $C_{4,4} = (+1)(1) = 1$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}1 & -2 & 5 & -28\\\\0 & 1 & -4 & 22\\\\0 & 0 & 1 & -7\\\\0 & 0 & 0 & 1\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (1)(1) = 1$\n- $a_{1,2} C_{1,2} = (0)(-2) = 0$\n- $a_{1,3} C_{1,3} = (0)(5) = 0$\n- $a_{1,4} C_{1,4} = (0)(-28) = 0$\n\n$$\\det(A) = (1)(1) + (0)(-2) + (0)(5) + (0)(-28) = 1 + 0 + 0 + 0 = 1$$\n\n### Final answer\n\n$$C = \\left[\\begin{matrix}1 & -2 & 5 & -28\\\\0 & 1 & -4 & 22\\\\0 & 0 & 1 & -7\\\\0 & 0 & 0 & 1\\end{matrix}\\right]$$\n**Cofactor expansion determinant (row 1):** $\\det(A) = 1$",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "06:58"
+   },
+   {
+    "role": "user",
+    "content": "cofactor [[1,2,3],[4,5,6]]",
+    "time": "06:59"
+   },
+   {
+    "role": "assistant",
+    "content": "Cofactor and adjugate calculations needs a **square** matrix (same number of rows and columns), but your matrix is 2×3.\n\nWhy? A minor deletes one row and one column and then takes a determinant, and a determinant only exists for square matrices. So a non-square matrix has no cofactors, no adjugate and no inverse.\n\n**Example:** `cofactor [[1, 2, 3], [4, 5, 6], [7, 8, 10]]`",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "06:59"
+   },
+   {
+    "role": "user",
+    "content": "transform [[1,2],[3,4]] on vector [1,2,3]",
+    "time": "06:59"
+   },
+   {
+    "role": "assistant",
+    "content": "Cannot compute $A\\mathbf{x}$: matrix $A$ is 2×2, so it needs a vector with **2** entries, but your vector has **3**.\n\nRule: (m×n matrix) × (n×1 vector) works only when the two **n** match.\n\n**Example:** `transform [[1, 2], [3, 4]] on vector [1, 2]`",
+    "takeaway": "A matrix transformation T(x) = Ax maps input x to output Ax.",
+    "ai": null,
+    "time": "06:59"
+   },
+   {
+    "role": "user",
+    "content": "cofactor ()",
+    "time": "06:59"
+   },
+   {
+    "role": "assistant",
+    "content": "You wrote **cofactor** but gave no matrix. Put the matrix after the word, row by row inside brackets.\n\n**Example:** `cofactor [[1, 2], [3, 4]]`",
+    "takeaway": null,
+    "ai": null,
+    "time": "06:59"
+   },
+   {
+    "role": "user",
+    "content": "transform [[1,2],[3,4]] on vector [1,2,3]\n\n",
+    "time": "07:02"
+   },
+   {
+    "role": "assistant",
+    "content": "Cannot compute $A\\mathbf{x}$: matrix $A$ is 2×2, so it needs a vector with **2** entries, but your vector has **3**.\n\nRule: (m×n matrix) × (n×1 vector) works only when the two **n** match.\n\n**Example:** `transform [[1, 2], [3, 4]] on vector [1, 2]`",
+    "takeaway": null,
+    "ai": null,
+    "time": "07:02"
+   },
+   {
+    "role": "user",
+    "content": "transform [[1,2],[3,4]] on vector [1,2,3]",
+    "time": "07:03"
+   },
+   {
+    "role": "assistant",
+    "content": "Cannot compute $A\\mathbf{x}$: matrix $A$ is 2×2, so it needs a vector with **2** entries, but your vector has **3**.\n\nRule: (m×n matrix) × (n×1 vector) works only when the two **n** match.\n\n**Example:** `transform [[1, 2], [3, 4]] on vector [1, 2]`",
+    "takeaway": null,
+    "ai": null,
+    "time": "07:03"
+   },
+   {
+    "role": "user",
+    "content": "what is matrix addition",
+    "time": "07:04"
+   },
+   {
+    "role": "assistant",
+    "content": "Right now, Qubix covers **minors, cofactors, and cofactor expansion**, **inverse existence ($\\det(A) \\neq 0$, invertible / non-singular)** and the **adjugate method ($A^{-1} = \\operatorname{adj}(A)/\\det(A)$)**, and **matrix / vector transformations**.\n\nTry one of these instead:\n- `cofactor [[2, 0, 1], [1, 3, 2], [1, 1, 1]]`\n- `cofactor along col 2 [[2, 0, 1], [1, 3, 2], [1, 1, 1]]`\n- `adjugate [[1, 2], [3, 4]]`\n- `inverse [[1, 2], [3, 4]]`\n- `transform [[0, -1], [1, 0]] on vector [1, 2]`\n- `plot vector [1, 2, 3]`\n- `plot vectors [1, 2] and [2, -1]`",
+    "takeaway": null,
+    "ai": null,
+    "time": "07:04"
+   },
+   {
+    "role": "user",
+    "content": "what is Matrix Transformation ",
+    "time": "07:04"
+   },
+   {
+    "role": "assistant",
+    "content": "Matrix Transformation $T(x) = Ax$ represents a linear transformation where $A$ is the transformation matrix and $x$ is a vector.",
+    "takeaway": null,
+    "ai": null,
+    "time": "07:04"
+   },
+   {
+    "role": "user",
+    "content": "what is Matrix Transformation with example",
+    "time": "07:05"
+   },
+   {
+    "role": "assistant",
+    "content": "Matrix Transformation $T(x) = Ax$ maps vectors $x$ to $Ax$ in space, e.g., $T(\\begin{bmatrix}1\\\\0\\end{bmatrix} = \\begin{bmatrix}2\\\\1\\end{bmatrix}$.",
+    "takeaway": null,
+    "ai": null,
+    "time": "07:05"
+   },
+   {
+    "role": "user",
+    "content": "what is Matrix Transformation\n\n",
+    "time": "07:05"
+   },
+   {
+    "role": "assistant",
+    "content": "Matrix Transformation $T(x) = Ax$ represents a linear transformation where $A$ maps vector $x$ to $Ax$.",
+    "takeaway": null,
+    "ai": null,
+    "time": "07:05"
+   },
+   {
+    "role": "user",
+    "content": "what is Matrix Transformation\n\n",
+    "time": "07:07"
+   },
+   {
+    "role": "assistant",
+    "content": "**Matrix transformation**\n\nA matrix transformation takes a vector $\\mathbf{x}$, multiplies it by a matrix $A$, and gives a new vector: $T(\\mathbf{x}) = A\\mathbf{x}$. It is *linear*, so it keeps lines straight and keeps the origin fixed. An $m \\times n$ matrix sends vectors with $n$ entries to vectors with $m$ entries.\n\n**Key idea:** the columns of $A$ show where the basis vectors go. $T(\\mathbf{e}_1)$ is column 1 and $T(\\mathbf{e}_2)$ is column 2.\n\n**Example (rotate by 90°):**\n\n$$A = \\left[\\begin{matrix}0 & -1\\\\1 & 0\\end{matrix}\\right]$$\n\n$$\\mathbf{x} = \\left[\\begin{matrix}1\\\\2\\end{matrix}\\right]$$\n\n$$T(\\mathbf{x}) = A\\mathbf{x} = 1\\begin{bmatrix}0\\\\1\\end{bmatrix} + 2\\begin{bmatrix}-1\\\\0\\end{bmatrix} = \\left[\\begin{matrix}-2\\\\1\\end{matrix}\\right]$$\n\nSo the point $(1, 2)$ moves to $(-2, 1)$.\n\n**Other common ones:** scaling $\\begin{bmatrix}2&0\\\\0&3\\end{bmatrix}$, reflection $\\begin{bmatrix}1&0\\\\0&-1\\end{bmatrix}$, shear $\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$.\n\nTry it: `transform [[0, -1], [1, 0]] on vector [1, 2]`",
+    "takeaway": null,
+    "ai": null,
+    "time": "07:07"
+   },
+   {
+    "role": "user",
+    "content": "what is Matrix Transformation",
+    "time": "07:07"
+   },
+   {
+    "role": "assistant",
+    "content": "**Matrix transformation**\n\nA matrix transformation takes a vector $\\mathbf{x}$, multiplies it by a matrix $A$, and gives a new vector: $T(\\mathbf{x}) = A\\mathbf{x}$. It is *linear*, so it keeps lines straight and keeps the origin fixed. An $m \\times n$ matrix sends vectors with $n$ entries to vectors with $m$ entries.\n\n**Key idea:** the columns of $A$ show where the basis vectors go. $T(\\mathbf{e}_1)$ is column 1 and $T(\\mathbf{e}_2)$ is column 2.\n\n**Example (rotate by 90°):**\n\n$$A = \\left[\\begin{matrix}0 & -1\\\\1 & 0\\end{matrix}\\right]$$\n\n$$\\mathbf{x} = \\left[\\begin{matrix}1\\\\2\\end{matrix}\\right]$$\n\n$$T(\\mathbf{x}) = A\\mathbf{x} = 1\\begin{bmatrix}0\\\\1\\end{bmatrix} + 2\\begin{bmatrix}-1\\\\0\\end{bmatrix} = \\left[\\begin{matrix}-2\\\\1\\end{matrix}\\right]$$\n\nSo the point $(1, 2)$ moves to $(-2, 1)$.\n\n**Other common ones:** scaling $\\begin{bmatrix}2&0\\\\0&3\\end{bmatrix}$, reflection $\\begin{bmatrix}1&0\\\\0&-1\\end{bmatrix}$, shear $\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$.\n\nTry it: `transform [[0, -1], [1, 0]] on vector [1, 2]`",
+    "takeaway": null,
+    "ai": null,
+    "time": "07:07"
+   },
+   {
+    "role": "user",
+    "content": "what is minor",
+    "time": "07:07"
+   },
+   {
+    "role": "assistant",
+    "content": "**Minor $M_{ij}$**\n\nThe minor $M_{ij}$ of an entry $a_{ij}$ is the determinant of the smaller matrix left after deleting **row $i$** and **column $j$**.\n\n**Example:**\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\nDelete row 1 and column 1, only $4$ is left, so $M_{1,1} = 4$. Delete row 1 and column 2, only $3$ is left, so $M_{1,2} = 3$. In the same way $M_{2,1} = 2$ and $M_{2,2} = 1$.\n\n$$M = \\left[\\begin{matrix}4 & 3\\\\2 & 1\\end{matrix}\\right]$$\n\nTry it: `cofactor [[1, 2], [3, 4]]`",
+    "takeaway": null,
+    "ai": null,
+    "time": "07:07"
+   },
+   {
+    "role": "user",
+    "content": "what is cofactor ",
+    "time": "07:07"
+   },
+   {
+    "role": "assistant",
+    "content": "**Cofactor $C_{ij}$**\n\nA cofactor is a minor with a sign: $C_{ij} = (-1)^{i+j} M_{ij}$. The signs follow a checkerboard: $+\\ -\\ +\\ \\dots$ starting with $+$ at the top-left.\n\n**Example:**\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\nMinors are $M_{1,1}=4,\\ M_{1,2}=3,\\ M_{2,1}=2,\\ M_{2,2}=1$. So $C_{1,1}=(+1)(4)=4$, $C_{1,2}=(-1)(3)=-3$, $C_{2,1}=(-1)(2)=-2$, $C_{2,2}=(+1)(1)=1$.\n\n$$C = \\left[\\begin{matrix}4 & -3\\\\-2 & 1\\end{matrix}\\right]$$\n\nTry it: `cofactor [[1, 2], [3, 4]]`",
+    "takeaway": null,
+    "ai": null,
+    "time": "07:07"
+   },
+   {
+    "role": "user",
+    "content": "what is adj",
+    "time": "07:07"
+   },
+   {
+    "role": "assistant",
+    "content": "**Adjugate (adjoint)**\n\nThe adjugate is the **transpose of the cofactor matrix**: $\\operatorname{adj}(A) = C^T$. It is the key piece in $A^{-1} = \\operatorname{adj}(A)/\\det(A)$.\n\n**Example:**\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}4 & -3\\\\-2 & 1\\end{matrix}\\right]$$\n\nFlip rows and columns:\n\n$$\\operatorname{adj}(A) = \\left[\\begin{matrix}4 & -2\\\\-3 & 1\\end{matrix}\\right]$$\n\nTry it: `adjugate [[1, 2], [3, 4]]`",
+    "takeaway": null,
+    "ai": null,
+    "time": "07:07"
+   },
+   {
+    "role": "user",
+    "content": "what is inverse",
+    "time": "07:08"
+   },
+   {
+    "role": "assistant",
+    "content": "**Inverse, invertible and singular**\n\n$A^{-1}$ is the matrix that undoes $A$: $AA^{-1} = A^{-1}A = I$. It exists only when $\\det(A) \\neq 0$ (A is **invertible / non-singular**). If $\\det(A) = 0$, A is **singular** and has no inverse. Formula: $A^{-1} = \\dfrac{1}{\\det(A)}\\operatorname{adj}(A)$.\n\n**Example 1 (invertible):**\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\n$\\det(A) = -2 \\neq 0$, so\n\n$$A^{-1} = \\left[\\begin{matrix}-2 & 1\\\\\\frac{3}{2} & - \\frac{1}{2}\\end{matrix}\\right]$$\n\n**Example 2 (singular):** $B = \\begin{bmatrix}1&2\\\\2&4\\end{bmatrix}$, $\\det(B) = (1)(4) - (2)(2) = 0$, so $B^{-1}$ does not exist.\n\nTry it: `inverse [[1, 2], [3, 4]]`",
+    "takeaway": null,
+    "ai": null,
+    "time": "07:08"
+   },
+   {
+    "role": "user",
+    "content": "inverse [[1, 2], [3]]\n\n",
+    "time": "07:09"
+   },
+   {
+    "role": "assistant",
+    "content": "**Problem with your matrix:** All rows of a matrix must have the same number of entries.\n\nCheck that every row has the same number of numbers, e.g. a 2×2 matrix needs 2 numbers in each of 2 rows.\n\n**Example:** `inverse [[1, 2], [3, 4]]`",
+    "takeaway": null,
+    "ai": null,
+    "time": "07:09"
+   },
+   {
+    "role": "user",
+    "content": "what is Matrix Transformation\n\n",
+    "time": "07:10"
+   },
+   {
+    "role": "assistant",
+    "content": "**Matrix transformation**\n\nA matrix transformation takes a vector $\\mathbf{x}$, multiplies it by a matrix $A$, and gives a new vector: $T(\\mathbf{x}) = A\\mathbf{x}$. It is *linear*, so it keeps lines straight and keeps the origin fixed. An $m \\times n$ matrix sends vectors with $n$ entries to vectors with $m$ entries.\n\n**In simple words:** think of two basic steps. $\\mathbf{e}_1 = \\begin{bmatrix}1\\\\0\\end{bmatrix}$ means *one step right* and $\\mathbf{e}_2 = \\begin{bmatrix}0\\\\1\\end{bmatrix}$ means *one step up*. When $A$ multiplies them, you just get the columns of $A$: $A\\mathbf{e}_1$ = column 1 and $A\\mathbf{e}_2$ = column 2. So **the columns of $A$ tell you where 'right' and 'up' land after the transformation.** Any vector $(x, y)$ is just $x$ steps right + $y$ steps up, so it lands at $x\\cdot(\\text{column 1}) + y\\cdot(\\text{column 2})$.\n\n**Example (rotate by 90°):**\n\n$$A = \\left[\\begin{matrix}0 & -1\\\\1 & 0\\end{matrix}\\right]$$\n\n$$\\mathbf{x} = \\left[\\begin{matrix}1\\\\2\\end{matrix}\\right]$$\n\nHere column 1 is $(0, 1)$, so *right* lands on *up*. Column 2 is $(-1, 0)$, so *up* lands on *left*. Our vector $(1, 2)$ is 1 step right + 2 steps up, so:\n\n$$T(\\mathbf{x}) = A\\mathbf{x} = 1\\begin{bmatrix}0\\\\1\\end{bmatrix} + 2\\begin{bmatrix}-1\\\\0\\end{bmatrix} = \\left[\\begin{matrix}-2\\\\1\\end{matrix}\\right]$$\n\nSo the point $(1, 2)$ moves to $(-2, 1)$.\n\n**Other common ones:** scaling $\\begin{bmatrix}2&0\\\\0&3\\end{bmatrix}$, reflection $\\begin{bmatrix}1&0\\\\0&-1\\end{bmatrix}$, shear $\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$.\n\nTry it: `transform [[0, -1], [1, 0]] on vector [1, 2]`",
+    "takeaway": "A matrix transformation T(x) = Ax maps input x to output Ax.",
+    "ai": null,
+    "time": "07:10"
+   },
+   {
+    "role": "user",
+    "content": "what is inverse\n\n",
+    "time": "07:10"
+   },
+   {
+    "role": "assistant",
+    "content": "**Inverse, invertible and singular**\n\n$A^{-1}$ is the matrix that undoes $A$: $AA^{-1} = A^{-1}A = I$. It exists only when $\\det(A) \\neq 0$ (A is **invertible / non-singular**). If $\\det(A) = 0$, A is **singular** and has no inverse. Formula: $A^{-1} = \\dfrac{1}{\\det(A)}\\operatorname{adj}(A)$.\n\n**Example 1 (invertible):**\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\n$\\det(A) = -2 \\neq 0$, so\n\n$$A^{-1} = \\left[\\begin{matrix}-2 & 1\\\\\\frac{3}{2} & - \\frac{1}{2}\\end{matrix}\\right]$$\n\n**Example 2 (singular):** $B = \\begin{bmatrix}1&2\\\\2&4\\end{bmatrix}$, $\\det(B) = (1)(4) - (2)(2) = 0$, so $B^{-1}$ does not exist.\n\nTry it: `inverse [[1, 2], [3, 4]]`",
+    "takeaway": "A square matrix A is invertible (non-singular) iff det(A) ≠ 0; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
+    "ai": null,
+    "time": "07:10"
+   },
+   {
+    "role": "user",
+    "content": "inverse [[1, 2], [3]]\n\n",
+    "time": "07:11"
+   },
+   {
+    "role": "assistant",
+    "content": "**Problem with your matrix:** All rows of a matrix must have the same number of entries.\n\nCheck that every row has the same number of numbers, e.g. a 2×2 matrix needs 2 numbers in each of 2 rows.\n\n**Example:** `inverse [[1, 2], [3, 4]]`",
+    "takeaway": null,
+    "ai": null,
+    "time": "07:11"
+   },
+   {
+    "role": "user",
+    "content": "what is Matrix Transformation\n\n",
+    "time": "07:12"
+   },
+   {
+    "role": "assistant",
+    "content": "**Matrix transformation**\n\nA matrix transformation takes a vector $\\mathbf{x}$, multiplies it by a matrix $A$, and gives a new vector: $T(\\mathbf{x}) = A\\mathbf{x}$. It is *linear*, so it keeps lines straight and keeps the origin fixed. An $m \\times n$ matrix sends vectors with $n$ entries to vectors with $m$ entries.\n\nThink of two basic steps. $\\mathbf{e}_1 = \\begin{bmatrix}1\\\\0\\end{bmatrix}$ means *one step right* and $\\mathbf{e}_2 = \\begin{bmatrix}0\\\\1\\end{bmatrix}$ means *one step up*. When $A$ multiplies them, you just get the columns of $A$: $A\\mathbf{e}_1$ = column 1 and $A\\mathbf{e}_2$ = column 2. So **the columns of $A$ tell you where 'right' and 'up' land after the transformation.** Any vector $(x, y)$ is just $x$ steps right + $y$ steps up, so it lands at $x\\cdot(\\text{column 1}) + y\\cdot(\\text{column 2})$.\n\n**Example (rotate by 90°):**\n\n$$A = \\left[\\begin{matrix}0 & -1\\\\1 & 0\\end{matrix}\\right]$$\n\n$$\\mathbf{x} = \\left[\\begin{matrix}1\\\\2\\end{matrix}\\right]$$\n\nHere column 1 is $(0, 1)$, so *right* lands on *up*. Column 2 is $(-1, 0)$, so *up* lands on *left*. Our vector $(1, 2)$ is 1 step right + 2 steps up, so:\n\n$$T(\\mathbf{x}) = A\\mathbf{x} = 1\\begin{bmatrix}0\\\\1\\end{bmatrix} + 2\\begin{bmatrix}-1\\\\0\\end{bmatrix} = \\left[\\begin{matrix}-2\\\\1\\end{matrix}\\right]$$\n\nSo the point $(1, 2)$ moves to $(-2, 1)$.\n\n**Other common ones:** scaling $\\begin{bmatrix}2&0\\\\0&3\\end{bmatrix}$, reflection $\\begin{bmatrix}1&0\\\\0&-1\\end{bmatrix}$, shear $\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$.\n\nTry it: `transform [[0, -1], [1, 0]] on vector [1, 2]`",
+    "takeaway": "A matrix transformation T(x) = Ax maps input x to output Ax.",
+    "ai": null,
+    "time": "07:12"
+   },
+   {
+    "role": "user",
+    "content": "minor [[5]]\n\n",
+    "time": "07:14"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}5\\end{matrix}\\right]$$\n\n### 1×1 matrix\n\nDeleting the only row and column leaves nothing, so by convention the minor is $M_{1,1} = 1$ and the cofactor is $C_{1,1} = (+1)(1) = 1$.\n\n$$\\det(A) = a_{1,1}C_{1,1} = (5)(1) = 5$$\n\n$$\\operatorname{adj}(A) = [1]$$\n\n### Final answer\n\n$$C = [1]$$\n**Determinant:** $\\det(A) = 5$",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "07:14"
+   },
+   {
+    "role": "user",
+    "content": "practice cofactor",
+    "time": "07:14"
+   },
+   {
+    "role": "assistant",
+    "content": "**Cofactor $C_{ij}$**\n\nA cofactor is a minor with a sign: $C_{ij} = (-1)^{i+j} M_{ij}$. The signs follow a checkerboard: $+\\ -\\ +\\ \\dots$ starting with $+$ at the top-left.\n\n**Example:**\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\nMinors are $M_{1,1}=4,\\ M_{1,2}=3,\\ M_{2,1}=2,\\ M_{2,2}=1$. So $C_{1,1}=(+1)(4)=4$, $C_{1,2}=(-1)(3)=-3$, $C_{2,1}=(-1)(2)=-2$, $C_{2,2}=(+1)(1)=1$.\n\n$$C = \\left[\\begin{matrix}4 & -3\\\\-2 & 1\\end{matrix}\\right]$$\n\nTry it: `cofactor [[1, 2], [3, 4]]`",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "07:14"
+   },
+   {
+    "role": "user",
+    "content": "practice cofactor",
+    "time": "07:15"
+   },
+   {
+    "role": "assistant",
+    "content": "**Cofactor $C_{ij}$**\n\nA cofactor is a minor with a sign: $C_{ij} = (-1)^{i+j} M_{ij}$. The signs follow a checkerboard: $+\\ -\\ +\\ \\dots$ starting with $+$ at the top-left.\n\n**Example:**\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\nMinors are $M_{1,1}=4,\\ M_{1,2}=3,\\ M_{2,1}=2,\\ M_{2,2}=1$. So $C_{1,1}=(+1)(4)=4$, $C_{1,2}=(-1)(3)=-3$, $C_{2,1}=(-1)(2)=-2$, $C_{2,2}=(+1)(1)=1$.\n\n$$C = \\left[\\begin{matrix}4 & -3\\\\-2 & 1\\end{matrix}\\right]$$\n\nTry it: `cofactor [[1, 2], [3, 4]]`",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "07:15"
+   },
+   {
+    "role": "user",
+    "content": "inverse 1 2 / 3 4",
+    "time": "07:26"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: delete row 1, col 1 $\\implies M_{1,1} = 4$\n- $M_{1,2}$: delete row 1, col 2 $\\implies M_{1,2} = 3$\n- $M_{2,1}$: delete row 2, col 1 $\\implies M_{2,1} = 2$\n- $M_{2,2}$: delete row 2, col 2 $\\implies M_{2,2} = 1$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}4 & 3\\\\2 & 1\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(4) = 4$, $C_{1,2} = (-1)(3) = -3$\n- **Row 2:** $C_{2,1} = (-1)(2) = -2$, $C_{2,2} = (+1)(1) = 1$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}4 & -3\\\\-2 & 1\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (1)(4) = 4$\n- $a_{1,2} C_{1,2} = (2)(-3) = -6$\n\n$$\\det(A) = (1)(4) + (2)(-3) = 4 - 6 = -2$$\n\n### Step 4: Adjugate matrix $\\operatorname{adj}(A) = C^T$\n\n$$\\operatorname{adj}(A) = \\left[\\begin{matrix}4 & -2\\\\-3 & 1\\end{matrix}\\right]$$\n### Step 5: Check invertibility ($\\det(A) \\neq 0$)\n\n$$\\det(A) = -2$$\n\n### Final answer: $A^{-1} = \\frac{1}{\\det(A)}\\operatorname{adj}(A)$\n\n$$A^{-1} = \\left[\\begin{matrix}-2 & 1\\\\\\frac{3}{2} & - \\frac{1}{2}\\end{matrix}\\right]$$\n**Verification:** $A \\cdot A^{-1} = I_2$ holds (**True**).",
+    "takeaway": "A square matrix A is invertible (non-singular) iff det(A) ≠ 0; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
+    "ai": null,
+    "time": "07:26"
+   },
+   {
+    "role": "user",
+    "content": "inverse 1 2 . 3 4",
+    "time": "07:26"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: delete row 1, col 1 $\\implies M_{1,1} = 4$\n- $M_{1,2}$: delete row 1, col 2 $\\implies M_{1,2} = 3$\n- $M_{2,1}$: delete row 2, col 1 $\\implies M_{2,1} = 2$\n- $M_{2,2}$: delete row 2, col 2 $\\implies M_{2,2} = 1$\n\nMinors matrix:\n\n$$M = \\left[\\begin{matrix}4 & 3\\\\2 & 1\\end{matrix}\\right]$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(4) = 4$, $C_{1,2} = (-1)(3) = -3$\n- **Row 2:** $C_{2,1} = (-1)(2) = -2$, $C_{2,2} = (+1)(1) = 1$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}4 & -3\\\\-2 & 1\\end{matrix}\\right]$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (1)(4) = 4$\n- $a_{1,2} C_{1,2} = (2)(-3) = -6$\n\n$$\\det(A) = (1)(4) + (2)(-3) = 4 - 6 = -2$$\n\n### Step 4: Adjugate matrix $\\operatorname{adj}(A) = C^T$\n\n$$\\operatorname{adj}(A) = \\left[\\begin{matrix}4 & -2\\\\-3 & 1\\end{matrix}\\right]$$\n### Step 5: Check invertibility ($\\det(A) \\neq 0$)\n\n$$\\det(A) = -2$$\n\n### Final answer: $A^{-1} = \\frac{1}{\\det(A)}\\operatorname{adj}(A)$\n\n$$A^{-1} = \\left[\\begin{matrix}-2 & 1\\\\\\frac{3}{2} & - \\frac{1}{2}\\end{matrix}\\right]$$\n**Verification:** $A \\cdot A^{-1} = I_2$ holds (**True**).",
+    "takeaway": "A square matrix A is invertible (non-singular) iff det(A) ≠ 0; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
+    "ai": null,
+    "time": "07:26"
+   },
+   {
+    "role": "user",
+    "content": "transform 0 -1 ; 1 0 on vector 1 2",
+    "time": "07:27"
+   },
+   {
+    "role": "assistant",
+    "content": "### Step 1: Linear transformation $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$A = \\left[\\begin{matrix}0 & -1\\\\1 & 0\\end{matrix}\\right]$$\n\n$$\\mathbf{x} = \\left[\\begin{matrix}1\\\\2\\end{matrix}\\right]$$\n\n### Step 2: Compute $T(\\mathbf{x}) = A\\mathbf{x}$\n\n$$T(\\mathbf{x}) = \\left[\\begin{matrix}-2\\\\1\\end{matrix}\\right]$$\n\nExistence check: $\\det(A) = 1$, invertible (non-singular).",
+    "takeaway": "A matrix transformation T(x) = Ax maps input x to output Ax.",
+    "ai": null,
+    "time": "07:27"
+   },
+   {
+    "role": "user",
+    "content": "what is matrix transformation\nwhat is a minor\ndefine cofactor\nwhat is adjugate\nwhat is singular matrix",
+    "time": "07:27"
+   },
+   {
+    "role": "assistant",
+    "content": "**Cofactor $C_{ij}$**\n\nA cofactor is a minor with a sign: $C_{ij} = (-1)^{i+j} M_{ij}$. The signs follow a checkerboard: $+\\ -\\ +\\ \\dots$ starting with $+$ at the top-left.\n\n**Example:**\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\nMinors are $M_{1,1}=4,\\ M_{1,2}=3,\\ M_{2,1}=2,\\ M_{2,2}=1$. So $C_{1,1}=(+1)(4)=4$, $C_{1,2}=(-1)(3)=-3$, $C_{2,1}=(-1)(2)=-2$, $C_{2,2}=(+1)(1)=1$.\n\n$$C = \\left[\\begin{matrix}4 & -3\\\\-2 & 1\\end{matrix}\\right]$$\n\nTry it: `cofactor [[1, 2], [3, 4]]`",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "07:27"
+   },
+   {
+    "role": "user",
+    "content": "what is matrix transformation what is a minor define cofactor what is adjugate what is singular matrix\n\n",
+    "time": "07:31"
+   },
+   {
+    "role": "assistant",
+    "content": "**Matrix transformation**\n\nA matrix transformation takes a vector $\\mathbf{x}$, multiplies it by a matrix $A$, and gives a new vector: $T(\\mathbf{x}) = A\\mathbf{x}$. It is *linear*, so it keeps lines straight and keeps the origin fixed. An $m \\times n$ matrix sends vectors with $n$ entries to vectors with $m$ entries.\n\nThink of two basic steps. $\\mathbf{e}_1 = \\begin{bmatrix}1\\\\0\\end{bmatrix}$ means *one step right* and $\\mathbf{e}_2 = \\begin{bmatrix}0\\\\1\\end{bmatrix}$ means *one step up*. When $A$ multiplies them, you just get the columns of $A$: $A\\mathbf{e}_1$ = column 1 and $A\\mathbf{e}_2$ = column 2. So **the columns of $A$ tell you where 'right' and 'up' land after the transformation.** Any vector $(x, y)$ is just $x$ steps right + $y$ steps up, so it lands at $x\\cdot(\\text{column 1}) + y\\cdot(\\text{column 2})$.\n\n**Example (rotate by 90°):**\n\n$$A = \\left[\\begin{matrix}0 & -1\\\\1 & 0\\end{matrix}\\right]$$\n\n$$\\mathbf{x} = \\left[\\begin{matrix}1\\\\2\\end{matrix}\\right]$$\n\nHere column 1 is $(0, 1)$, so *right* lands on *up*. Column 2 is $(-1, 0)$, so *up* lands on *left*. Our vector $(1, 2)$ is 1 step right + 2 steps up, so:\n\n$$T(\\mathbf{x}) = A\\mathbf{x} = 1\\begin{bmatrix}0\\\\1\\end{bmatrix} + 2\\begin{bmatrix}-1\\\\0\\end{bmatrix} = \\left[\\begin{matrix}-2\\\\1\\end{matrix}\\right]$$\n\nSo the point $(1, 2)$ moves to $(-2, 1)$.\n\n**Other common ones:** scaling $\\begin{bmatrix}2&0\\\\0&3\\end{bmatrix}$, reflection $\\begin{bmatrix}1&0\\\\0&-1\\end{bmatrix}$, shear $\\begin{bmatrix}1&1\\\\0&1\\end{bmatrix}$.\n\nTry it: `transform [[0, -1], [1, 0]] on vector [1, 2]`\n\n---\n\n**Minor $M_{ij}$**\n\nThe minor $M_{ij}$ of an entry $a_{ij}$ is the determinant of the smaller matrix left after deleting **row $i$** and **column $j$**.\n\n**Example:**\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\nDelete row 1 and column 1, only $4$ is left, so $M_{1,1} = 4$. Delete row 1 and column 2, only $3$ is left, so $M_{1,2} = 3$. In the same way $M_{2,1} = 2$ and $M_{2,2} = 1$.\n\n$$M = \\left[\\begin{matrix}4 & 3\\\\2 & 1\\end{matrix}\\right]$$\n\nTry it: `cofactor [[1, 2], [3, 4]]`\n\n---\n\n**Cofactor $C_{ij}$**\n\nA cofactor is a minor with a sign: $C_{ij} = (-1)^{i+j} M_{ij}$. The signs follow a checkerboard: $+\\ -\\ +\\ \\dots$ starting with $+$ at the top-left.\n\n**Example:**\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\nMinors are $M_{1,1}=4,\\ M_{1,2}=3,\\ M_{2,1}=2,\\ M_{2,2}=1$. So $C_{1,1}=(+1)(4)=4$, $C_{1,2}=(-1)(3)=-3$, $C_{2,1}=(-1)(2)=-2$, $C_{2,2}=(+1)(1)=1$.\n\n$$C = \\left[\\begin{matrix}4 & -3\\\\-2 & 1\\end{matrix}\\right]$$\n\nTry it: `cofactor [[1, 2], [3, 4]]`\n\n---\n\n**Adjugate (adjoint)**\n\nThe adjugate is the **transpose of the cofactor matrix**: $\\operatorname{adj}(A) = C^T$. It is the key piece in $A^{-1} = \\operatorname{adj}(A)/\\det(A)$.\n\n**Example:**\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\nCofactor matrix:\n\n$$C = \\left[\\begin{matrix}4 & -3\\\\-2 & 1\\end{matrix}\\right]$$\n\nFlip rows and columns:\n\n$$\\operatorname{adj}(A) = \\left[\\begin{matrix}4 & -2\\\\-3 & 1\\end{matrix}\\right]$$\n\nTry it: `adjugate [[1, 2], [3, 4]]`\n\n---\n\n**Inverse, invertible and singular**\n\n$A^{-1}$ is the matrix that undoes $A$: $AA^{-1} = A^{-1}A = I$. It exists only when $\\det(A) \\neq 0$ (A is **invertible / non-singular**). If $\\det(A) = 0$, A is **singular** and has no inverse. Formula: $A^{-1} = \\dfrac{1}{\\det(A)}\\operatorname{adj}(A)$.\n\n**Example 1 (invertible):**\n\n$$A = \\left[\\begin{matrix}1 & 2\\\\3 & 4\\end{matrix}\\right]$$\n\n$\\det(A) = -2 \\neq 0$, so\n\n$$A^{-1} = \\left[\\begin{matrix}-2 & 1\\\\\\frac{3}{2} & - \\frac{1}{2}\\end{matrix}\\right]$$\n\n**Example 2 (singular):** $B = \\begin{bmatrix}1&2\\\\2&4\\end{bmatrix}$, $\\det(B) = (1)(4) - (2)(2) = 0$, so $B^{-1}$ does not exist.\n\nTry it: `inverse [[1, 2], [3, 4]]`",
+    "takeaway": "A matrix transformation T(x) = Ax maps input x to output Ax.",
+    "ai": null,
+    "time": "07:31"
+   },
+   {
+    "role": "user",
+    "content": "Find the determinant of [[2,1,0,3,1,0],[1,3,2,0,1,1],[0,1,4,1,0,2],[3,0,1,2,1,0],[1,2,0,1,3,1],[0,1,1,0,2,4]] using cofactor expansion along row 1",
+    "time": "23:59"
+   },
+   {
+    "role": "assistant",
+    "content": "### Given Matrix\n\n$$\nA = \\begin{bmatrix}2 & 1 & 0 & 3 & 1 & 0 \\\\[4pt] 1 & 3 & 2 & 0 & 1 & 1 \\\\[4pt] 0 & 1 & 4 & 1 & 0 & 2 \\\\[4pt] 3 & 0 & 1 & 2 & 1 & 0 \\\\[4pt] 1 & 2 & 0 & 1 & 3 & 1 \\\\[4pt] 0 & 1 & 1 & 0 & 2 & 4\\end{bmatrix}\n$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\left[\\begin{matrix}3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 34$\n- $M_{1,2}$: $\\det\\left[\\begin{matrix}1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{1,3}$: $\\det\\left[\\begin{matrix}1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{1,4}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 170$\n- $M_{1,5}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = 136$\n- $M_{1,6}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = 68$\n- $M_{2,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 105$\n- $M_{2,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -153$\n- $M_{2,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -33$\n- $M_{2,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 81$\n- $M_{2,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -120$\n- $M_{2,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -30$\n- $M_{3,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 107$\n- $M_{3,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -51$\n- $M_{3,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -123$\n- $M_{3,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 67$\n- $M_{3,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -64$\n- $M_{3,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -50$\n- $M_{4,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 162$\n- $M_{4,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{4,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 54$\n- $M_{4,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 90$\n- $M_{4,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = 48$\n- $M_{4,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = 12$\n- $M_{5,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 115$\n- $M_{5,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -51$\n- $M_{5,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -75$\n- $M_{5,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 11$\n- $M_{5,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -248$\n- $M_{5,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -130$\n- $M_{6,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\end{matrix}\\right] = 56$\n- $M_{6,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\end{matrix}\\right] = 0$\n- $M_{6,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\end{matrix}\\right] = -72$\n- $M_{6,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\end{matrix}\\right] = 16$\n- $M_{6,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\end{matrix}\\right] = -64$\n- $M_{6,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\end{matrix}\\right] = -152$\n\nMinors matrix:\n\n$$\nM = \\begin{bmatrix}34 & 102 & 102 & 170 & 136 & 68 \\\\[4pt] 105 & -153 & -33 & 81 & -120 & -30 \\\\[4pt] 107 & -51 & -123 & 67 & -64 & -50 \\\\[4pt] 162 & 102 & 54 & 90 & 48 & 12 \\\\[4pt] 115 & -51 & -75 & 11 & -248 & -130 \\\\[4pt] 56 & 0 & -72 & 16 & -64 & -152\\end{bmatrix}\n$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(34) = 34$, $C_{1,2} = (-1)(102) = -102$, $C_{1,3} = (+1)(102) = 102$, $C_{1,4} = (-1)(170) = -170$, $C_{1,5} = (+1)(136) = 136$, $C_{1,6} = (-1)(68) = -68$\n- **Row 2:** $C_{2,1} = (-1)(105) = -105$, $C_{2,2} = (+1)(-153) = -153$, $C_{2,3} = (-1)(-33) = 33$, $C_{2,4} = (+1)(81) = 81$, $C_{2,5} = (-1)(-120) = 120$, $C_{2,6} = (+1)(-30) = -30$\n- **Row 3:** $C_{3,1} = (+1)(107) = 107$, $C_{3,2} = (-1)(-51) = 51$, $C_{3,3} = (+1)(-123) = -123$, $C_{3,4} = (-1)(67) = -67$, $C_{3,5} = (+1)(-64) = -64$, $C_{3,6} = (-1)(-50) = 50$\n- **Row 4:** $C_{4,1} = (-1)(162) = -162$, $C_{4,2} = (+1)(102) = 102$, $C_{4,3} = (-1)(54) = -54$, $C_{4,4} = (+1)(90) = 90$, $C_{4,5} = (-1)(48) = -48$, $C_{4,6} = (+1)(12) = 12$\n- **Row 5:** $C_{5,1} = (+1)(115) = 115$, $C_{5,2} = (-1)(-51) = 51$, $C_{5,3} = (+1)(-75) = -75$, $C_{5,4} = (-1)(11) = -11$, $C_{5,5} = (+1)(-248) = -248$, $C_{5,6} = (-1)(-130) = 130$\n- **Row 6:** $C_{6,1} = (-1)(56) = -56$, $C_{6,2} = (+1)(0) = 0$, $C_{6,3} = (-1)(-72) = 72$, $C_{6,4} = (+1)(16) = 16$, $C_{6,5} = (-1)(-64) = 64$, $C_{6,6} = (+1)(-152) = -152$\n\nCofactor matrix:\n\n$$\nC = \\begin{bmatrix}34 & -102 & 102 & -170 & 136 & -68 \\\\[4pt] -105 & -153 & 33 & 81 & 120 & -30 \\\\[4pt] 107 & 51 & -123 & -67 & -64 & 50 \\\\[4pt] -162 & 102 & -54 & 90 & -48 & 12 \\\\[4pt] 115 & 51 & -75 & -11 & -248 & 130 \\\\[4pt] -56 & 0 & 72 & 16 & 64 & -152\\end{bmatrix}\n$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (2)(34) = 68$\n- $a_{1,2} C_{1,2} = (1)(-102) = -102$\n- $a_{1,3} C_{1,3} = (0)(102) = 0$\n- $a_{1,4} C_{1,4} = (3)(-170) = -510$\n- $a_{1,5} C_{1,5} = (1)(136) = 136$\n- $a_{1,6} C_{1,6} = (0)(-68) = 0$\n\n$$\\det(A) = (2)(34) + (1)(-102) + (0)(102) + (3)(-170) + (1)(136) + (0)(-68) = 68 - 102 + 0 - 510 + 136 + 0 = -408$$\n\n### Final answer\n\n$$\nC = \\begin{bmatrix}34 & -102 & 102 & -170 & 136 & -68 \\\\[4pt] -105 & -153 & 33 & 81 & 120 & -30 \\\\[4pt] 107 & 51 & -123 & -67 & -64 & 50 \\\\[4pt] -162 & 102 & -54 & 90 & -48 & 12 \\\\[4pt] 115 & 51 & -75 & -11 & -248 & 130 \\\\[4pt] -56 & 0 & 72 & 16 & 64 & -152\\end{bmatrix}\n$$\n\n**Cofactor expansion determinant (row 1):** $\\det(A) = -408$",
+    "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+    "ai": null,
+    "time": "23:59"
+   }
+  ],
+  "branches": {
+   "122": {
+    "vers": [
+     {
+      "msgs": [
+       {
+        "role": "user",
+        "content": "Find the determinant of [[2,1,0,3,1,0],[1,3,2,0,1,1],[0,1,4,1,0,2],[3,0,1,2,1,0],[1,2,0,1,3,1],[0,1,1,0,2,4]] using cofactor expansion along row 1\n\n",
+        "time": "23:53"
+       },
+       {
+        "role": "assistant",
+        "content": "### Given Matrix\n\n$$\nA = \\begin{bmatrix}2 & 1 & 0 & 3 & 1 & 0 \\\\[4pt] 1 & 3 & 2 & 0 & 1 & 1 \\\\[4pt] 0 & 1 & 4 & 1 & 0 & 2 \\\\[4pt] 3 & 0 & 1 & 2 & 1 & 0 \\\\[4pt] 1 & 2 & 0 & 1 & 3 & 1 \\\\[4pt] 0 & 1 & 1 & 0 & 2 & 4\\end{bmatrix}\n$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\left[\\begin{matrix}3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 34$\n- $M_{1,2}$: $\\det\\left[\\begin{matrix}1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{1,3}$: $\\det\\left[\\begin{matrix}1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{1,4}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 170$\n- $M_{1,5}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = 136$\n- $M_{1,6}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = 68$\n- $M_{2,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 105$\n- $M_{2,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -153$\n- $M_{2,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -33$\n- $M_{2,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 81$\n- $M_{2,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -120$\n- $M_{2,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -30$\n- $M_{3,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 107$\n- $M_{3,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -51$\n- $M_{3,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -123$\n- $M_{3,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 67$\n- $M_{3,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -64$\n- $M_{3,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -50$\n- $M_{4,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 162$\n- $M_{4,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{4,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 54$\n- $M_{4,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 90$\n- $M_{4,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = 48$\n- $M_{4,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = 12$\n- $M_{5,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 115$\n- $M_{5,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -51$\n- $M_{5,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -75$\n- $M_{5,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 11$\n- $M_{5,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -248$\n- $M_{5,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -130$\n- $M_{6,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\end{matrix}\\right] = 56$\n- $M_{6,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\end{matrix}\\right] = 0$\n- $M_{6,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\end{matrix}\\right] = -72$\n- $M_{6,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\end{matrix}\\right] = 16$\n- $M_{6,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\end{matrix}\\right] = -64$\n- $M_{6,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\end{matrix}\\right] = -152$\n\nMinors matrix:\n\n$$\nM = \\begin{bmatrix}34 & 102 & 102 & 170 & 136 & 68 \\\\[4pt] 105 & -153 & -33 & 81 & -120 & -30 \\\\[4pt] 107 & -51 & -123 & 67 & -64 & -50 \\\\[4pt] 162 & 102 & 54 & 90 & 48 & 12 \\\\[4pt] 115 & -51 & -75 & 11 & -248 & -130 \\\\[4pt] 56 & 0 & -72 & 16 & -64 & -152\\end{bmatrix}\n$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(34) = 34$, $C_{1,2} = (-1)(102) = -102$, $C_{1,3} = (+1)(102) = 102$, $C_{1,4} = (-1)(170) = -170$, $C_{1,5} = (+1)(136) = 136$, $C_{1,6} = (-1)(68) = -68$\n- **Row 2:** $C_{2,1} = (-1)(105) = -105$, $C_{2,2} = (+1)(-153) = -153$, $C_{2,3} = (-1)(-33) = 33$, $C_{2,4} = (+1)(81) = 81$, $C_{2,5} = (-1)(-120) = 120$, $C_{2,6} = (+1)(-30) = -30$\n- **Row 3:** $C_{3,1} = (+1)(107) = 107$, $C_{3,2} = (-1)(-51) = 51$, $C_{3,3} = (+1)(-123) = -123$, $C_{3,4} = (-1)(67) = -67$, $C_{3,5} = (+1)(-64) = -64$, $C_{3,6} = (-1)(-50) = 50$\n- **Row 4:** $C_{4,1} = (-1)(162) = -162$, $C_{4,2} = (+1)(102) = 102$, $C_{4,3} = (-1)(54) = -54$, $C_{4,4} = (+1)(90) = 90$, $C_{4,5} = (-1)(48) = -48$, $C_{4,6} = (+1)(12) = 12$\n- **Row 5:** $C_{5,1} = (+1)(115) = 115$, $C_{5,2} = (-1)(-51) = 51$, $C_{5,3} = (+1)(-75) = -75$, $C_{5,4} = (-1)(11) = -11$, $C_{5,5} = (+1)(-248) = -248$, $C_{5,6} = (-1)(-130) = 130$\n- **Row 6:** $C_{6,1} = (-1)(56) = -56$, $C_{6,2} = (+1)(0) = 0$, $C_{6,3} = (-1)(-72) = 72$, $C_{6,4} = (+1)(16) = 16$, $C_{6,5} = (-1)(-64) = 64$, $C_{6,6} = (+1)(-152) = -152$\n\nCofactor matrix:\n\n$$\nC = \\begin{bmatrix}34 & -102 & 102 & -170 & 136 & -68 \\\\[4pt] -105 & -153 & 33 & 81 & 120 & -30 \\\\[4pt] 107 & 51 & -123 & -67 & -64 & 50 \\\\[4pt] -162 & 102 & -54 & 90 & -48 & 12 \\\\[4pt] 115 & 51 & -75 & -11 & -248 & 130 \\\\[4pt] -56 & 0 & 72 & 16 & 64 & -152\\end{bmatrix}\n$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (2)(34) = 68$\n- $a_{1,2} C_{1,2} = (1)(-102) = -102$\n- $a_{1,3} C_{1,3} = (0)(102) = 0$\n- $a_{1,4} C_{1,4} = (3)(-170) = -510$\n- $a_{1,5} C_{1,5} = (1)(136) = 136$\n- $a_{1,6} C_{1,6} = (0)(-68) = 0$\n\n$$\\det(A) = (2)(34) + (1)(-102) + (0)(102) + (3)(-170) + (1)(136) + (0)(-68) = 68 - 102 + 0 - 510 + 136 + 0 = -408$$\n\n### Final answer\n\n$$\nC = \\begin{bmatrix}34 & -102 & 102 & -170 & 136 & -68 \\\\[4pt] -105 & -153 & 33 & 81 & 120 & -30 \\\\[4pt] 107 & 51 & -123 & -67 & -64 & 50 \\\\[4pt] -162 & 102 & -54 & 90 & -48 & 12 \\\\[4pt] 115 & 51 & -75 & -11 & -248 & 130 \\\\[4pt] -56 & 0 & 72 & 16 & 64 & -152\\end{bmatrix}\n$$\n\n**Cofactor expansion determinant (row 1):** $\\det(A) = -408$",
+        "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+        "ai": null,
+        "time": "23:53"
+       },
+       {
+        "role": "user",
+        "content": "Find the determinant of [[2,1,0,3,1,0],[1,3,2,0,1,1],[0,1,4,1,0,2],[3,0,1,2,1,0],[1,2,0,1,3,1],[0,1,1,0,2,4]] using cofactor expansion along row 1\n\n",
+        "time": "23:54"
+       },
+       {
+        "role": "assistant",
+        "content": "### Given Matrix\n\n$$\nA = \\begin{bmatrix}2 & 1 & 0 & 3 & 1 & 0 \\\\[4pt] 1 & 3 & 2 & 0 & 1 & 1 \\\\[4pt] 0 & 1 & 4 & 1 & 0 & 2 \\\\[4pt] 3 & 0 & 1 & 2 & 1 & 0 \\\\[4pt] 1 & 2 & 0 & 1 & 3 & 1 \\\\[4pt] 0 & 1 & 1 & 0 & 2 & 4\\end{bmatrix}\n$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\left[\\begin{matrix}3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 34$\n- $M_{1,2}$: $\\det\\left[\\begin{matrix}1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{1,3}$: $\\det\\left[\\begin{matrix}1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{1,4}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 170$\n- $M_{1,5}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = 136$\n- $M_{1,6}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = 68$\n- $M_{2,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 105$\n- $M_{2,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -153$\n- $M_{2,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -33$\n- $M_{2,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 81$\n- $M_{2,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -120$\n- $M_{2,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -30$\n- $M_{3,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 107$\n- $M_{3,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -51$\n- $M_{3,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -123$\n- $M_{3,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 67$\n- $M_{3,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -64$\n- $M_{3,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -50$\n- $M_{4,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 162$\n- $M_{4,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{4,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 54$\n- $M_{4,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 90$\n- $M_{4,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = 48$\n- $M_{4,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = 12$\n- $M_{5,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 115$\n- $M_{5,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -51$\n- $M_{5,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -75$\n- $M_{5,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 11$\n- $M_{5,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -248$\n- $M_{5,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -130$\n- $M_{6,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\end{matrix}\\right] = 56$\n- $M_{6,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\end{matrix}\\right] = 0$\n- $M_{6,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\end{matrix}\\right] = -72$\n- $M_{6,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\end{matrix}\\right] = 16$\n- $M_{6,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\end{matrix}\\right] = -64$\n- $M_{6,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\end{matrix}\\right] = -152$\n\nMinors matrix:\n\n$$\nM = \\begin{bmatrix}34 & 102 & 102 & 170 & 136 & 68 \\\\[4pt] 105 & -153 & -33 & 81 & -120 & -30 \\\\[4pt] 107 & -51 & -123 & 67 & -64 & -50 \\\\[4pt] 162 & 102 & 54 & 90 & 48 & 12 \\\\[4pt] 115 & -51 & -75 & 11 & -248 & -130 \\\\[4pt] 56 & 0 & -72 & 16 & -64 & -152\\end{bmatrix}\n$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(34) = 34,\\; C_{1,2} = (-1)(102) = -102,\\; C_{1,3} = (+1)(102) = 102$  \n  $C_{1,4} = (-1)(170) = -170,\\; C_{1,5} = (+1)(136) = 136,\\; C_{1,6} = (-1)(68) = -68$\n- **Row 2:** $C_{2,1} = (-1)(105) = -105,\\; C_{2,2} = (+1)(-153) = -153,\\; C_{2,3} = (-1)(-33) = 33$  \n  $C_{2,4} = (+1)(81) = 81,\\; C_{2,5} = (-1)(-120) = 120,\\; C_{2,6} = (+1)(-30) = -30$\n- **Row 3:** $C_{3,1} = (+1)(107) = 107,\\; C_{3,2} = (-1)(-51) = 51,\\; C_{3,3} = (+1)(-123) = -123$  \n  $C_{3,4} = (-1)(67) = -67,\\; C_{3,5} = (+1)(-64) = -64,\\; C_{3,6} = (-1)(-50) = 50$\n- **Row 4:** $C_{4,1} = (-1)(162) = -162,\\; C_{4,2} = (+1)(102) = 102,\\; C_{4,3} = (-1)(54) = -54$  \n  $C_{4,4} = (+1)(90) = 90,\\; C_{4,5} = (-1)(48) = -48,\\; C_{4,6} = (+1)(12) = 12$\n- **Row 5:** $C_{5,1} = (+1)(115) = 115,\\; C_{5,2} = (-1)(-51) = 51,\\; C_{5,3} = (+1)(-75) = -75$  \n  $C_{5,4} = (-1)(11) = -11,\\; C_{5,5} = (+1)(-248) = -248,\\; C_{5,6} = (-1)(-130) = 130$\n- **Row 6:** $C_{6,1} = (-1)(56) = -56,\\; C_{6,2} = (+1)(0) = 0,\\; C_{6,3} = (-1)(-72) = 72$  \n  $C_{6,4} = (+1)(16) = 16,\\; C_{6,5} = (-1)(-64) = 64,\\; C_{6,6} = (+1)(-152) = -152$\n\nCofactor matrix:\n\n$$\nC = \\begin{bmatrix}34 & -102 & 102 & -170 & 136 & -68 \\\\[4pt] -105 & -153 & 33 & 81 & 120 & -30 \\\\[4pt] 107 & 51 & -123 & -67 & -64 & 50 \\\\[4pt] -162 & 102 & -54 & 90 & -48 & 12 \\\\[4pt] 115 & 51 & -75 & -11 & -248 & 130 \\\\[4pt] -56 & 0 & 72 & 16 & 64 & -152\\end{bmatrix}\n$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (2)(34) = 68$\n- $a_{1,2} C_{1,2} = (1)(-102) = -102$\n- $a_{1,3} C_{1,3} = (0)(102) = 0$\n- $a_{1,4} C_{1,4} = (3)(-170) = -510$\n- $a_{1,5} C_{1,5} = (1)(136) = 136$\n- $a_{1,6} C_{1,6} = (0)(-68) = 0$\n\n$$\\det(A) = (2)(34) + (1)(-102) + (0)(102) + (3)(-170) + (1)(136) + (0)(-68) = 68 - 102 + 0 - 510 + 136 + 0 = -408$$\n\n### Final answer\n\n$$\nC = \\begin{bmatrix}34 & -102 & 102 & -170 & 136 & -68 \\\\[4pt] -105 & -153 & 33 & 81 & 120 & -30 \\\\[4pt] 107 & 51 & -123 & -67 & -64 & 50 \\\\[4pt] -162 & 102 & -54 & 90 & -48 & 12 \\\\[4pt] 115 & 51 & -75 & -11 & -248 & 130 \\\\[4pt] -56 & 0 & 72 & 16 & 64 & -152\\end{bmatrix}\n$$\n\n**Cofactor expansion determinant (row 1):** $\\det(A) = -408$",
+        "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+        "ai": null,
+        "time": "23:54"
+       }
+      ],
+      "sub": {}
+     },
+     {
+      "msgs": [
+       {
+        "role": "user",
+        "content": "Find the inverse of [[2,1,0,3,1,0],[1,3,2,0,1,1],[0,1,4,1,0,2],[3,0,1,2,1,0],[1,2,0,1,3,1],[0,1,1,0,2,4]]",
+        "time": "23:54"
+       },
+       {
+        "role": "assistant",
+        "content": "### Given Matrix\n\n$$\nA = \\begin{bmatrix}2 & 1 & 0 & 3 & 1 & 0 \\\\[4pt] 1 & 3 & 2 & 0 & 1 & 1 \\\\[4pt] 0 & 1 & 4 & 1 & 0 & 2 \\\\[4pt] 3 & 0 & 1 & 2 & 1 & 0 \\\\[4pt] 1 & 2 & 0 & 1 & 3 & 1 \\\\[4pt] 0 & 1 & 1 & 0 & 2 & 4\\end{bmatrix}\n$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\left[\\begin{matrix}3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 34$\n- $M_{1,2}$: $\\det\\left[\\begin{matrix}1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{1,3}$: $\\det\\left[\\begin{matrix}1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{1,4}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 170$\n- $M_{1,5}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = 136$\n- $M_{1,6}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = 68$\n- $M_{2,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 105$\n- $M_{2,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -153$\n- $M_{2,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -33$\n- $M_{2,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 81$\n- $M_{2,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -120$\n- $M_{2,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -30$\n- $M_{3,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 107$\n- $M_{3,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -51$\n- $M_{3,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -123$\n- $M_{3,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 67$\n- $M_{3,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -64$\n- $M_{3,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -50$\n- $M_{4,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 162$\n- $M_{4,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{4,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 54$\n- $M_{4,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 90$\n- $M_{4,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = 48$\n- $M_{4,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = 12$\n- $M_{5,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 115$\n- $M_{5,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -51$\n- $M_{5,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -75$\n- $M_{5,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 11$\n- $M_{5,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -248$\n- $M_{5,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -130$\n- $M_{6,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\end{matrix}\\right] = 56$\n- $M_{6,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\end{matrix}\\right] = 0$\n- $M_{6,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\end{matrix}\\right] = -72$\n- $M_{6,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\end{matrix}\\right] = 16$\n- $M_{6,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\end{matrix}\\right] = -64$\n- $M_{6,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\end{matrix}\\right] = -152$\n\nMinors matrix:\n\n$$\nM = \\begin{bmatrix}34 & 102 & 102 & 170 & 136 & 68 \\\\[4pt] 105 & -153 & -33 & 81 & -120 & -30 \\\\[4pt] 107 & -51 & -123 & 67 & -64 & -50 \\\\[4pt] 162 & 102 & 54 & 90 & 48 & 12 \\\\[4pt] 115 & -51 & -75 & 11 & -248 & -130 \\\\[4pt] 56 & 0 & -72 & 16 & -64 & -152\\end{bmatrix}\n$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\n- **Row 1:** $C_{1,1} = (+1)(34) = 34,\\; C_{1,2} = (-1)(102) = -102,\\; C_{1,3} = (+1)(102) = 102$  \n  $C_{1,4} = (-1)(170) = -170,\\; C_{1,5} = (+1)(136) = 136,\\; C_{1,6} = (-1)(68) = -68$\n- **Row 2:** $C_{2,1} = (-1)(105) = -105,\\; C_{2,2} = (+1)(-153) = -153,\\; C_{2,3} = (-1)(-33) = 33$  \n  $C_{2,4} = (+1)(81) = 81,\\; C_{2,5} = (-1)(-120) = 120,\\; C_{2,6} = (+1)(-30) = -30$\n- **Row 3:** $C_{3,1} = (+1)(107) = 107,\\; C_{3,2} = (-1)(-51) = 51,\\; C_{3,3} = (+1)(-123) = -123$  \n  $C_{3,4} = (-1)(67) = -67,\\; C_{3,5} = (+1)(-64) = -64,\\; C_{3,6} = (-1)(-50) = 50$\n- **Row 4:** $C_{4,1} = (-1)(162) = -162,\\; C_{4,2} = (+1)(102) = 102,\\; C_{4,3} = (-1)(54) = -54$  \n  $C_{4,4} = (+1)(90) = 90,\\; C_{4,5} = (-1)(48) = -48,\\; C_{4,6} = (+1)(12) = 12$\n- **Row 5:** $C_{5,1} = (+1)(115) = 115,\\; C_{5,2} = (-1)(-51) = 51,\\; C_{5,3} = (+1)(-75) = -75$  \n  $C_{5,4} = (-1)(11) = -11,\\; C_{5,5} = (+1)(-248) = -248,\\; C_{5,6} = (-1)(-130) = 130$\n- **Row 6:** $C_{6,1} = (-1)(56) = -56,\\; C_{6,2} = (+1)(0) = 0,\\; C_{6,3} = (-1)(-72) = 72$  \n  $C_{6,4} = (+1)(16) = 16,\\; C_{6,5} = (-1)(-64) = 64,\\; C_{6,6} = (+1)(-152) = -152$\n\nCofactor matrix:\n\n$$\nC = \\begin{bmatrix}34 & -102 & 102 & -170 & 136 & -68 \\\\[4pt] -105 & -153 & 33 & 81 & 120 & -30 \\\\[4pt] 107 & 51 & -123 & -67 & -64 & 50 \\\\[4pt] -162 & 102 & -54 & 90 & -48 & 12 \\\\[4pt] 115 & 51 & -75 & -11 & -248 & 130 \\\\[4pt] -56 & 0 & 72 & 16 & 64 & -152\\end{bmatrix}\n$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (2)(34) = 68$\n- $a_{1,2} C_{1,2} = (1)(-102) = -102$\n- $a_{1,3} C_{1,3} = (0)(102) = 0$\n- $a_{1,4} C_{1,4} = (3)(-170) = -510$\n- $a_{1,5} C_{1,5} = (1)(136) = 136$\n- $a_{1,6} C_{1,6} = (0)(-68) = 0$\n\n$$\\det(A) = (2)(34) + (1)(-102) + (0)(102) + (3)(-170) + (1)(136) + (0)(-68) = 68 - 102 + 0 - 510 + 136 + 0 = -408$$\n\n### Step 4: Adjugate matrix $\\operatorname{adj}(A) = C^T$\n\n$$\n\\operatorname{adj}(A) = \\begin{bmatrix}34 & -105 & 107 & -162 & 115 & -56 \\\\[4pt] -102 & -153 & 51 & 102 & 51 & 0 \\\\[4pt] 102 & 33 & -123 & -54 & -75 & 72 \\\\[4pt] -170 & 81 & -67 & 90 & -11 & 16 \\\\[4pt] 136 & 120 & -64 & -48 & -248 & 64 \\\\[4pt] -68 & -30 & 50 & 12 & 130 & -152\\end{bmatrix}\n$$\n\n### Step 5: Check invertibility ($\\det(A) \\neq 0$)\n\n$$\\det(A) = -408$$\n\n### Final answer\n\n$$\nA^{-1} = \\frac{1}{\\det(A)}\\operatorname{adj}(A) = \\frac{1}{-408}\\left[\\begin{matrix}34 & -105 & 107 & -162 & 115 & -56\\\\-102 & -153 & 51 & 102 & 51 & 0\\\\102 & 33 & -123 & -54 & -75 & 72\\\\-170 & 81 & -67 & 90 & -11 & 16\\\\136 & 120 & -64 & -48 & -248 & 64\\\\-68 & -30 & 50 & 12 & 130 & -152\\end{matrix}\\right]\n$$\n\n$$\nA^{-1} = \\begin{bmatrix}- \\dfrac{1}{12} & \\dfrac{35}{136} & - \\dfrac{107}{408} & \\dfrac{27}{68} & - \\dfrac{115}{408} & \\dfrac{7}{51} \\\\[8pt] \\dfrac{1}{4} & \\dfrac{3}{8} & - \\dfrac{1}{8} & - \\dfrac{1}{4} & - \\dfrac{1}{8} & 0 \\\\[8pt] - \\dfrac{1}{4} & - \\dfrac{11}{136} & \\dfrac{41}{136} & \\dfrac{9}{68} & \\dfrac{25}{136} & - \\dfrac{3}{17} \\\\[8pt] \\dfrac{5}{12} & - \\dfrac{27}{136} & \\dfrac{67}{408} & - \\dfrac{15}{68} & \\dfrac{11}{408} & - \\dfrac{2}{51} \\\\[8pt] - \\dfrac{1}{3} & - \\dfrac{5}{17} & \\dfrac{8}{51} & \\dfrac{2}{17} & \\dfrac{31}{51} & - \\dfrac{8}{51} \\\\[8pt] \\dfrac{1}{6} & \\dfrac{5}{68} & - \\dfrac{25}{204} & - \\dfrac{1}{34} & - \\dfrac{65}{204} & \\dfrac{19}{51}\\end{bmatrix}\n$$\n\n**Verification:** $A \\cdot A^{-1} = I_{6}$ holds (**True**).",
+        "takeaway": "A square matrix A is invertible (non-singular) iff det(A) ≠ 0; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
+        "ai": null,
+        "time": "23:54"
+       }
+      ],
+      "sub": {}
+     },
+     {
+      "msgs": [
+       {
+        "role": "user",
+        "content": "Find the determinant of [[2,1,0,3,1,0],[1,3,2,0,1,1],[0,1,4,1,0,2],[3,0,1,2,1,0],[1,2,0,1,3,1],[0,1,1,0,2,4]] using cofactor expansion along row 1",
+        "time": "23:57"
+       },
+       {
+        "role": "assistant",
+        "content": "### Given Matrix\n\n$$\nA = \\begin{bmatrix}2 & 1 & 0 & 3 & 1 & 0 \\\\[4pt] 1 & 3 & 2 & 0 & 1 & 1 \\\\[4pt] 0 & 1 & 4 & 1 & 0 & 2 \\\\[4pt] 3 & 0 & 1 & 2 & 1 & 0 \\\\[4pt] 1 & 2 & 0 & 1 & 3 & 1 \\\\[4pt] 0 & 1 & 1 & 0 & 2 & 4\\end{bmatrix}\n$$\n\n### Step 1: Minors $M_{ij}$ (delete row $i$ and column $j$, then take determinant)\n\n- $M_{1,1}$: $\\det\\left[\\begin{matrix}3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 34$\n- $M_{1,2}$: $\\det\\left[\\begin{matrix}1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{1,3}$: $\\det\\left[\\begin{matrix}1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{1,4}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 170$\n- $M_{1,5}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = 136$\n- $M_{1,6}$: $\\det\\left[\\begin{matrix}1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = 68$\n- $M_{2,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 105$\n- $M_{2,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -153$\n- $M_{2,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -33$\n- $M_{2,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 81$\n- $M_{2,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -120$\n- $M_{2,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -30$\n- $M_{3,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 107$\n- $M_{3,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -51$\n- $M_{3,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -123$\n- $M_{3,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 67$\n- $M_{3,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -64$\n- $M_{3,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -50$\n- $M_{4,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\2 & 0 & 1 & 3 & 1\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 162$\n- $M_{4,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\1 & 0 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 102$\n- $M_{4,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\1 & 2 & 1 & 3 & 1\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 54$\n- $M_{4,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\1 & 2 & 0 & 3 & 1\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 90$\n- $M_{4,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\1 & 2 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = 48$\n- $M_{4,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\1 & 2 & 0 & 1 & 3\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = 12$\n- $M_{5,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\1 & 1 & 0 & 2 & 4\\end{matrix}\\right] = 115$\n- $M_{5,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -51$\n- $M_{5,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\0 & 1 & 0 & 2 & 4\\end{matrix}\\right] = -75$\n- $M_{5,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\0 & 1 & 1 & 2 & 4\\end{matrix}\\right] = 11$\n- $M_{5,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\0 & 1 & 1 & 0 & 4\\end{matrix}\\right] = -248$\n- $M_{5,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\0 & 1 & 1 & 0 & 2\\end{matrix}\\right] = -130$\n- $M_{6,1}$: $\\det\\left[\\begin{matrix}1 & 0 & 3 & 1 & 0\\\\3 & 2 & 0 & 1 & 1\\\\1 & 4 & 1 & 0 & 2\\\\0 & 1 & 2 & 1 & 0\\\\2 & 0 & 1 & 3 & 1\\end{matrix}\\right] = 56$\n- $M_{6,2}$: $\\det\\left[\\begin{matrix}2 & 0 & 3 & 1 & 0\\\\1 & 2 & 0 & 1 & 1\\\\0 & 4 & 1 & 0 & 2\\\\3 & 1 & 2 & 1 & 0\\\\1 & 0 & 1 & 3 & 1\\end{matrix}\\right] = 0$\n- $M_{6,3}$: $\\det\\left[\\begin{matrix}2 & 1 & 3 & 1 & 0\\\\1 & 3 & 0 & 1 & 1\\\\0 & 1 & 1 & 0 & 2\\\\3 & 0 & 2 & 1 & 0\\\\1 & 2 & 1 & 3 & 1\\end{matrix}\\right] = -72$\n- $M_{6,4}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 1 & 0\\\\1 & 3 & 2 & 1 & 1\\\\0 & 1 & 4 & 0 & 2\\\\3 & 0 & 1 & 1 & 0\\\\1 & 2 & 0 & 3 & 1\\end{matrix}\\right] = 16$\n- $M_{6,5}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 0\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 2\\\\3 & 0 & 1 & 2 & 0\\\\1 & 2 & 0 & 1 & 1\\end{matrix}\\right] = -64$\n- $M_{6,6}$: $\\det\\left[\\begin{matrix}2 & 1 & 0 & 3 & 1\\\\1 & 3 & 2 & 0 & 1\\\\0 & 1 & 4 & 1 & 0\\\\3 & 0 & 1 & 2 & 1\\\\1 & 2 & 0 & 1 & 3\\end{matrix}\\right] = -152$\n\nMinors matrix:\n\n$$\nM = \\begin{bmatrix}34 & 102 & 102 & 170 & 136 & 68 \\\\[4pt] 105 & -153 & -33 & 81 & -120 & -30 \\\\[4pt] 107 & -51 & -123 & 67 & -64 & -50 \\\\[4pt] 162 & 102 & 54 & 90 & 48 & 12 \\\\[4pt] 115 & -51 & -75 & 11 & -248 & -130 \\\\[4pt] 56 & 0 & -72 & 16 & -64 & -152\\end{bmatrix}\n$$\n### Step 2: Cofactors $C_{ij} = (-1)^{i+j} M_{ij}$\n\nApply the checkerboard sign $(-1)^{i+j}$ to each minor $M_{ij}$:\n\n- Odd $i+j$ (checkerboard $-$): flip sign of $M_{ij}$\n- Even $i+j$ (checkerboard $+$): keep sign of $M_{ij}$\n\nCofactor matrix:\n\n$$\nC = \\begin{bmatrix}34 & -102 & 102 & -170 & 136 & -68 \\\\[4pt] -105 & -153 & 33 & 81 & 120 & -30 \\\\[4pt] 107 & 51 & -123 & -67 & -64 & 50 \\\\[4pt] -162 & 102 & -54 & 90 & -48 & 12 \\\\[4pt] 115 & 51 & -75 & -11 & -248 & 130 \\\\[4pt] -56 & 0 & 72 & 16 & 64 & -152\\end{bmatrix}\n$$\n### Step 3: Cofactor expansion along row 1\n\n- $a_{1,1} C_{1,1} = (2)(34) = 68$\n- $a_{1,2} C_{1,2} = (1)(-102) = -102$\n- $a_{1,3} C_{1,3} = (0)(102) = 0$\n- $a_{1,4} C_{1,4} = (3)(-170) = -510$\n- $a_{1,5} C_{1,5} = (1)(136) = 136$\n- $a_{1,6} C_{1,6} = (0)(-68) = 0$\n\n$$\\det(A) = (2)(34) + (1)(-102) + (0)(102) + (3)(-170) + (1)(136) + (0)(-68) = 68 - 102 + 0 - 510 + 136 + 0 = -408$$\n\n### Final answer\n\n$$\nC = \\begin{bmatrix}34 & -102 & 102 & -170 & 136 & -68 \\\\[4pt] -105 & -153 & 33 & 81 & 120 & -30 \\\\[4pt] 107 & 51 & -123 & -67 & -64 & 50 \\\\[4pt] -162 & 102 & -54 & 90 & -48 & 12 \\\\[4pt] 115 & 51 & -75 & -11 & -248 & 130 \\\\[4pt] -56 & 0 & 72 & 16 & 64 & -152\\end{bmatrix}\n$$\n\n**Cofactor expansion determinant (row 1):** $\\det(A) = -408$",
+        "takeaway": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
+        "ai": null,
+        "time": "23:57"
+       }
+      ],
+      "sub": {}
+     },
+     null
+    ],
+    "cur": 3
+   }
+  }
+ }
+]
