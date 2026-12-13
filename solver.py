@@ -33,8 +33,8 @@ except ImportError:
     OpenAI = None
 
 MODEL = "qwen2.5:3b"
-GROK_MODEL = os.environ.get("GROK_MODEL", "grok-4.7")
-GROK_BASE_URL = os.environ.get("GROK_BASE_URL", "https://api.x.ai/v1")
+GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-20b")
+GROQ_BASE_URL = os.environ.get("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
 KEEP_ALIVE = "2h"
 NUM_CTX = 1536
 DEFER_AI = False
@@ -62,6 +62,14 @@ SUPPORTED_REMINDER = (
     "- `plot vector [1, 2, 3]`\n"
     "- `plot vectors [1, 2] and [2, -1]`"
 )
+
+
+OUT_OF_TOPIC_TEXT = (
+    "That question is **outside my topic**, so I can't answer it here. 🙏\n\n" + SUPPORTED_REMINDER
+)
+
+ROUTER_ENABLED = True            # app.py turns this off for its quick first pass (no AI call)
+APPROVED_MARK = "[[router-ok]] "  # tells stream_tutor: Groq already checked this question is on-topic
 
 
 def _hint(example):
@@ -119,6 +127,13 @@ def _split_follow_up_context(text):
 def _extract_history_inputs(history_block):
     if not history_block:
         return [], []
+    # Only read numbers the USER typed. The bot's own replies contain example
+    # matrices (the "Try one of these" list) that must never be reused.
+    chunks = re.split(r"(?m)^(User|Assistant):\s*", history_block)
+    if len(chunks) > 1:
+        history_block = "\n".join(
+            chunks[i + 1] for i in range(1, len(chunks) - 1, 2) if chunks[i] == "User"
+        )
     normalized = normalize_input(history_block)
     mats = []
     for raw_mat in MATRIX_RE.findall(normalized):
@@ -227,7 +242,7 @@ def _fallback_follow_up_explanation(history_block, current_q):
 
 
 # ---------------------------------------------------------------------------
-# AI Backend: Grok (xAI) + Local Ollama Fallback
+# AI Backend: Groq (cloud) + Local Ollama Fallback
 # ---------------------------------------------------------------------------
 TUTOR_SYSTEM = (
     "You are a clear, accurate linear algebra tutor for Qubix. Only answer theory "
@@ -246,35 +261,60 @@ EXPLAIN_SYSTEM = (
 )
 
 _ROUTE_SYSTEM = (
-    "You are the intent router for Qubix. Read the chat Context and the latest user Prompt together. "
-    "Check whether the user's request is in Qubix's allowed scope ONLY: "
-    "minors, cofactors, cofactor expansion, inverse existence (det(A) != 0, invertible / non-singular), "
-    "adjugate method A^-1 = adj(A)/det(A), and matrix/vector transformations T(x) = Ax or 1-2 vector plotting. "
-    "Return ONLY strict JSON with keys: "
-    '{"in_scope": bool, "kind": "command"|"theory"|"ambiguous"|"out_of_scope", '
-    '"keywords": [str], "command": str, "explain_more": bool, "clarify": str, "used_sample": bool}. '
-    "If the prompt is outside allowed scope (for example eigenvalues, determinants alone without inverse/cofactor/adjugate, "
-    "row reduction, dot/cross product alone, calculus, etc.), set in_scope=false and kind='out_of_scope'. "
-    "If the user is asking to compute something in scope (including follow-ups like 'take any from yourself' or "
-    "'take any other matrix' referring to an earlier operation like inverse/adjugate/cofactor/transform) "
-    "but omitted the numbers, pick a clean small example matrix/vector (different from any already used if they asked "
-    "for 'another'/'other'), set used_sample=true, and put the full runnable command in 'command' using "
-    "('cofactor ...', 'cofactor along row k ...', 'cofactor along col k ...', 'adjugate ...', "
-    "'inverse ...', 'transform ... on vector ...', 'plot vector ...'). "
-    "Only set kind='ambiguous' with a short question in 'clarify' if it is genuinely unclear which operation or "
-    "input is wanted even after reading Context. "
+    "You are the intent router for Qubix, a linear algebra tutor bot. Read the chat Context and the latest "
+    "user Prompt together, then reply with ONE JSON object and nothing else.\n"
+    "IN SCOPE: minors; cofactors; cofactor expansion (Laplace), including finding a determinant that way; "
+    "inverse existence (det(A) != 0, singular / non-singular, invertible); the adjugate method "
+    "A^-1 = adj(A)/det(A); matrix and vector transformations T(x) = Ax (rotation, reflection, scaling, shear, "
+    "image of a vector); vectors (components, magnitude, plotting 1-2 vectors). Conceptual questions "
+    "(what / why / how / explain / compare / example) about these topics are in scope too.\n"
+    "OUT OF SCOPE: everything else (eigenvalues, row reduction, rank, dot/cross product, calculus, "
+    "programming, general chat, other subjects). A request to write code is out of scope.\n"
+    'JSON keys: {"in_scope": bool, "kind": "command"|"theory"|"ambiguous"|"out_of_scope", '
+    '"keywords": [1-4 short topic words], "command": str, "explain_more": bool, "clarify": str, "used_sample": bool}.\n'
+    "kind rules:\n"
+    "- out_of_scope: set in_scope=false.\n"
+    "- command: the user wants something computed. Put a runnable command in 'command' using ONLY these forms: "
+    "'cofactor ...', 'cofactor along row k ...', 'cofactor along col k ...', 'adjugate ...', 'inverse ...', "
+    "'transform ... on vector ...', 'plot vector ...', 'plot vectors ... and ...' (matrices like [[1, 2], [3, 4]]). "
+    "Use numbers the USER typed in the Context. If numbers are missing, pick a small clean sample "
+    "(different from earlier ones if they said another/other) and set used_sample=true. "
+    "The assistant's own example commands in the Context are NOT the user's numbers.\n"
+    "- theory: an explanation / definition / why / how / comparison question about an allowed topic.\n"
+    "- ambiguous: only if it is truly unclear what is wanted even after reading the Context; "
+    "put one short question in 'clarify'.\n"
     "Set explain_more=true if the user asks for deeper explanation, intuition, or more detail."
 )
 
 
-def _get_grok_key():
-    for env_name in ("XAI_API_KEY", "GROK_API_KEY", "OPENAI_API_KEY"):
+def _router_context(history_block, max_chars=1200):
+    """Short, clean chat context for the router: user lines in full, bot lines trimmed."""
+    if not history_block:
+        return ""
+    chunks = re.split(r"(?m)^(User|Assistant):\s*", history_block)
+    if len(chunks) < 3:
+        return _clean_history_for_prompt(history_block)[-max_chars:]
+    lines = []
+    for i in range(1, len(chunks) - 1, 2):
+        who, text = chunks[i], chunks[i + 1].strip()
+        if who == "Assistant":
+            if "Try one of these" in text or "outside my topic" in text:
+                text = "(the bot listed the supported topics)"
+            else:
+                head = re.split(r"\n(?:Key takeaway|AI explanation)", text)[0]
+                text = re.sub(r"\s+", " ", head)[:160]
+        lines.append(f"{who}: {text}")
+    return "\n".join(lines)[-max_chars:]
+
+
+def _get_groq_key():
+    for env_name in ("GROQ_API_KEY",):
         val = (os.environ.get(env_name) or "").strip()
         if val:
             return val
     try:
         import streamlit as st
-        for sec_name in ("XAI_API_KEY", "GROK_API_KEY", "OPENAI_API_KEY"):
+        for sec_name in ("GROQ_API_KEY",):
             val = str(st.secrets.get(sec_name, "")).strip()
             if val:
                 return val
@@ -283,36 +323,43 @@ def _get_grok_key():
     return None
 
 
-def _grok_client():
-    key = _get_grok_key()
+def _groq_client():
+    key = _get_groq_key()
     if not key or OpenAI is None:
         return None
-    return OpenAI(api_key=key, base_url=GROK_BASE_URL)
+    return OpenAI(api_key=key, base_url=GROQ_BASE_URL)
 
 
-def _grok_chat(system, user, temperature=0.15, max_tokens=450):
-    client = _grok_client()
+def _groq_kwargs(max_tokens):
+    """gpt-oss models think before answering, so give them extra room and ask for light thinking."""
+    if "gpt-oss" in GROQ_MODEL:
+        return {"max_tokens": max_tokens + 500, "extra_body": {"reasoning_effort": "low"}}
+    return {"max_tokens": max_tokens}
+
+
+def _groq_chat(system, user, temperature=0.15, max_tokens=450):
+    client = _groq_client()
     if client is None:
-        raise RuntimeError("Grok API key or openai package unavailable.")
+        raise RuntimeError("Groq API key or openai package unavailable.")
     resp = client.chat.completions.create(
-        model=GROK_MODEL,
+        model=GROQ_MODEL,
         messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
         temperature=temperature,
-        max_tokens=max_tokens,
+        **_groq_kwargs(max_tokens),
     )
     return fix_math(resp.choices[0].message.content or "")
 
 
-def _grok_stream(system, user, temperature=0.15, max_tokens=450):
-    client = _grok_client()
+def _groq_stream(system, user, temperature=0.15, max_tokens=450):
+    client = _groq_client()
     if client is None:
-        raise RuntimeError("Grok API key or openai package unavailable.")
+        raise RuntimeError("Groq API key or openai package unavailable.")
     stream = client.chat.completions.create(
-        model=GROK_MODEL,
+        model=GROQ_MODEL,
         messages=[{"role": "system", "content": system}, {"role": "user", "content": user}],
         temperature=temperature,
-        max_tokens=max_tokens,
         stream=True,
+        **_groq_kwargs(max_tokens),
     )
     for chunk in stream:
         piece = chunk.choices[0].delta.content if chunk.choices else None
@@ -329,14 +376,14 @@ def _messages(system, user):
 
 
 def _chat(system, user, temperature=0.2, max_tokens=350):
-    if _grok_client() is not None:
+    if _groq_client() is not None:
         try:
-            return _grok_chat(system, user, temperature=temperature, max_tokens=max_tokens)
+            return _groq_chat(system, user, temperature=temperature, max_tokens=max_tokens)
         except Exception:
             if ollama is None:
                 raise
     if ollama is None:
-        raise RuntimeError("Neither Grok API nor Ollama is available.")
+        raise RuntimeError("Neither Groq API nor Ollama is available.")
     response = ollama.chat(
         model=MODEL,
         messages=_messages(system, user),
@@ -347,15 +394,15 @@ def _chat(system, user, temperature=0.2, max_tokens=350):
 
 
 def _stream(system, user, temperature=0.2, max_tokens=350):
-    if _grok_client() is not None:
+    if _groq_client() is not None:
         try:
-            yield from _grok_stream(system, user, temperature=temperature, max_tokens=max_tokens)
+            yield from _groq_stream(system, user, temperature=temperature, max_tokens=max_tokens)
             return
         except Exception:
             if ollama is None:
                 raise
     if ollama is None:
-        raise RuntimeError("Neither Grok API nor Ollama is available.")
+        raise RuntimeError("Neither Groq API nor Ollama is available.")
     for part in ollama.chat(
         model=MODEL,
         messages=_messages(system, user),
@@ -369,17 +416,17 @@ def _stream(system, user, temperature=0.2, max_tokens=350):
 
 
 def _normalize_with_ai(question, history_block=""):
-    """Use Grok/Ollama with conversation context to check scope, extract keywords, and build commands."""
-    if _grok_client() is None and ollama is None:
+    """Use Groq/Ollama with conversation context to check scope, extract keywords, and build commands."""
+    if _groq_client() is None and ollama is None:
         return None
-    ctx_snippet = _clean_history_for_prompt(history_block)[-1400:] if history_block else ""
+    ctx_snippet = _router_context(history_block)
     user_payload = (
         f"Context:\n{ctx_snippet}\n\nPrompt: {question}"
         if ctx_snippet
         else f"Prompt: {question}"
     )
     try:
-        raw = _chat(_ROUTE_SYSTEM, user_payload, temperature=0.0, max_tokens=220)
+        raw = _chat(_ROUTE_SYSTEM, user_payload, temperature=0.0, max_tokens=300)
         match = re.search(r"\{.*\}", raw, re.S)
         if not match:
             return None
@@ -394,10 +441,13 @@ def _normalize_with_ai(question, history_block=""):
 def _ai_error(exc=None, history_block="", current_q=""):
     if history_block and (_FOLLOW_UP_EXPLAIN_RE.search((current_q or "").lower()) or _EXPLAIN_MORE_RE.search((current_q or "").lower())):
         return _fallback_follow_up_explanation(history_block, current_q)
-    if _grok_client() is None and ollama is None:
-        why = "No AI backend configured. Set `XAI_API_KEY` (or `GROK_API_KEY`) in Streamlit Secrets or run local Ollama."
+    if _groq_client() is None and ollama is None:
+        if _get_groq_key() and OpenAI is None:
+            why = "`GROQ_API_KEY` is set, but the `openai` Python package is not installed. Add `openai` to `requirements.txt`."
+        else:
+            why = "No AI backend configured. Set `GROQ_API_KEY` in Streamlit Secrets (or run local Ollama)."
     else:
-        why = f"AI service is temporarily unavailable ({exc})." if exc else "AI service is temporarily unavailable."
+        why = f"AI service is temporarily unavailable ({str(exc)[:160]})." if exc else "AI service is temporarily unavailable."
     return why + "\n\n" + SUPPORTED_REMINDER
 
 
@@ -409,7 +459,7 @@ def _explain_prompt(question, solved_text):
 
 
 def warm_up():
-    if _grok_client() is not None or ollama is None:
+    if _groq_client() is not None or ollama is None:
         return
     try:
         ollama.generate(model=MODEL, prompt="", keep_alive=KEEP_ALIVE)
@@ -420,7 +470,8 @@ def warm_up():
 _THEORY_KEYWORDS = (
     "minor", "cofactor", "adjugate", "adjoint", "inverse", "invertible",
     "singular", "non-singular", "nonsingular", "transform", "transformation",
-    "mapping", "image", "vector",
+    "mapping", "image", "vector", "expansion", "laplace", "square matrix",
+    "linear map", "rotation", "reflection", "scaling", "shear", "magnitude",
 )
 
 _ENVS = r"(?:[pbBvV]?matrix|array|cases|aligned)"
@@ -501,20 +552,28 @@ def is_supported_theory_question(question, history_block=""):
     return False
 
 
-def ask_ollama(question):
+def _strip_approval(question, approved=False):
+    q = question or ""
+    if q.startswith(APPROVED_MARK):
+        return q[len(APPROVED_MARK):], True
+    return q, approved
+
+
+def ask_ollama(question, approved=False):
+    question, approved = _strip_approval(question, approved)
     history_block, current_q = _split_follow_up_context(question)
     card = None if history_block else theory_card(current_q)
     if card:
         LAST["defer_q"] = None
         LAST["card"] = {"expansion": "cofactor", "minor": "cofactor"}.get(_card_topic(current_q), _card_topic(current_q))
         return card
-    if not is_supported_theory_question(current_q, history_block):
+    if not approved and not is_supported_theory_question(current_q, history_block):
         LAST["defer_q"] = None
         return SUPPORTED_REMINDER
     if DEFER_AI:
-        LAST["defer_q"] = question
+        LAST["defer_q"] = (APPROVED_MARK + question) if approved else question
         return ""
-    if _grok_client() is None and ollama is None and history_block and (_FOLLOW_UP_EXPLAIN_RE.search(current_q.lower()) or _EXPLAIN_MORE_RE.search(current_q.lower())):
+    if _groq_client() is None and ollama is None and history_block and (_FOLLOW_UP_EXPLAIN_RE.search(current_q.lower()) or _EXPLAIN_MORE_RE.search(current_q.lower())):
         return _fallback_follow_up_explanation(history_block, current_q)
     max_toks = 600 if _EXPLAIN_MORE_RE.search(current_q) else (450 if history_block else 350)
     try:
@@ -524,16 +583,17 @@ def ask_ollama(question):
 
 
 def stream_tutor(question):
+    question, approved = _strip_approval(question)
     history_block, current_q = _split_follow_up_context(question)
     card = None if history_block else theory_card(current_q)
     if card:
         LAST["card"] = {"expansion": "cofactor", "minor": "cofactor"}.get(_card_topic(current_q), _card_topic(current_q))
         yield card
         return
-    if not is_supported_theory_question(current_q, history_block):
+    if not approved and not is_supported_theory_question(current_q, history_block):
         yield SUPPORTED_REMINDER
         return
-    if _grok_client() is None and ollama is None and history_block and (_FOLLOW_UP_EXPLAIN_RE.search(current_q.lower()) or _EXPLAIN_MORE_RE.search(current_q.lower())):
+    if _groq_client() is None and ollama is None and history_block and (_FOLLOW_UP_EXPLAIN_RE.search(current_q.lower()) or _EXPLAIN_MORE_RE.search(current_q.lower())):
         yield _fallback_follow_up_explanation(history_block, current_q)
         return
     max_toks = 600 if _EXPLAIN_MORE_RE.search(current_q) else (450 if history_block else 350)
@@ -546,7 +606,7 @@ def stream_tutor(question):
 
 
 def explain_with_ai(question, solved_text):
-    if _grok_client() is None and ollama is None:
+    if _groq_client() is None and ollama is None:
         return None
     history_block, current_q = _split_follow_up_context(question)
     prompt_q = _format_ollama_user_prompt(current_q, history_block)
@@ -558,7 +618,7 @@ def explain_with_ai(question, solved_text):
 
 
 def stream_explain(question, solved_text):
-    if _grok_client() is None and ollama is None:
+    if _groq_client() is None and ollama is None:
         return
     history_block, current_q = _split_follow_up_context(question)
     prompt_q = _format_ollama_user_prompt(current_q, history_block)
@@ -631,6 +691,12 @@ def extract_inputs(question):
     return mats, vecs, rest
 
 
+# LaTeX labels (single backslash!) kept outside f-strings so the file also works on Python 3.11
+X_LABEL = r"\mathbf{x}"
+TX_LABEL = r"T(\mathbf{x})"
+ADJ_LABEL = r"\operatorname{adj}(A)"
+
+
 def mx(M, label=None):
     has_frac = any(isinstance(entry, sp.Rational) and entry.q != 1 for entry in M)
     if has_frac or M.rows >= 4:
@@ -656,9 +722,9 @@ def op_transform(A, v):
     text = (
         "### Step 1: Linear transformation $T(\\mathbf{x}) = A\\mathbf{x}$\n\n"
         f"{mx(A, 'A')}\n\n"
-        f"{mx(v, '\\\\mathbf{x}')}\n\n"
+        f"{mx(v, X_LABEL)}\n\n"
         "### Step 2: Compute $T(\\mathbf{x}) = A\\mathbf{x}$\n\n"
-        f"{mx(R, 'T(\\\\mathbf{x})')}"
+        f"{mx(R, TX_LABEL)}"
     )
     if A.is_square:
         d = sp.simplify(A.det())
@@ -725,6 +791,10 @@ def theory_card(question):
         return None
     if not (_DEFINE_RE.search(q) or len(q.split()) <= 4 or len(topics) > 1):
         return None
+    # A long, specific question deserves a real AI answer, not a short generic card
+    # (the card is still the fallback when no AI is available).
+    if len(q.split()) > 6 and (_groq_client() is not None or ollama is not None):
+        return None
     return "\n\n---\n\n".join(_single_card(t) for t in topics)
 
 
@@ -738,7 +808,7 @@ def _single_card(topic):
         return (
             "**Matrix transformation**\n\n"
             "A matrix transformation maps vector $\\mathbf{x}$ to $T(\\mathbf{x}) = A\\mathbf{x}$. "
-            f"{mx(T, 'A')}\n\n{mx(x, '\\\\mathbf{x}')}\n\n$$T(\\mathbf{x}) = {sp.latex(R)}$$"
+            f"{mx(T, 'A')}\n\n{mx(x, X_LABEL)}\n\n$$T(\\mathbf{{x}}) = {sp.latex(R)}$$"
         )
     if topic == "minor":
         return f"**Minor $M_{{ij}}$**\n\nDelete row $i$ and column $j$, then take the determinant.\n\n{mx(A, 'A')}"
@@ -747,7 +817,7 @@ def _single_card(topic):
     if topic == "expansion":
         return f"**Cofactor expansion**\n\nExpand along row or column: $\\det(A) = \\sum a_{{ij}}C_{{ij}}$.\n\n{mx(A, 'A')}"
     if topic == "adjugate":
-        return f"**Adjugate**\n\n$\\operatorname{{adj}}(A) = C^T$ (transpose of the cofactor matrix).\n\n{mx(cof.T, '\\\\operatorname{adj}(A)')}"
+        return f"**Adjugate**\n\n$\\operatorname{{adj}}(A) = C^T$ (transpose of the cofactor matrix).\n\n{mx(cof.T, ADJ_LABEL)}"
     return f"**Inverse & invertibility**\n\nExists iff $\\det(A) \\neq 0$: $A^{{-1}} = \\frac{{1}}{{\\det(A)}}\\operatorname{{adj}}(A)$.\n\n{mx(A.inv(), 'A^{-1}')}"
 
 
@@ -845,14 +915,15 @@ def _solve_question_inner(question):
             LAST["last_solved"] = out
         return out, solved
 
-    # 2. Route prompt + conversation context through Grok/Ollama for scope, context & keyword extraction
-    route = _normalize_with_ai(q, history_block)
+    # 2. Route prompt + conversation context through Groq/Ollama for scope, context & keyword extraction
+    route = _normalize_with_ai(q, history_block) if ROUTER_ENABLED else None
     wants_more = bool(_EXPLAIN_MORE_RE.search(q))
+    approved = False
     if isinstance(route, dict):
         if route.get("explain_more"):
             wants_more = True
         if route.get("in_scope") is False or route.get("kind") == "out_of_scope":
-            return SUPPORTED_REMINDER, False
+            return OUT_OF_TOPIC_TEXT, False
         if route.get("kind") == "ambiguous":
             clarify_msg = (str(route.get("clarify") or "")).strip()
             if clarify_msg:
@@ -862,7 +933,10 @@ def _solve_question_inner(question):
             kw_text = " ".join(str(k) for k in kw_list if k).strip()
             norm_cmd = (str(route.get("command") or "")).strip() or kw_text
             if norm_cmd:
-                n_mats, n_vecs, _ = extract_inputs(norm_cmd)
+                try:
+                    n_mats, n_vecs, _ = extract_inputs(norm_cmd)
+                except Exception:
+                    n_mats, n_vecs = [], []
                 use_mats = n_mats or mats
                 use_vecs = n_vecs or vecs
                 if not use_mats and history_block and not route.get("used_sample"):
@@ -881,9 +955,12 @@ def _solve_question_inner(question):
                                 out2 = out2 + note
                         LAST["last_solved"] = out2
                     return out2, solved2
+        # Groq accepted the topic (a theory question, or a command we could not run): the tutor may answer
+        if route.get("in_scope") is True or route.get("kind") in ("theory", "command"):
+            approved = True
 
     # If AI is offline and a calculation needs a matrix/vector that wasn't given, ask cleanly
-    if _grok_client() is None and ollama is None and not mats and not vecs and re.search(
+    if _groq_client() is None and ollama is None and not mats and not vecs and re.search(
         r"\b(find|compute|calculate|solve|plot|draw|graph)\b.*\b(inverse|adjugate|adjoint|adj|cofactor|minor|expansion|transform|vector)\b",
         q,
         re.I,
@@ -897,7 +974,7 @@ def _solve_question_inner(question):
     explain_q = f"{q} (explain more in detail)" if (wants_more and not _EXPLAIN_MORE_RE.search(q)) else q
     if history_block:
         explain_q = f"Conversation so far in this chat:\n{history_block}\n\nCurrent follow-up message: {explain_q}"
-    return ask_ollama(explain_q), False
+    return ask_ollama(explain_q, approved=approved), False
 
 
 def solve_question(question):
