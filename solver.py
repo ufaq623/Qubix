@@ -255,7 +255,8 @@ TUTOR_SYSTEM = (
 )
 
 EXPLAIN_SYSTEM = (
-    "You are a linear algebra tutor. Explain the IDEA clearly and concisely, "
+    "You are a linear algebra tutor. Explain the main idea clearly and concisely in plain words. "
+    "Never invent acronyms or names for the method. Prefer plain numbers over big matrices, and always finish your last sentence. "
     "preserving all exact numbers from the solver output, and give one practical tip "
     "to avoid common sign/index/dimension mistakes. Close every $...$ pair on the same line."
 )
@@ -454,7 +455,7 @@ def _ai_error(exc=None, history_block="", current_q=""):
 def _explain_prompt(question, solved_text):
     i = solved_text.find("### Final answer")
     short = solved_text[i:] if i >= 0 else solved_text
-    detail_mode = "Provide a thorough, beginner-friendly explanation with intuition and step reasoning." if _EXPLAIN_MORE_RE.search(question or "") else "In at most 65 words, explain the IDEA in plain words and give one tip."
+    detail_mode = "Provide a thorough, beginner-friendly explanation with intuition and step reasoning." if _EXPLAIN_MORE_RE.search(question or "") else "In at most 65 words, explain the main idea in plain words and give one tip. Finish every sentence."
     return f"{detail_mode}\nQuestion: {question[:600]}\n\nSolver output:\n{short[:800]}"
 
 
@@ -610,7 +611,7 @@ def explain_with_ai(question, solved_text):
         return None
     history_block, current_q = _split_follow_up_context(question)
     prompt_q = _format_ollama_user_prompt(current_q, history_block)
-    max_toks = 280 if _EXPLAIN_MORE_RE.search(current_q) else 120
+    max_toks = 500 if _EXPLAIN_MORE_RE.search(current_q) else 260
     try:
         return _chat(EXPLAIN_SYSTEM, _explain_prompt(prompt_q, solved_text), max_tokens=max_toks)
     except Exception:
@@ -622,7 +623,7 @@ def stream_explain(question, solved_text):
         return
     history_block, current_q = _split_follow_up_context(question)
     prompt_q = _format_ollama_user_prompt(current_q, history_block)
-    max_toks = 280 if _EXPLAIN_MORE_RE.search(current_q) else 120
+    max_toks = 500 if _EXPLAIN_MORE_RE.search(current_q) else 260
     try:
         yield from _yield_sanitized_stream(
             _stream(EXPLAIN_SYSTEM, _explain_prompt(prompt_q, solved_text), max_tokens=max_toks)
