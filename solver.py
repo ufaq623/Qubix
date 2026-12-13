@@ -43,7 +43,7 @@ LAST = {"op": None, "defer_q": None, "card": None, "last_solved": None, "last_ma
 DEFAULT_SAMPLE_MATRIX = sp.Matrix([[1, 2], [3, 4]])
 DEFAULT_SAMPLE_VECTOR = sp.Matrix([1, 2])
 _SELF_PICK_RE = re.compile(
-    r"\b(take\s+any|any\s+(?:matrix|vector|one)|from\s+yourself|you\s+choose|pick\s+(?:one|any|a\s+matrix)|your\s+choice)\b",
+    r"\b(?:take(?:\s+(?:any|it|one|some))?|\bany\s+(?:matrix|vector|one)|from\s+yourself|you\s+choose|pick\s+(?:one|any|a\s+matrix)|your\s+choice)\b",
     re.I,
 )
 
@@ -841,7 +841,7 @@ def _solve_question_inner(question):
         if not vecs and hist_vecs:
             vecs = [hist_vecs[-1]]
 
-    # If user says "take any from yourself" / "you choose" on a follow-up, supply a sample matrix/vector
+    # If user says "take from yourself" / "you choose", supply a sample matrix/vector
     picked_sample = False
     if _SELF_PICK_RE.search(q):
         if not mats and re.search(
@@ -861,7 +861,12 @@ def _solve_question_inner(question):
     if out is not None:
         if solved:
             if picked_sample:
-                out = f"*Using sample matrix `{DEFAULT_SAMPLE_MATRIX.tolist()}`:*\n\n" + out
+                note = f"\n\n*Using sample matrix `{DEFAULT_SAMPLE_MATRIX.tolist()}`.*\n\n"
+                if "\n\n" in out:
+                    head, rest = out.split("\n\n", 1)
+                    out = head + note + rest
+                else:
+                    out = out + note
             LAST["last_solved"] = out
         return out, solved
 
