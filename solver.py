@@ -841,6 +841,16 @@ def _solve_question_inner(question):
             LAST["last_solved"] = out
         return out, solved
 
+    if not mats and not vecs and re.search(
+        r"\b(find|compute|calculate|solve|plot|draw|graph)\b.*\b(inverse|adjugate|adjoint|adj|cofactor|minor|expansion|transform|vector)\b",
+        q,
+        re.I,
+    ):
+        return (
+            "Which matrix or vector would you like me to use?"
+            + _hint("inverse [[1, 2], [3, 4]]")
+        ), False
+
     # 2. Extract keywords / normalize reworded prompts or unclear question types via Grok/Ollama
     route = _normalize_with_ai(q, history_block)
     wants_more = bool(_EXPLAIN_MORE_RE.search(q))
