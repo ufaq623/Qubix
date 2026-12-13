@@ -1,17 +1,17 @@
 """
 Qubix solver engine (no user interface in this file).
-
+ 
 Focused scope:
   * Minors, cofactors, and cofactor expansion
   * Inverse existence (det(A) != 0, invertible / non-singular) and
     adjugate method: A^(-1) = adj(A) / det(A)
   * Matrix transformations T(x) = Ax and 1-2 vector plotting prompts
 """
-
+ 
 import json
 import os
 import re
-
+ 
 import sympy as sp
 from sympy.parsing.sympy_parser import (
     parse_expr,
@@ -19,19 +19,19 @@ from sympy.parsing.sympy_parser import (
     implicit_multiplication,
     convert_xor,
 )
-
+ 
 from cofactor_steps import op_cofactor
-
+ 
 try:
     import ollama
 except ImportError:
     ollama = None
-
+ 
 try:
     from openai import OpenAI
 except ImportError:
     OpenAI = None
-
+ 
 MODEL = "qwen2.5:3b"
 GROQ_MODEL = os.environ.get("GROQ_MODEL", "openai/gpt-oss-20b")
 GROQ_BASE_URL = os.environ.get("GROQ_BASE_URL", "https://api.groq.com/openai/v1")
@@ -39,7 +39,7 @@ KEEP_ALIVE = "2h"
 NUM_CTX = 1536
 DEFER_AI = False
 LAST = {"op": None, "defer_q": None, "card": None, "last_solved": None, "last_matrix": None}
-
+ 
 TAKEAWAYS = {
     "cofactor": "Minor Mᵢⱼ is the det after deleting row i and col j; cofactor Cᵢⱼ = (−1)^(i+j)Mᵢⱼ.",
     "adjugate": "adj(A) is the transpose of the cofactor matrix; when det(A) ≠ 0, A⁻¹ = adj(A) / det(A).",
@@ -47,7 +47,7 @@ TAKEAWAYS = {
     "transform": "A matrix transformation T(x) = Ax maps input x to output Ax.",
     "vector": "A vector from the origin has components, magnitude (length), and direction.",
 }
-
+ 
 SUPPORTED_REMINDER = (
     "Right now, Qubix covers **minors, cofactors, and cofactor expansion**, "
     "**inverse existence ($\\det(A) \\neq 0$, invertible / non-singular)** and the "
@@ -62,43 +62,65 @@ SUPPORTED_REMINDER = (
     "- `plot vector [1, 2, 3]`\n"
     "- `plot vectors [1, 2] and [2, -1]`"
 )
-
-
+ 
+ 
+# Topic groups shown in the "Topics" popup of app.py (one place to edit them)
+TOPIC_GROUPS = {
+    "Minors, cofactors & expansion": [
+        "cofactor [[1, 2, 3], [0, 4, 5], [1, 0, 6]]",
+        "cofactor along col 2 [[1, 2, 3], [0, 4, 5], [1, 0, 6]]",
+    ],
+    "Inverse & adjugate": [
+        "inverse [[1, 2], [3, 4]]",
+        "adjugate [[1, 2], [3, 4]]",
+    ],
+    "Transformations & vectors": [
+        "transform [[0, -1], [1, 0]] on vector [1, 2]",
+        "plot vectors [1, 2] and [2, -1]",
+    ],
+}
+THEORY_EXAMPLES = [
+    "Why is a singular matrix not invertible?",
+    "Which row should I expand along?",
+]
+ 
 OUT_OF_TOPIC_TEXT = (
-    "That question is **outside my topic**, so I can't answer it here. 🙏\n\n" + SUPPORTED_REMINDER
+    "That question is **outside my topic**. 🙏 "
+    "Open **📚 Topics** near the chat box to see what I can help with.\n\n"
+    "For example: `inverse [[1, 2], [3, 4]]` or *why is a singular matrix not invertible?*"
 )
-
+ 
 ROUTER_ENABLED = True            # app.py turns this off for its quick first pass (no AI call)
 APPROVED_MARK = "[[router-ok]] "  # tells stream_tutor: Groq already checked this question is on-topic
-
-
+ 
+ 
 def _hint(example):
     return f"\n\n**Example:** `{example}`"
-
-
+ 
+ 
 TRANSFORMS = standard_transformations + (implicit_multiplication, convert_xor)
 MATRIX_RE = re.compile(r"\[\s*\[.*?\]\s*\]", re.DOTALL)
 VECTOR_RE = re.compile(r"\[[^\[\]]*\]")
 SAFE_RE = re.compile(r"^[\d\s\[\],.+\-*/()^a-zA-Z]*$")
-
+ 
 HELP_TEXT = """
 I can currently help with:
-
+ 
 **Minors, Cofactors & Cofactor Expansion**
 - `cofactor [[1, 2, 3], [0, 4, 5], [1, 0, 6]]`
 - `cofactor along row 2 [[1, 2, 3], [0, 4, 5], [1, 0, 6]]`
 - `cofactor along col 3 [[1, 2, 3], [0, 4, 5], [1, 0, 6]]`
-
+ 
 **Inverse Existence & Adjugate Method**
 - `adjugate [[1, 2], [3, 4]]`
 - `inverse [[1, 2], [3, 4]]`  *(checks $\\det(A) \\neq 0$ and computes $A^{-1} = \\operatorname{adj}(A)/\\det(A)$)*
-
+ 
 **Transformations & Vectors**
 - `transform [[0, -1], [1, 0]] on vector [1, 2]`
 - `plot vector [1, 2, 3]`
 - `plot vectors [1, 2] and [2, -1]`
 """
-
+ 
 EXAMPLES = [
     "cofactor [[1, 2, 3], [0, 4, 5], [1, 0, 6]]",
     "cofactor along col 2 [[1, 2, 3], [0, 4, 5], [1, 0, 6]]",
@@ -109,8 +131,8 @@ EXAMPLES = [
     "plot vectors [1, 2] and [2, -1]",
     "What is the difference between a singular and a non-singular matrix?",
 ]
-
-
+ 
+ 
 # ---------------------------------------------------------------------------
 # Chat context & follow-up helpers
 # ---------------------------------------------------------------------------
@@ -122,8 +144,8 @@ def _split_follow_up_context(text):
         history = prefix.split("Conversation so far in this chat:", 1)[1].strip()
         return history, current.strip()
     return "", raw.strip()
-
-
+ 
+ 
 def _extract_history_inputs(history_block):
     if not history_block:
         return [], []
@@ -153,8 +175,8 @@ def _extract_history_inputs(history_block):
         except Exception:
             continue
     return mats, vecs
-
-
+ 
+ 
 _TOPIC_PATTERNS = [
     ("expansion", r"expansion|laplace"),
     ("cofactor", r"cofactors?(?!\s+expansion)"),
@@ -163,18 +185,18 @@ _TOPIC_PATTERNS = [
     ("inverse", r"\b(?:inverse|invertible|singular|non-?singular)\b"),
     ("transform", r"\b(?:transform|transformation|transformations|mapping|map)\b"),
 ]
-
+ 
 _FOLLOW_UP_EXPLAIN_RE = re.compile(
     r"\b(explain|simpler|simply|clarify|break\s+it\s+down|why|how|that\s+step|previous\s+step|last\s+step)\b",
     re.I,
 )
-
+ 
 _EXPLAIN_MORE_RE = re.compile(
     r"\b(explain\s+more|more\s+detail|more\s+details|in\s+detail|go\s+deeper|deeper|intuition|elaborate|expand\s+on\s+that|why\s+does\s+that)\b",
     re.I,
 )
-
-
+ 
+ 
 def _detect_history_topic(history_block):
     hl = (history_block or "").lower()
     if not hl:
@@ -185,16 +207,16 @@ def _detect_history_topic(history_block):
     if "vector" in hl:
         return "vector"
     return None
-
-
+ 
+ 
 def _clean_history_for_prompt(history_block):
     cleaned = re.split(
         r"\n(?:Key takeaway|AI explanation|Want to see this in 3D\?)",
         history_block or "",
     )[0].strip()
     return cleaned[-2400:]
-
-
+ 
+ 
 def _format_ollama_user_prompt(question, history_block=""):
     q = (question or "").strip()
     if not history_block:
@@ -210,13 +232,13 @@ def _format_ollama_user_prompt(question, history_block=""):
         f"User follow-up: {q}\n"
         f"{style_hint}"
     )
-
-
+ 
+ 
 def _fallback_follow_up_explanation(history_block, current_q):
     topic = _detect_history_topic(history_block)
     hist_mats, _ = _extract_history_inputs(history_block)
     mat_note = f" For your `{hist_mats[-1].rows}×{hist_mats[-1].cols}` matrix `{hist_mats[-1].tolist()}`," if hist_mats else ""
-
+ 
     if topic in ("inverse", "adjugate"):
         return (
             f"**Detailed recap:**{mat_note} first compute $\\det(A)$. If $\\det(A) = 0$, $A$ is singular and has no inverse. "
@@ -239,8 +261,8 @@ def _fallback_follow_up_explanation(history_block, current_q):
         f"AI explanation is currently offline for `{current_q}`, while exact SymPy calculations remain active.\n\n"
         + SUPPORTED_REMINDER
     )
-
-
+ 
+ 
 # ---------------------------------------------------------------------------
 # AI Backend: Groq (cloud) + Local Ollama Fallback
 # ---------------------------------------------------------------------------
@@ -253,14 +275,14 @@ TUTOR_SYSTEM = (
     "Never write plotting code. Close every $...$ pair on the same line, and "
     "never use \\begin{matrix}, \\left[, \\right], \\textcolor, or \\cancel."
 )
-
+ 
 EXPLAIN_SYSTEM = (
     "You are a linear algebra tutor. Explain the main idea clearly and concisely in plain words. "
     "Never invent acronyms or names for the method. Prefer plain numbers over big matrices, and always finish your last sentence. "
     "preserving all exact numbers from the solver output, and give one practical tip "
     "to avoid common sign/index/dimension mistakes. Close every $...$ pair on the same line."
 )
-
+ 
 _ROUTE_SYSTEM = (
     "You are the intent router for Qubix, a linear algebra tutor bot. Read the chat Context and the latest "
     "user Prompt together, then reply with ONE JSON object and nothing else.\n"
@@ -286,8 +308,8 @@ _ROUTE_SYSTEM = (
     "put one short question in 'clarify'.\n"
     "Set explain_more=true if the user asks for deeper explanation, intuition, or more detail."
 )
-
-
+ 
+ 
 def _router_context(history_block, max_chars=1200):
     """Short, clean chat context for the router: user lines in full, bot lines trimmed."""
     if not history_block:
@@ -306,8 +328,8 @@ def _router_context(history_block, max_chars=1200):
                 text = re.sub(r"\s+", " ", head)[:160]
         lines.append(f"{who}: {text}")
     return "\n".join(lines)[-max_chars:]
-
-
+ 
+ 
 def _get_groq_key():
     for env_name in ("GROQ_API_KEY",):
         val = (os.environ.get(env_name) or "").strip()
@@ -322,22 +344,22 @@ def _get_groq_key():
     except Exception:
         pass
     return None
-
-
+ 
+ 
 def _groq_client():
     key = _get_groq_key()
     if not key or OpenAI is None:
         return None
     return OpenAI(api_key=key, base_url=GROQ_BASE_URL)
-
-
+ 
+ 
 def _groq_kwargs(max_tokens):
     """gpt-oss models think before answering, so give them extra room and ask for light thinking."""
     if "gpt-oss" in GROQ_MODEL:
         return {"max_tokens": max_tokens + 500, "extra_body": {"reasoning_effort": "low"}}
     return {"max_tokens": max_tokens}
-
-
+ 
+ 
 def _groq_chat(system, user, temperature=0.15, max_tokens=450):
     client = _groq_client()
     if client is None:
@@ -349,8 +371,8 @@ def _groq_chat(system, user, temperature=0.15, max_tokens=450):
         **_groq_kwargs(max_tokens),
     )
     return fix_math(resp.choices[0].message.content or "")
-
-
+ 
+ 
 def _groq_stream(system, user, temperature=0.15, max_tokens=450):
     client = _groq_client()
     if client is None:
@@ -366,16 +388,16 @@ def _groq_stream(system, user, temperature=0.15, max_tokens=450):
         piece = chunk.choices[0].delta.content if chunk.choices else None
         if piece:
             yield piece
-
-
+ 
+ 
 def _options(temperature, max_tokens):
     return {"temperature": temperature, "num_predict": max_tokens, "num_ctx": NUM_CTX}
-
-
+ 
+ 
 def _messages(system, user):
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
-
-
+ 
+ 
 def _chat(system, user, temperature=0.2, max_tokens=350):
     if _groq_client() is not None:
         try:
@@ -392,8 +414,8 @@ def _chat(system, user, temperature=0.2, max_tokens=350):
         keep_alive=KEEP_ALIVE,
     )
     return fix_math(response["message"]["content"])
-
-
+ 
+ 
 def _stream(system, user, temperature=0.2, max_tokens=350):
     if _groq_client() is not None:
         try:
@@ -414,8 +436,8 @@ def _stream(system, user, temperature=0.2, max_tokens=350):
         piece = part["message"]["content"]
         if piece:
             yield piece
-
-
+ 
+ 
 def _normalize_with_ai(question, history_block=""):
     """Use Groq/Ollama with conversation context to check scope, extract keywords, and build commands."""
     if _groq_client() is None and ollama is None:
@@ -437,8 +459,8 @@ def _normalize_with_ai(question, history_block=""):
     except Exception:
         return None
     return None
-
-
+ 
+ 
 def _ai_error(exc=None, history_block="", current_q=""):
     if history_block and (_FOLLOW_UP_EXPLAIN_RE.search((current_q or "").lower()) or _EXPLAIN_MORE_RE.search((current_q or "").lower())):
         return _fallback_follow_up_explanation(history_block, current_q)
@@ -450,15 +472,15 @@ def _ai_error(exc=None, history_block="", current_q=""):
     else:
         why = f"AI service is temporarily unavailable ({str(exc)[:160]})." if exc else "AI service is temporarily unavailable."
     return why + "\n\n" + SUPPORTED_REMINDER
-
-
+ 
+ 
 def _explain_prompt(question, solved_text):
     i = solved_text.find("### Final answer")
     short = solved_text[i:] if i >= 0 else solved_text
     detail_mode = "Provide a thorough, beginner-friendly explanation with intuition and step reasoning." if _EXPLAIN_MORE_RE.search(question or "") else "In at most 65 words, explain the main idea in plain words and give one tip. Finish every sentence."
     return f"{detail_mode}\nQuestion: {question[:600]}\n\nSolver output:\n{short[:800]}"
-
-
+ 
+ 
 def warm_up():
     if _groq_client() is not None or ollama is None:
         return
@@ -466,26 +488,26 @@ def warm_up():
         ollama.generate(model=MODEL, prompt="", keep_alive=KEEP_ALIVE)
     except Exception:
         pass
-
-
+ 
+ 
 _THEORY_KEYWORDS = (
     "minor", "cofactor", "adjugate", "adjoint", "inverse", "invertible",
     "singular", "non-singular", "nonsingular", "transform", "transformation",
     "mapping", "image", "vector", "expansion", "laplace", "square matrix",
     "linear map", "rotation", "reflection", "scaling", "shear", "magnitude",
 )
-
+ 
 _ENVS = r"(?:[pbBvV]?matrix|array|cases|aligned)"
 _BLOCK_RE = r"\\begin\{" + _ENVS + r"\}.*?\\end\{" + _ENVS + r"\}"
 _ENV = re.compile(r"\\begin\{(" + _ENVS + r")\}(.*?)\\end\{\1\}", re.S)
 _MATH_SPAN = re.compile(r"(\$\$.*?\$\$|\$[^$\n]+?\$)", re.S)
-
-
+ 
+ 
 def _fix_rows(m):
     body = re.sub(r"(?<!\\)\\(?=\s)", lambda _: "\\\\", m.group(2))
     return "\\begin{%s}%s\\end{%s}" % (m.group(1), body, m.group(1))
-
-
+ 
+ 
 def fix_math(text):
     if not text or "\\" not in text:
         return text
@@ -497,8 +519,8 @@ def fix_math(text):
         seg = re.sub(r"\(\s*(" + _BLOCK_RE + r")\s*\)", r"\1", parts[i], flags=re.S)
         parts[i] = re.sub(_BLOCK_RE, lambda m: "$\\displaystyle " + m.group(0) + "$", seg, flags=re.S)
     return "".join(parts)
-
-
+ 
+ 
 def fix_math_stream(text):
     t = text or ""
     for open_delim, close_delim in (("\\begin{", "\\end{"), ("\\(", "\\)"), ("\\[", "\\]")):
@@ -521,8 +543,8 @@ def fix_math_stream(text):
     t = re.sub(r"\\[A-Za-z]*$", "", t)
     t = re.sub(r"\(\s*$", "", t)
     return fix_math(t)
-
-
+ 
+ 
 def _yield_sanitized_stream(raw_chunks):
     accumulated = ""
     emitted = ""
@@ -539,8 +561,8 @@ def _yield_sanitized_stream(raw_chunks):
         else:
             emitted = safe
             yield safe
-
-
+ 
+ 
 def is_supported_theory_question(question, history_block=""):
     ql = (question or "").lower()
     if any(k in ql for k in _THEORY_KEYWORDS):
@@ -551,15 +573,15 @@ def is_supported_theory_question(question, history_block=""):
         if any(k in history_block.lower() for k in _THEORY_KEYWORDS):
             return True
     return False
-
-
+ 
+ 
 def _strip_approval(question, approved=False):
     q = question or ""
     if q.startswith(APPROVED_MARK):
         return q[len(APPROVED_MARK):], True
     return q, approved
-
-
+ 
+ 
 def ask_ollama(question, approved=False):
     question, approved = _strip_approval(question, approved)
     history_block, current_q = _split_follow_up_context(question)
@@ -581,8 +603,8 @@ def ask_ollama(question, approved=False):
         return _chat(TUTOR_SYSTEM, _format_ollama_user_prompt(current_q, history_block), max_tokens=max_toks)
     except Exception as exc:
         return _ai_error(exc, history_block=history_block, current_q=current_q)
-
-
+ 
+ 
 def stream_tutor(question):
     question, approved = _strip_approval(question)
     history_block, current_q = _split_follow_up_context(question)
@@ -604,8 +626,8 @@ def stream_tutor(question):
         )
     except Exception as exc:
         yield _ai_error(exc, history_block=history_block, current_q=current_q)
-
-
+ 
+ 
 def explain_with_ai(question, solved_text):
     if _groq_client() is None and ollama is None:
         return None
@@ -616,8 +638,8 @@ def explain_with_ai(question, solved_text):
         return _chat(EXPLAIN_SYSTEM, _explain_prompt(prompt_q, solved_text), max_tokens=max_toks)
     except Exception:
         return None
-
-
+ 
+ 
 def stream_explain(question, solved_text):
     if _groq_client() is None and ollama is None:
         return
@@ -630,16 +652,16 @@ def stream_explain(question, solved_text):
         )
     except Exception:
         return
-
-
+ 
+ 
 # ---------------------------------------------------------------------------
 # Parsing & SymPy Dispatch
 # ---------------------------------------------------------------------------
 def to_number(text):
     expr = parse_expr(text.strip(), transformations=TRANSFORMS)
     return sp.nsimplify(expr, rational=True)
-
-
+ 
+ 
 def parse_matrix(text):
     if not SAFE_RE.match(text):
         raise ValueError("The matrix contains unsupported characters.")
@@ -650,33 +672,33 @@ def parse_matrix(text):
     if len({len(r) for r in data}) != 1:
         raise ValueError("All rows of a matrix must have the same number of entries.")
     return sp.Matrix(data)
-
-
+ 
+ 
 _NUM = r"-?\d+(?:\.\d+)?(?:/\d+)?"
 _ROW = rf"{_NUM}(?:[ \t,]+{_NUM})*"
 _RSEP = r"(?:[ \t]*[;|][ \t]*|[ \t]+/[ \t]+|[ \t]+\.[ \t]+|[ \t]*\n[ \t]*)"
 _LOOSE_MAT = re.compile(rf"(?<![\w\[.]){_ROW}(?:{_RSEP}{_ROW})+(?![\w\]])")
 _BRACKET_MAT = re.compile(rf"\[\s*({_ROW}(?:{_RSEP}{_ROW})+)\s*\]")
 _VEC_WORD = re.compile(rf"(\bvectors?\s+)({_ROW}(?:\s+and\s+{_ROW})*)", re.I)
-
-
+ 
+ 
 def _rows_to_text(block):
     rows = [r for r in re.split(_RSEP, block.strip()) if r.strip()]
     return "[" + ", ".join("[" + ", ".join(re.findall(_NUM, r)) + "]" for r in rows) + "]"
-
-
+ 
+ 
 def normalize_input(question):
     q = question or ""
     q = _BRACKET_MAT.sub(lambda m: _rows_to_text(m.group(1)), q)
     q = _LOOSE_MAT.sub(lambda m: _rows_to_text(m.group(0)), q)
-
+ 
     def vec(m):
         parts = re.split(r"\s+and\s+", m.group(2), flags=re.I)
         return m.group(1) + " and ".join("[" + ", ".join(re.findall(_NUM, p)) + "]" for p in parts)
-
+ 
     return _VEC_WORD.sub(vec, q)
-
-
+ 
+ 
 def extract_inputs(question):
     question = normalize_input(question)
     mats = [parse_matrix(m) for m in MATRIX_RE.findall(question)]
@@ -690,14 +712,14 @@ def extract_inputs(question):
             vecs.append(sp.Matrix(items))
     rest = VECTOR_RE.sub(" V ", rest)
     return mats, vecs, rest
-
-
+ 
+ 
 # LaTeX labels (single backslash!) kept outside f-strings so the file also works on Python 3.11
 X_LABEL = r"\mathbf{x}"
 TX_LABEL = r"T(\mathbf{x})"
 ADJ_LABEL = r"\operatorname{adj}(A)"
-
-
+ 
+ 
 def mx(M, label=None):
     has_frac = any(isinstance(entry, sp.Rational) and entry.q != 1 for entry in M)
     if has_frac or M.rows >= 4:
@@ -710,8 +732,8 @@ def mx(M, label=None):
     else:
         tex = sp.latex(M)
     return f"$$\n{label} = {tex}\n$$" if label else f"$$\n{tex}\n$$"
-
-
+ 
+ 
 def op_transform(A, v):
     if A.cols != v.rows:
         return (
@@ -734,8 +756,8 @@ def op_transform(A, v):
             f"{'invertible (non-singular)' if d != 0 else 'singular (not invertible)'}."
         )
     return text
-
-
+ 
+ 
 def op_vectors(vecs):
     parts = []
     for idx, v in enumerate(vecs, start=1):
@@ -747,8 +769,8 @@ def op_vectors(vecs):
             f"**Magnitude:** $\\|{label}\\| = {sp.latex(norm)} \\approx {sp.N(norm, 5)}$"
         )
     return "\n\n---\n\n".join(parts)
-
-
+ 
+ 
 GREETING_RE = re.compile(
     r"^\s*(?:aoa|a\.o\.a\.?|salam|assalam[\w\s'-]*|hi+|hello+|hey+|hola|yo|"
     r"good\s+(?:morning|afternoon|evening|day)|greetings)"
@@ -760,13 +782,13 @@ GREETING_TEXT = (
     "**inverse existence ($\\det(A) \\neq 0$, non-singular) and the adjugate method** "
     "($A^{-1} = \\operatorname{adj}(A)/\\det(A)$), or **matrix / vector transformations**."
 )
-
+ 
 _DEFINE_RE = re.compile(
     r"\b(what|define|definition|explain|meaning|means?|describe|tell me about|example|examples|introduce)\b",
     re.I,
 )
-
-
+ 
+ 
 def _card_topics(q):
     t = (q or "").lower()
     found = []
@@ -776,13 +798,13 @@ def _card_topics(q):
             found.append((m.start(), name))
     found.sort()
     return [name for _, name in found]
-
-
+ 
+ 
 def _card_topic(q):
     topics = _card_topics(q)
     return topics[0] if topics else None
-
-
+ 
+ 
 def theory_card(question):
     q = (question or "").strip()
     topics = _card_topics(q)
@@ -797,8 +819,8 @@ def theory_card(question):
     if len(q.split()) > 6 and (_groq_client() is not None or ollama is not None):
         return None
     return "\n\n---\n\n".join(_single_card(t) for t in topics)
-
-
+ 
+ 
 def _single_card(topic):
     A = sp.Matrix([[1, 2], [3, 4]])
     cof = sp.Matrix([[4, -3], [-2, 1]])
@@ -820,8 +842,8 @@ def _single_card(topic):
     if topic == "adjugate":
         return f"**Adjugate**\n\n$\\operatorname{{adj}}(A) = C^T$ (transpose of the cofactor matrix).\n\n{mx(cof.T, ADJ_LABEL)}"
     return f"**Inverse & invertibility**\n\nExists iff $\\det(A) \\neq 0$: $A^{{-1}} = \\frac{{1}}{{\\det(A)}}\\operatorname{{adj}}(A)$.\n\n{mx(A.inv(), 'A^{-1}')}"
-
-
+ 
+ 
 def _execute_command(cmd_text, mats, vecs):
     t = cmd_text.lower()
     same_dim = len({v.rows for v in vecs}) == 1
@@ -834,13 +856,13 @@ def _execute_command(cmd_text, mats, vecs):
     ):
         LAST["op"] = "vector"
         return op_vectors(vecs), True
-
+ 
     if not mats:
         return None, False
-
+ 
     A = mats[0]
     LAST["last_matrix"] = A
-
+ 
     if re.search(r"\b(transform|map|mapping|image|apply)\b", t):
         if vecs:
             LAST["op"] = "transform"
@@ -849,15 +871,15 @@ def _execute_command(cmd_text, mats, vecs):
             "A transformation $T(\\mathbf{x}) = A\\mathbf{x}$ needs a vector to act on."
             + _hint("transform [[0, -1], [1, 0]] on vector [1, 2]")
         ), False
-
+ 
     if re.search(r"\b(inverse|invert|invertible|singular|nonsingular|non-singular)\b", t):
         LAST["op"] = "inverse"
         return op_cofactor(A, adjugate=True, include_inverse=True), True
-
+ 
     if re.search(r"\b(adjugate|adjoint|adj)\b", t):
         LAST["op"] = "adjugate"
         return op_cofactor(A, adjugate=True, include_inverse=False), True
-
+ 
     if re.search(r"\b(cofactor|minor|expansion|laplace)\b", t):
         LAST["op"] = "cofactor"
         col_m = re.search(r"\b(?:col|column)\s*([1-6])\b", t)
@@ -867,15 +889,15 @@ def _execute_command(cmd_text, mats, vecs):
         if row_m:
             return op_cofactor(A, expand_axis="row", expand_index=int(row_m.group(1)) - 1), True
         return op_cofactor(A, adjugate=False, include_inverse=False), True
-
+ 
     return None, False
-
-
+ 
+ 
 def _solve_question_inner(question):
     LAST["op"] = None
     LAST["defer_q"] = None
     LAST["card"] = None
-
+ 
     history_block, q = _split_follow_up_context(question)
     if not q:
         return SUPPORTED_REMINDER, False
@@ -883,7 +905,7 @@ def _solve_question_inner(question):
         return GREETING_TEXT, False
     if q.lower() in {"help", "?", "commands"}:
         return HELP_TEXT, False
-
+ 
     try:
         mats, vecs, _ = extract_inputs(q)
     except ValueError as err:
@@ -896,7 +918,7 @@ def _solve_question_inner(question):
             "I could not read the numbers in your matrix."
             + _hint("inverse [[1, 2], [3, 4]]")
         ), False
-
+ 
     # Inherit matrix/vector from prior conversation turns when omitted in follow-ups
     if not mats and history_block and re.search(
         r"\b(cofactor|minor|adjugate|adjoint|adj|inverse|invert|invertible|singular|non-?singular|transform|map|mapping|image|apply|det|determinant)\b",
@@ -908,14 +930,14 @@ def _solve_question_inner(question):
             mats = [hist_mats[-1]]
         if not vecs and hist_vecs:
             vecs = [hist_vecs[-1]]
-
+ 
     # 1. Direct keyword/SymPy execution when explicit inputs + operation are present
     out, solved = _execute_command(q, mats, vecs)
     if out is not None:
         if solved:
             LAST["last_solved"] = out
         return out, solved
-
+ 
     # 2. Route prompt + conversation context through Groq/Ollama for scope, context & keyword extraction
     route = _normalize_with_ai(q, history_block) if ROUTER_ENABLED else None
     wants_more = bool(_EXPLAIN_MORE_RE.search(q))
@@ -959,7 +981,7 @@ def _solve_question_inner(question):
         # Groq accepted the topic (a theory question, or a command we could not run): the tutor may answer
         if route.get("in_scope") is True or route.get("kind") in ("theory", "command"):
             approved = True
-
+ 
     # If AI is offline and a calculation needs a matrix/vector that wasn't given, ask cleanly
     if _groq_client() is None and ollama is None and not mats and not vecs and re.search(
         r"\b(find|compute|calculate|solve|plot|draw|graph)\b.*\b(inverse|adjugate|adjoint|adj|cofactor|minor|expansion|transform|vector)\b",
@@ -970,14 +992,14 @@ def _solve_question_inner(question):
             "Which matrix or vector would you like me to use?"
             + _hint("inverse [[1, 2], [3, 4]]")
         ), False
-
+ 
     # 3. Theory / "explain more" / follow-up explanation
     explain_q = f"{q} (explain more in detail)" if (wants_more and not _EXPLAIN_MORE_RE.search(q)) else q
     if history_block:
         explain_q = f"Conversation so far in this chat:\n{history_block}\n\nCurrent follow-up message: {explain_q}"
     return ask_ollama(explain_q, approved=approved), False
-
-
+ 
+ 
 def solve_question(question):
     out, solved = _solve_question_inner(question)
     if solved and not str(out).lstrip().startswith("###"):
