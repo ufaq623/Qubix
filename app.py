@@ -6,7 +6,6 @@ Keep solver.py in the same folder.
 
 import base64
 import json
-import re
 import threading
 import uuid
 from datetime import datetime
@@ -31,59 +30,9 @@ st.set_page_config(page_title="Qubix · Linear Algebra Solver", page_icon=":mate
 ss = st.session_state
 
 # ---------------------------------------------------------------------------
-# Pages  (Chat is the main screen; the others are the calculator tools)
+# Pages
 # ---------------------------------------------------------------------------
 CHAT = "Chat"
-TOOL_PAGES = [
-    ("Matrix Calculator", "Add, multiply, power, transpose and more."),
-    ("Linear Systems", "Solve systems, Cramer's rule, interpolation."),
-    ("Matrix Properties", "Type, rank, trace, dot product, transformations."),
-    ("Row Reduction", "Echelon form, RREF, elementary matrices, LU."),
-    ("Determinant & Inverse", "Determinants, inverses, cofactors, areas."),
-]
-DESCS = dict(TOOL_PAGES)
-
-# Each tool: operation -> which inputs it needs + how to build the question.
-TOOLS = {
-    "Matrix Calculator": {
-        "Addition (A + B)": ({"A", "B"}, lambda d: f"add {d['A']} and {d['B']}"),
-        "Subtraction (A − B)": ({"A", "B"}, lambda d: f"subtract {d['A']} and {d['B']}"),
-        "Multiplication (A × B)": ({"A", "B"}, lambda d: f"multiply {d['A']} and {d['B']}"),
-        "Scalar multiple (k · A)": ({"A", "k"}, lambda d: f"{d['k']} * {d['A']}"),
-        "Power (Aⁿ)": ({"A", "n"}, lambda d: f"{d['A']}^{d['n']}"),
-        "Matrix × vector (A·x)": ({"A", "v"}, lambda d: f"multiply {d['A']} by vector {d['v']}"),
-        "Transpose (Aᵀ)": ({"A"}, lambda d: f"transpose {d['A']}"),
-        "Trace": ({"A"}, lambda d: f"trace {d['A']}"),
-    },
-    "Linear Systems": {
-        "Solve equations (Gauss–Jordan)": ({"EQ"}, lambda d: "solve " + d["EQ"]),
-        "Solve equations (Cramer's rule)": ({"EQ"}, lambda d: "cramer " + d["EQ"]),
-        "Solve augmented matrix [A | b]": ({"A"}, lambda d: f"solve {d['A']}"),
-        "Cramer's rule (augmented matrix)": ({"A"}, lambda d: f"cramer {d['A']}"),
-        "Polynomial interpolation": ({"PTS"}, lambda d: "interpolate " + d["PTS"]),
-    },
-    "Matrix Properties": {
-        "Type of matrix (symmetric, diagonal…)": ({"A"}, lambda d: f"type of {d['A']}"),
-        "Rank, nullity and null space": ({"A"}, lambda d: f"rank {d['A']}"),
-        "Properties of A and B": ({"A", "B"}, lambda d: f"properties of {d['A']} and {d['B']}"),
-        "Matrix transformation (x → Ax)": ({"A", "v"}, lambda d: f"transform {d['A']} on vector {d['v']}"),
-        "Dot product, length and angle": ({"u", "v"}, lambda d: f"dot product {d['u']} and {d['v']}"),
-    },
-    "Row Reduction": {
-        "Row echelon form": ({"A"}, lambda d: f"row echelon form {d['A']}"),
-        "Reduced row echelon form (RREF)": ({"A"}, lambda d: f"rref {d['A']}"),
-        "Elementary matrices": ({"A"}, lambda d: f"elementary matrices {d['A']}"),
-        "LU factorization": ({"A"}, lambda d: f"LU factorization {d['A']}"),
-        "Row equivalence of A and B": ({"A", "B"}, lambda d: f"equivalent {d['A']} and {d['B']}"),
-    },
-    "Determinant & Inverse": {
-        "Determinant": ({"A"}, lambda d: f"determinant {d['A']}"),
-        "Inverse": ({"A"}, lambda d: f"inverse {d['A']}"),
-        "Cofactor matrix": ({"A"}, lambda d: f"cofactor {d['A']}"),
-        "Adjugate": ({"A"}, lambda d: f"adjugate {d['A']}"),
-        "Area of a triangle (determinant)": ({"PTS"}, lambda d: "area of triangle " + d["PTS"]),
-    },
-}
 
 # ---------------------------------------------------------------------------
 # Logo and mascot (inline SVG)
@@ -699,16 +648,6 @@ def takeaway_html(text):
     return f'<div class="takeaway">{BULB_IMG}<b>Key takeaway</b><br>{text}</div>'
 
 
-def final_section(answer):
-    i = answer.find("### Final answer")
-    if i < 0:
-        return None
-    rest = answer[i:]
-    rest = rest.split("\n", 1)[1] if "\n" in rest else ""
-    j = rest.find("\n### ")
-    return (rest if j < 0 else rest[:j]).strip()
-
-
 # ---------------------------------------------------------------------------
 # Sidebar
 # ---------------------------------------------------------------------------
@@ -1173,198 +1112,6 @@ def page_chat():
 
 
 # ---------------------------------------------------------------------------
-# Tool pages (calculator style)
-# ---------------------------------------------------------------------------
-def grid_to_matrix(text):
-    text = (text or "").strip()
-    if not text:
-        raise ValueError("Please enter a matrix (one row per line, numbers separated by spaces).")
-    if "[[" in text:
-        return text
-    rows = [r for r in re.split(r"[\n;]+", text) if r.strip()]
-    data = [[x for x in re.split(r"[,\s]+", r.strip().strip("[]")) if x] for r in rows]
-    if len({len(r) for r in data}) != 1:
-        raise ValueError("Every row of the matrix needs the same number of entries.")
-    return "[[" + "],[".join(",".join(r) for r in data) + "]]"
-
-
-def grid_to_vector(text):
-    items = [x for x in re.split(r"[,\s]+", (text or "").strip().strip("[]")) if x]
-    if not items:
-        raise ValueError("Please enter a vector, for example 1 2 3.")
-    for x in items:
-        solver.to_number(x)
-    return "[" + ",".join(items) + "]"
-
-
-def init_defaults(name):
-    for key, val in (("A", ""), ("B", ""), ("k", ""), ("n", 2), ("v", ""), ("u", ""), ("EQ", ""), ("PTS", "")):
-        ss.setdefault(f"{key}_{name}", val)
-
-
-def render_inputs(name, needs):
-    if "EQ" in needs:
-        st.markdown("**Equations** (one per line)")
-        st.text_area("Equations", key=f"EQ_{name}", height=140, label_visibility="collapsed",
-                     placeholder="x + y = 3\nx - y = 1")
-    if "PTS" in needs:
-        st.markdown("**Points** (x, y)")
-        st.text_input("Points", key=f"PTS_{name}", label_visibility="collapsed", placeholder="(1,2), (2,3), (3,5)")
-    if "A" in needs and "B" in needs:
-        ca, cb = st.columns(2)
-        with ca:
-            st.markdown("**Matrix A**")
-            st.text_area("Matrix A", key=f"A_{name}", height=120, label_visibility="collapsed", placeholder="1 2\n3 4")
-        with cb:
-            st.markdown("**Matrix B**")
-            st.text_area("Matrix B", key=f"B_{name}", height=120, label_visibility="collapsed", placeholder="5 6\n7 8")
-    elif "A" in needs:
-        st.markdown("**Matrix A**" + (" (last column = constants)" if name == "Linear Systems" else ""))
-        st.text_area("Matrix A", key=f"A_{name}", height=120, label_visibility="collapsed", placeholder="1 2\n3 4")
-    if "k" in needs:
-        st.text_input("Scalar k", key=f"k_{name}")
-    if "n" in needs:
-        st.number_input("Power n", min_value=-10, max_value=10, step=1, key=f"n_{name}")
-    if "u" in needs:
-        st.text_input("Vector u", key=f"u_{name}")
-    if "v" in needs:
-        st.text_input("Vector v" if "u" in needs else "Vector x", key=f"v_{name}")
-    st.caption("One row per line, numbers separated by spaces. Fractions like 1/2 are fine.")
-
-
-def collect(name, needs):
-    d = {}
-    if "A" in needs:
-        d["A"] = grid_to_matrix(ss[f"A_{name}"])
-    if "B" in needs:
-        d["B"] = grid_to_matrix(ss[f"B_{name}"])
-    if "k" in needs:
-        if not str(ss[f"k_{name}"]).strip():
-            raise ValueError("Please enter the scalar k.")
-        d["k"] = str(solver.to_number(str(ss[f"k_{name}"])))
-    if "n" in needs:
-        d["n"] = int(ss[f"n_{name}"])
-    if "u" in needs:
-        d["u"] = grid_to_vector(ss[f"u_{name}"])
-    if "v" in needs:
-        d["v"] = grid_to_vector(ss[f"v_{name}"])
-    if "EQ" in needs:
-        lines = [l.strip() for l in ss[f"EQ_{name}"].splitlines() if l.strip()]
-        if not lines or any("=" not in l for l in lines):
-            raise ValueError("Write each equation on its own line with an '=' sign.")
-        d["EQ"] = "; ".join(lines)
-    if "PTS" in needs:
-        pts = ss[f"PTS_{name}"].strip()
-        if not re.search(r"\(\s*[-\d./]+\s*,\s*[-\d./]+\s*\)", pts):
-            raise ValueError("Enter points like (1,2), (2,3), (3,5).")
-        d["PTS"] = pts
-    return d
-
-
-def clear_tool(name):
-    for k in ("A", "B", "EQ", "PTS", "u", "v"):
-        ss[f"{k}_{name}"] = ""
-    ss[f"k_{name}"] = ""
-    ss[f"n_{name}"] = 2
-    ss.pop(f"res_{name}", None)
-
-
-def result_panel(name):
-    res = ss.get(f"res_{name}")
-    with st.container(border=True):
-        st.markdown('<div class="panel-h">Solution</div>', unsafe_allow_html=True)
-        if not res:
-            st.caption("Your result will appear here.")
-            return
-        final = final_section(res["answer"])
-        if final:
-            st.markdown("**Result**")
-            st.markdown(final)
-        if res.get("takeaway"):
-            st.markdown(takeaway_html(res["takeaway"]), unsafe_allow_html=True)
-        if final:
-            with st.expander("View full working", expanded=False):
-                st.markdown(res["answer"])
-        else:
-            st.markdown(res["answer"])
-        if res.get("ai"):
-            with st.expander("AI explanation"):
-                st.markdown(res["ai"])
-
-
-def tutor_panel(name):
-    with st.container(border=True):
-        st.markdown('<div class="panel-h">Ask Qubix</div>', unsafe_allow_html=True)
-        q = st.text_input("Ask Qubix", key=f"tq_{name}", placeholder="Ask a question…",
-                          label_visibility="collapsed")
-        if st.button("Ask", key=f"tb_{name}", type="primary", use_container_width=True) and q.strip():
-            with st.spinner("Thinking…"):
-                ss[f"ta_{name}"] = solver.ask_ollama(q)
-        if ss.get(f"ta_{name}"):
-            st.markdown(ss[f"ta_{name}"])
-
-
-def render_transformation_visualizer():
-    """Interactive Matrix Transformation & Determinant Calculator Widget"""
-    st.markdown("### Interactive Matrix Transformation & Determinant")
-    st.markdown("Adjust the matrix components $a, b, c, d$ to explore how the linear transformation scales space and changes the determinant.")
-    
-    col1, col2 = st.columns(2)
-    with col1:
-        a = st.slider("Matrix Element a₁₁ (a)", -5.0, 5.0, 2.0, 0.1, key="trans_a")
-        b = st.slider("Matrix Element a₁₂ (b)", -5.0, 5.0, 0.0, 0.1, key="trans_b")
-    with col2:
-        c = st.slider("Matrix Element a₂₁ (c)", -5.0, 5.0, 0.0, 0.1, key="trans_c")
-        d = st.slider("Matrix Element a₂₂ (d)", -5.0, 5.0, 2.0, 0.1, key="trans_d")
-
-    det = (a * d) - (b * c)
-    
-    st.markdown("---")
-    m_col1, m_col2, m_col3 = st.columns(3)
-    m_col1.metric("Determinant (ad - bc)", f"{det:.2f}")
-    m_col2.metric("Trace (a + d)", f"{a + d:.2f}")
-    m_col3.metric("Transformation Type", "Scaling / Invertible" if det != 0 else "Singular (Collapse)")
-
-    i_prime = (a * 1 + b * 0, c * 1 + d * 0)
-    j_prime = (a * 0 + b * 1, c * 0 + d * 1)
-    
-    st.caption(f"Transformed unit vector î → ({i_prime[0]:.1f}, {i_prime[1]:.1f}) | ĵ → ({j_prime[0]:.1f}, {j_prime[1]:.1f})")
-
-
-def page_tool(name):
-    init_defaults(name)
-    st.markdown(f'<div class="page-title">{name}</div><div class="page-sub">{DESCS[name]}</div>',
-                unsafe_allow_html=True)
-    
-    # Render interactive visualization specifically under Matrix Properties
-    if name == "Matrix Properties":
-        with st.container(border=True):
-            render_transformation_visualizer()
-        st.markdown("<br>", unsafe_allow_html=True)
-
-    ops = TOOLS[name]
-    left, right = st.columns([1, 1], gap="large")
-    with left:
-        with st.container(border=True):
-            op = st.selectbox("Operation", list(ops), key=f"op_{name}")
-            needs, build = ops[op]
-            render_inputs(name, needs)
-            b1, b2 = st.columns(2)
-            go = b1.button("Calculate", key=f"go_{name}", type="primary", use_container_width=True)
-            b2.button("Clear", key=f"clr_{name}", use_container_width=True, on_click=clear_tool, args=(name,))
-        if go:
-            try:
-                question = build(collect(name, needs))
-                with st.spinner("Solving…"):
-                    ss[f"res_{name}"] = run_solver(question)
-            except ValueError as err:
-                st.error(str(err))
-    with right:
-        result_panel(name)
-        tutor_panel(name)
-
-
-# ---------------------------------------------------------------------------
 # App start
 # ---------------------------------------------------------------------------
 if "chats" not in ss:
@@ -1373,14 +1120,9 @@ ss.setdefault("current", None)
 ss.page = CHAT
 ss.setdefault("dark", False)
 ss.setdefault("use_ai", True)
-if ss.page not in [CHAT] + [n for n, _ in TOOL_PAGES]:
-    ss.page = CHAT
 
 warm_up_model()
 sidebar()
 inject_css(lined=False)
 
-if ss.page == CHAT:
-    page_chat()
-else:
-    page_tool(ss.page)
+page_chat()
