@@ -1096,7 +1096,7 @@ def page_chat():
                 if result["takeaway"]:
                     st.markdown(takeaway_html(result["takeaway"]), unsafe_allow_html=True)
                 if result["solved"] and ss.use_ai:
-                    with st.expander("AI explanation", expanded=True):
+                    with st.expander("How it works", expanded=True):
                         ebox = st.empty()
                         ebox.caption("Thinking\u2026")
                         result["ai"] = stream_text(
