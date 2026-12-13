@@ -121,6 +121,55 @@ I can currently help with:
 - `plot vectors [1, 2] and [2, -1]`
 """
  
+TOPICS_TEXT = (
+    HELP_TEXT
+    + "\nYou can also ask theory questions, for example: *why is a singular matrix not invertible?* "
+    "You can also open **📚 Topics** near the chat box and click an example."
+)
+
+_TOPIC_WORDS_RE = re.compile(r"\b(cofactor|cofactors|inverse|adjugate|minor|minors|transform|transformation|singular|vector|determinant)\b", re.I)
+
+
+def _asks_for_topics(q):
+    """'what are your topics', 'what can you do', 'topics', 'show commands' ... -> show the topic list."""
+    t = re.sub(r"[?!.]+", " ", (q or "").lower()).strip()
+    if not t or len(t.split()) > 9 or _TOPIC_WORDS_RE.search(t):
+        return False
+    if re.fullmatch(r"(?:topics?|menu|options|features|scope|syllabus|capabilities)", t):
+        return True
+    if re.search(r"\b(?:topics?|syllabus|scope|features|capabilities|commands)\b", t) and re.search(
+        r"\b(?:what|which|show|list|tell|give|see|your|ur|you|u|supported|available|cover|covered)\b", t
+    ):
+        return True
+    if re.search(r"\bwhat\s+(?:can|could|do)\s+(?:you|u)\s+(?:do|cover|know|support|help(?:\s+with)?)\s*$", t):
+        return True
+    if re.search(r"\bhow\s+(?:can|could)\s+(?:you|u)\s+help\b", t):
+        return True
+    return False
+
+
+def _sample_matrix_reply(q):
+    """'give me any matrix' / 'show a 3x3 matrix' -> a sample matrix right away (no clarifying questions)."""
+    t = (q or "").lower()
+    if MATRIX_RE.search(t) or len(t.split()) > 10:
+        return None
+    if not re.search(r"\bmatri(?:x|ces)\b", t):
+        return None
+    if not re.search(r"\b(?:give|show|generate|make|create|suggest|provide|any|random|sample|example)\b", t):
+        return None
+    if re.search(r"\b(?:inverse|adjugate|adjoint|cofactor|minor|transform|vector|determinant|singular|invertible|expansion|what|why|how|explain|define)\b", t):
+        return None
+    if re.search(r"\b3\s*[x×*]\s*3\b", t):
+        M = sp.Matrix([[1, 2, 3], [0, 4, 5], [1, 0, 6]])
+    else:
+        M = sp.Matrix([[1, 2], [3, 4]])
+    txt = str(M.tolist())
+    return (
+        f"Here is a {M.rows}×{M.cols} matrix you can use:\n\n{mx(M, 'A')}\n\n"
+        f"Try: `inverse {txt}` or `cofactor {txt}`"
+    )
+
+
 EXAMPLES = [
     "cofactor [[1, 2, 3], [0, 4, 5], [1, 0, 6]]",
     "cofactor along col 2 [[1, 2, 3], [0, 4, 5], [1, 0, 6]]",
@@ -300,7 +349,8 @@ _ROUTE_SYSTEM = (
     "A^-1 = adj(A)/det(A); matrix and vector transformations T(x) = Ax (rotation, reflection, scaling, shear, "
     "image of a vector); vectors (components, magnitude, plotting 1-2 vectors). Conceptual questions "
     "(what / why / how / explain / compare / example) about these topics are in scope too.\n"
-    "OUT OF SCOPE: everything else (eigenvalues, row reduction, rank, dot/cross product, calculus, "
+    "OUT OF SCOPE: everything else (general matrix arithmetic such as addition, subtraction, scalar multiples, "
+    "matrix-matrix products, transpose and trace; eigenvalues, row reduction, rank, dot/cross product, calculus, "
     "programming, general chat, other subjects). A request to write code is out of scope.\n"
     'JSON keys: {"in_scope": bool, "kind": "command"|"theory"|"ambiguous"|"out_of_scope", '
     '"keywords": [1-4 short topic words], "command": str, "explain_more": bool, "clarify": str, "used_sample": bool}.\n'
@@ -591,6 +641,30 @@ def _strip_approval(question, approved=False):
     return q, approved
  
  
+_REFUSAL_RE = re.compile(
+    r"^\s*(?:i['’]m sorry|i am sorry|sorry|i can['’]t help|i cannot help|i can['’]t assist|i cannot assist|out_of_scope)",
+    re.I,
+)
+
+
+def _guard_refusal(chunks):
+    """If the model answers with its own refusal ("I'm sorry, but I can't help..."), show the out-of-topic message."""
+    buf, decided = "", False
+    for piece in chunks:
+        if decided:
+            yield piece
+            continue
+        buf += piece
+        if len(buf) >= 40:
+            decided = True
+            if _REFUSAL_RE.match(buf):
+                yield OUT_OF_TOPIC_TEXT
+                return
+            yield buf
+    if not decided and buf:
+        yield OUT_OF_TOPIC_TEXT if _REFUSAL_RE.match(buf) else buf
+
+
 def ask_ollama(question, approved=False):
     question, approved = _strip_approval(question, approved)
     history_block, current_q = _split_follow_up_context(question)
@@ -609,7 +683,8 @@ def ask_ollama(question, approved=False):
         return _fallback_follow_up_explanation(history_block, current_q)
     max_toks = 600 if _EXPLAIN_MORE_RE.search(current_q) else (450 if history_block else 350)
     try:
-        return _chat(TUTOR_SYSTEM, _format_ollama_user_prompt(current_q, history_block), max_tokens=max_toks)
+        out = _chat(TUTOR_SYSTEM, _format_ollama_user_prompt(current_q, history_block), max_tokens=max_toks)
+        return OUT_OF_TOPIC_TEXT if _REFUSAL_RE.match(out or "") else out
     except Exception as exc:
         return _ai_error(exc, history_block=history_block, current_q=current_q)
  
@@ -631,7 +706,7 @@ def stream_tutor(question):
     max_toks = 600 if _EXPLAIN_MORE_RE.search(current_q) else (450 if history_block else 350)
     try:
         yield from _yield_sanitized_stream(
-            _stream(TUTOR_SYSTEM, _format_ollama_user_prompt(current_q, history_block), max_tokens=max_toks)
+            _guard_refusal(_stream(TUTOR_SYSTEM, _format_ollama_user_prompt(current_q, history_block), max_tokens=max_toks))
         )
     except Exception as exc:
         yield _ai_error(exc, history_block=history_block, current_q=current_q)
@@ -914,6 +989,11 @@ def _solve_question_inner(question):
         return GREETING_TEXT, False
     if q.lower() in {"help", "?", "commands"}:
         return HELP_TEXT, False
+    if _asks_for_topics(q):
+        return TOPICS_TEXT, False
+    sample_reply = _sample_matrix_reply(q)
+    if sample_reply:
+        return sample_reply, False
  
     try:
         mats, vecs, _ = extract_inputs(q)
