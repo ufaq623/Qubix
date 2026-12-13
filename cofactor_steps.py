@@ -100,7 +100,7 @@ def _sign_grid_md(n):
 
 
 def op_cofactor(A, adjugate=False, include_inverse=False, expand_axis="row", expand_index=0):
-    err = need_2x2_or_3x3(A, "Cofactor and adjugate calculations")
+    err = need_2x2_or_3x3(A, "Finding cofactors, adjugates or inverses")
     if err:
         return err
     n = A.rows
